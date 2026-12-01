@@ -1,0 +1,14 @@
+flowchart TB
+  Coordinator[Coordinator] --> VolunteerForm[Volunteer form]
+  Coordinator --> TaskForm[Task form]
+  Volunteer[Volunteer] --> HoursForm[Hours form]
+  Coordinator --> NeedForm[Need form]
+  VolunteerForm --> Validate[Client validation]
+  TaskForm --> Validate
+  HoursForm --> Validate
+  NeedForm --> Validate
+  Validate --> LocalState[(Fictional local state)]
+  LocalState --> Dashboard[Dashboard summaries]
+  LocalState --> Tables[Operational tables]
+  LocalState --> CSV[CSV report]
+  LocalState --> Audit[Minimal audit events]

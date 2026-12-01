@@ -1,0 +1,36 @@
+erDiagram
+  VOLUNTEER ||--o{ TASK : assigned_to
+  VOLUNTEER ||--o{ HOUR_LOG : records
+  VOLUNTEER {
+    string id PK
+    string name
+    string area
+    string skills
+    boolean active
+  }
+  TASK {
+    string id PK
+    string title
+    string assignee FK
+    string priority
+    string status
+  }
+  HOUR_LOG {
+    string id PK
+    string volunteer FK
+    number hours
+    string note
+    date date
+  }
+  NEED {
+    string id PK
+    string title
+    string priority
+    string context
+    string status
+  }
+  AUDIT_EVENT {
+    string id PK
+    string text
+    datetime created_at
+  }

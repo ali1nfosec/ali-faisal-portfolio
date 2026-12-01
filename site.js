@@ -1,0 +1,62 @@
+(() => {
+  const key = 'ali-site-language';
+  const saved = localStorage.getItem(key);
+  window.siteLang = saved === 'ar' ? 'ar' : 'en';
+
+  function applyLanguage(lang) {
+    window.siteLang = lang === 'ar' ? 'ar' : 'en';
+    localStorage.setItem(key, window.siteLang);
+    document.documentElement.lang = window.siteLang;
+    document.body.dir = window.siteLang === 'ar' ? 'rtl' : 'ltr';
+    document.querySelectorAll('[data-en][data-ar]').forEach((el) => {
+      const value = el.dataset[window.siteLang];
+      if (value.includes('<')) el.innerHTML = value;
+      else el.textContent = value;
+    });
+    document.querySelectorAll('[data-lang-label]').forEach((el) => {
+      el.textContent = window.siteLang === 'ar' ? 'English' : 'العربية';
+    });
+    document.querySelectorAll('[data-lang-toggle]').forEach((button) => {
+      button.setAttribute('aria-label', window.siteLang === 'ar' ? 'Switch to English' : 'التبديل إلى العربية');
+    });
+    window.dispatchEvent(new CustomEvent('languagechange', { detail: { lang: window.siteLang } }));
+  }
+
+  function showToast(message) {
+    let toast = document.querySelector('.toast');
+    if (!toast) {
+      toast = document.createElement('div');
+      toast.className = 'toast';
+      document.body.appendChild(toast);
+    }
+    toast.textContent = message;
+    toast.classList.add('show');
+    window.clearTimeout(window.__toastTimer);
+    window.__toastTimer = window.setTimeout(() => toast.classList.remove('show'), 3200);
+  }
+
+  document.addEventListener('click', (event) => {
+    const langButton = event.target.closest('[data-lang-toggle]');
+    if (langButton) applyLanguage(window.siteLang === 'ar' ? 'en' : 'ar');
+    const menuButton = event.target.closest('[data-menu-toggle]');
+    if (menuButton) {
+      const menu = document.querySelector('.nav-links');
+      if (menu) menu.classList.toggle('open');
+    }
+    const closeMenuLink = event.target.closest('.nav-links a');
+    if (closeMenuLink) document.querySelector('.nav-links')?.classList.remove('open');
+  });
+
+  document.addEventListener('DOMContentLoaded', () => {
+    applyLanguage(window.siteLang);
+    document.querySelectorAll('[data-year]').forEach((el) => { el.textContent = new Date().getFullYear(); });
+    const current = location.pathname.split('/').pop() || 'index.html';
+    document.querySelectorAll('.nav-links a[data-page]').forEach((link) => {
+      if (link.dataset.page === current || (current === '' && link.dataset.page === 'index.html')) link.classList.add('active');
+    });
+    if (location.hash) document.querySelector(location.hash)?.scrollIntoView({ block: 'start' });
+  });
+
+  window.applySiteLanguage = applyLanguage;
+  window.showSiteToast = showToast;
+})();
