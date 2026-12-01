@@ -28,7 +28,7 @@ A lightweight session can be run with 3–5 consenting students, volunteers, or 
 1. Classify a fictional message without opening any link.
 2. Identify two warning signs.
 3. Name one independent verification step.
-4. Complete the ten-scenario flow and explain one lesson learned.
+4. Complete the fourteen-scenario flow, including one safe-looking and one insufficient-information scenario, and explain one lesson learned.
 5. Switch language and describe whether the Arabic/English direction remains readable.
 
 ### Questions to ask after each task

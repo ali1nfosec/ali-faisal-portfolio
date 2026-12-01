@@ -17,9 +17,10 @@ I am interested in how **people, processes, data, and technology** work together
 ## Working evidence
 
 - **[Athar Volunteer Operations System](https://github.com/ali1nfosec/athar-volunteer-operations)** — a bilingual volunteer-operations prototype covering fictional volunteers, skills, tasks, hours, needs, reports, role-aware UI, audit events, and privacy boundaries.
-- **[Digital Trust Lab](https://github.com/ali1nfosec/digital-trust-lab)** — a bilingual, offline-friendly learning lab with ten fictional phishing and scam scenarios, explanations, verification steps, and a family/student guide.
+- **[Digital Trust Lab](https://github.com/ali1nfosec/digital-trust-lab)** — a bilingual, offline-friendly learning lab with fourteen fictional suspicious, safe-looking, and insufficient-information scenarios.
 - **[Portfolio repository](https://github.com/ali1nfosec/ali-faisal-portfolio)** — the complete portfolio site, learning library, documentation, test evidence, and route manifest.
 - **[Field validation and learning log](https://github.com/ali1nfosec/ali-faisal-portfolio/blob/main/docs/field-validation-and-learning.md)** — a transparent boundary between implementation evidence and future consented feedback.
+- **[Arabic project explanation guide](https://github.com/ali1nfosec/ali-faisal-portfolio/blob/main/PROJECT-EXPLANATION-GUIDE-AR.md)** — a study guide for understanding the decisions and preparing to explain them.
 
 ## What I am learning
 

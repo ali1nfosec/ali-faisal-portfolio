@@ -34,8 +34,8 @@
 
 ## Digital Trust Lab
 
-- [x] Ten fictional scenarios exist: scholarship, housing, fake job, OTP, impersonated institution, fake login, prize, urgency, money transfer, and donation.
-- [x] Each scenario supports classification, warning-sign selection, explanation, verification guidance, and safety action.
+- [x] Fourteen fictional scenarios exist: ten suspicious cases plus safe-looking and insufficient-information cases.
+- [x] Each scenario supports three-way classification, correct and incorrect warning-sign options, explanation, verification guidance, and safety action.
 - [x] The quiz has a clear progress indicator, score, final level, explanations, and retry.
 - [x] Arabic and English modes work.
 - [x] The experience is mobile-friendly and does not submit user content anywhere.
@@ -48,8 +48,14 @@
 - [x] `manus-routes.json` matches the page set.
 - [x] All internal links resolve.
 - [x] No visible button is decorative-only.
+- [x] Athar CSV export guards formula-like prefixes after whitespace/control characters.
+- [x] Athar Volunteer role has an explicit fictional identity selector and edit action.
+- [x] Trust Lab renders scenario content with safe DOM APIs rather than innerHTML.
+- [x] GitHub Actions workflow checks syntax, routes, local links, scenario structure, and obvious secret material.
+- [x] Arabic project explanation guide and official learning-reference matrix are present.
 - [x] No console errors were observed during the direct interactive pass.
 - [x] No API keys, passwords, real beneficiary data, or private tokens exist in the repository.
 - [x] The repository README is truthful about authorship and tool-assisted development.
 - [x] The managed project is saved to a checkpoint after validation.
-- [ ] GitHub repository connection remains pending until the account target is confirmed through the platform flow.
+- [x] GitHub account and the three public repositories are connected and source was uploaded.
+- [ ] GitHub profile metadata, pinned repositories, and Pages settings require a GitHub token/browser permission that is not available to the current connector scope.

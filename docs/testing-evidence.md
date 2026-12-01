@@ -27,26 +27,34 @@ This document records the checks intended for the first static release. It is de
 
 ### Digital Trust Lab
 
-1. Start a quiz and confirm progress begins at scenario 1 of 10.
-2. Select a classification and warning signs, submit, and confirm feedback appears.
-3. Continue through all ten scenarios and confirm a final score and level appear.
-4. Retry and confirm the score state resets.
-5. Switch language and confirm page copy changes direction and scenario content remains readable.
+1. Start a quiz and confirm progress begins at scenario 1 of 14.
+2. Select each of the three classifications and confirm feedback explains the expected classification.
+3. Select correct, incorrect, and mixed warning signs and confirm the warning score changes accordingly.
+4. Continue through all fourteen scenarios and confirm classification accuracy, warning quality, final level, and retry appear.
+5. Retry and confirm the score state resets.
+6. Switch language and confirm page copy changes direction and scenario content remains readable.
 
 ## Responsive and accessibility review
 
 The layout includes mobile breakpoints, responsive tables with horizontal overflow, visible focus styling, semantic headings, labelled forms, button text, and reduced-motion handling. A final browser pass should be run at a desktop width and a narrow mobile width before a public release.
 
+## Security-focused checks
+
+- Athar's CSV guard prefixes values that begin with `=`, `+`, `-`, or `@` after whitespace/control characters before quoting the cell.
+- Athar exposes an explicit fictional volunteer identity selector instead of silently coupling the Volunteer role to the first record.
+- Digital Trust Lab does not use `innerHTML`; scenario content is created with DOM nodes and `textContent`.
+- The automated `tests/verify.mjs` check confirms scenario count, safe/uncertain classifications, incorrect warning options, CSV guard presence, role selector presence, and local links.
+
 ## Release hygiene
 
 No production security claim is made. No real user testing outcome is claimed until a consented workshop or usability session is actually run and recorded with method, participant count, and limitations.
 
-## Executed verification in the first release
+## Executed verification in this release
 
-The static HTTP smoke check returned `200` for the root, all four HTML pages, shared scripts/styles, the route manifest, the main documentation file, and the visual mark. The local-reference checker inspected 60 `href`/`src` references and found no missing local target. `node --check` passed for `site.js`, `athar.js`, and `trust.js`; JSON parsing passed for `manus-routes.json`; and a repository scan found no API keys, private keys, bearer tokens, passwords, or real beneficiary data.
+The local HTTP smoke check returned `200` for `digital-trust-lab.html` and `athar.html`. The static checker inspected the portfolio, Trust Lab, Athar, security-boundary, and local references and passed. `node --check` passed for `site.js`, `athar.js`, and `trust.js`; JSON parsing passed for `manus-routes.json`; and `tests/verify.mjs` passed the 14-scenario, three-classification, DOM-safety, CSV-guard, role-selector, and local-link checks.
 
-A direct interactive browser pass added a fictional volunteer, created a fictional task, logged 1.5 fictional hours, and observed 4 volunteer rows, 4 task rows, 4 hour rows, and an updated 8.5-hour total. The demo was then reset and returned to 3 volunteers, 3 tasks, 3 hours rows, and 7.0 seed hours.
+The interactive Trust Lab browser pass displayed all 14 scenarios, answered scenario 1 with a correct suspicious classification and three warning signals, and displayed the breakdown `3 correct, 0 incorrect, 0 missed` with the explanation and next action. The browser pass switched to Arabic and rendered the RTL layout; English mode was also restored during the test. A real screenshot was saved under `docs/evidence/digital-trust-lab-arabic-rtl.webp`.
 
-A second browser pass selected the suspicious classification and warning signs for all ten Digital Trust Lab scenarios. Feedback appeared for all ten scenarios and the final result view appeared at 100%. The language pass switched Athar to `ar` with `rtl`, produced the Arabic heading `لوحة عمليات أثر`, and restored the default English `ltr` mode.
+The interactive Athar browser pass displayed the explicit fictional volunteer selector, changed the demo role and selected Omar Saleh by ID, opened the volunteer management view, and added a fictional test volunteer as Coordinator. The test confirmed the new volunteer appeared in the selector and that edit/delete controls were rendered. The browser session became unavailable during the final confirmation step, so the complete edit-delete-reset sequence is not claimed as fully browser-verified in this release. A real screenshot was saved under `docs/evidence/athar-interactive-demo.webp`.
 
-These are implementation checks, not participant satisfaction results. No real user-testing claim is made.
+The CSV guard was also executed directly against the implementation with `=1+1`, `+cmd`, `-10+20`, `@SUM(A1)`, and `  =1+1`; every output received the required leading apostrophe. These are implementation checks, not participant satisfaction results. No real user-testing claim is made.

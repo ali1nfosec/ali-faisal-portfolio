@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Digital Trust Lab is a bilingual, offline-friendly learning experience for students, families, and volunteers. It uses ten fictional scenarios to teach a repeatable response to suspicious messages: pause, identify pressure and identity cues, verify through an independent official channel, protect credentials, and report or recover safely.
+Digital Trust Lab is a bilingual, offline-friendly learning experience for students, families, and volunteers. It uses fourteen fictional scenarios—suspicious, safe-looking, and insufficient-information—to teach a repeatable response: pause, identify pressure and identity cues, verify through an independent official channel, protect credentials, and report or recover safely.
 
 ## Why a quiz instead of a scanner?
 
@@ -10,9 +10,9 @@ A scanner can create false confidence. It may classify a new message incorrectly
 
 ## Scenario map
 
-The ten scenarios cover fake scholarships, university housing, fake work offers, OTP requests, institutional impersonation, lookalike login pages, prizes, account-closure urgency, money-transfer requests, and unverified donations.
+The original ten scenarios cover fake scholarships, university housing, fake work offers, OTP requests, institutional impersonation, lookalike login pages, prizes, account-closure urgency, money-transfer requests, and unverified donations. Four additional scenarios model a routine library reminder, a clinic appointment reminder, and two messages where the available context is insufficient for a final judgment.
 
-Every scenario provides a classification decision, warning-sign selection, explanation, independent verification guidance, and a safer next action. The score is deliberately described as a learning signal rather than a security guarantee.
+Every scenario provides a three-way classification decision, correct and incorrect warning-sign options, explanation, independent verification guidance, and a safer next action. The score gives separate weight to classification and warning-signal selection: correct selections add credit, incorrect selections create a penalty, and missed correct signals lower the warning-quality measure. The final view reports both measures so a high classification score does not hide weak reasoning.
 
 ## Concepts
 

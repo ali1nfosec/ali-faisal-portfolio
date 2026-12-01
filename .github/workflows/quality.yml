@@ -1,0 +1,33 @@
+name: Quality checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  static-and-security-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Check JavaScript syntax
+        run: |
+          node --check site.js
+          node --check athar.js
+          node --check trust.js
+      - name: Run portfolio verification tests
+        run: node tests/verify.mjs
+      - name: Check JSON route manifest
+        run: python3 -m json.tool manus-routes.json >/dev/null
+      - name: Check for obvious secret material
+        run: |
+          ! grep -RInE '(AKIA[0-9A-Z]{16}|-----BEGIN (RSA|OPENSSH|EC) PRIVATE KEY-----|Bearer[[:space:]]+[A-Za-z0-9._-]{20,})' --exclude-dir=.git .

@@ -27,7 +27,7 @@ A static, interactive prototype for a small volunteer initiative. It demonstrate
 
 ### Digital Trust Lab
 
-A bilingual, offline-friendly educational quiz with ten fictional scam and phishing scenarios. It teaches users how to identify warning signs, verify official sources, protect accounts, and respond safely. It does not inspect real messages or transmit user input.
+A bilingual, offline-friendly educational quiz with fourteen fictional scam, safe-looking, and insufficient-information scenarios. It teaches users how to identify warning signs, verify official sources, protect accounts, and respond safely. It does not inspect real messages or transmit user input.
 
 ## Contribution and learning statement
 
@@ -36,6 +36,11 @@ I defined the direction, problem framing, user-facing requirements, learning goa
 ## Field validation boundary
 
 The repository records implementation checks and a concrete consented feedback protocol, but it does not invent beneficiary testimonials, satisfaction scores, or impact measurements. See [`docs/field-validation-and-learning.md`](docs/field-validation-and-learning.md) for the method, feedback template, current self-review findings, core and complementary learning axes, and the criteria for making a future field-evidence claim.
+
+## Study and explanation guides
+
+- [`PROJECT-EXPLANATION-GUIDE-AR.md`](PROJECT-EXPLANATION-GUIDE-AR.md) — Arabic study guide and progressive interview questions.
+- [`docs/learning-references.md`](docs/learning-references.md) — official references and explored/studying/applied status map.
 
 ## Run locally
 

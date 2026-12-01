@@ -7,7 +7,8 @@
     window.siteLang = lang === 'ar' ? 'ar' : 'en';
     localStorage.setItem(key, window.siteLang);
     document.documentElement.lang = window.siteLang;
-    document.body.dir = window.siteLang === 'ar' ? 'rtl' : 'ltr';
+    document.documentElement.dir = window.siteLang === 'ar' ? 'rtl' : 'ltr';
+    document.body.dir = document.documentElement.dir;
     document.querySelectorAll('[data-en][data-ar]').forEach((el) => {
       const value = el.dataset[window.siteLang];
       if (value.includes('<')) el.innerHTML = value;
