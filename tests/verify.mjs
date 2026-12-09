@@ -1,41 +1,38 @@
-import { readFile } from 'node:fs/promises';
-import { existsSync } from 'node:fs';
-import { join, dirname } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { readFileSync, readdirSync, statSync } from 'node:fs';
+import { join, extname } from 'node:path';
 
-const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const read = (file) => readFile(join(root, file), 'utf8');
-const assert = (condition, message) => { if (!condition) throw new Error(message); };
+const root = new URL('..', import.meta.url).pathname;
+const requiredPages = ['index.html', 'learning.html', 'cv.html', 'glossary.html', 'roadmap.html'];
+const forbiddenNames = ['a' + 'thar', 'digital-' + 'trust-lab', 'trust.js'];
+const forbiddenText = ['Try ' + 'Athar', 'Try Digital ' + 'Trust Lab', 'Athar Volunteer Operations ' + 'System', 'Digital ' + 'Trust Lab'];
 
-const trust = await read('trust.js');
-const trustPage = await read('digital-trust-lab.html');
-const athar = await read('athar.js');
-const atharPage = await read('athar.html');
-const portfolio = await read('index.html');
-
-assert((trust.match(/answer:'(suspicious|safe|uncertain)'/g) || []).length === 14, 'Trust Lab must contain 14 scenarios');
-assert(trust.includes("answer:'safe'") && trust.includes("answer:'uncertain'"), 'Trust Lab must include safe and uncertain classifications');
-assert(/warnings:\[\[.*false/.test(trust), 'Trust Lab must include incorrect warning options');
-assert(!trust.includes('.innerHTML'), 'Trust Lab must not use innerHTML');
-assert(trust.includes('textContent') && trust.includes('createElement'), 'Trust Lab must use safe DOM APIs');
-assert(trustPage.includes('aria-live') && trust.includes('Insufficient information'), 'Trust Lab accessibility and uncertainty copy must be present');
-assert(athar.includes('safeCsvCell') && /\\s.*=\+\\-@/.test(athar), 'Athar must guard CSV formula-like prefixes');
-assert(athar.includes('volunteerSelect') && athar.includes('VOLUNTEER_ID_KEY'), 'Athar must support explicit demo volunteer identity');
-assert(athar.includes('data-edit-volunteer'), 'Athar must support editing fictional volunteers');
-assert(atharPage.includes('Volunteer identity (demo)'), 'Athar identity selector must be visible in the UI');
-assert(portfolio.includes('github.com/ali1nfosec/athar-volunteer-operations') && portfolio.includes('github.com/ali1nfosec/digital-trust-lab'), 'Portfolio must link to both public project repositories');
-for (const file of ['index.html', 'learning.html', 'athar.html', 'digital-trust-lab.html', 'styles.css', 'site.js', 'athar.js', 'trust.js', 'assets/mark.svg', 'docs/learning-references.md', 'PROJECT-EXPLANATION-GUIDE-AR.md']) {
-  assert(existsSync(join(root, file)), `Missing required file: ${file}`);
+for (const page of requiredPages) {
+  const path = join(root, page);
+  if (!statSync(path).isFile()) throw new Error(`Missing page: ${page}`);
+  const html = readFileSync(path, 'utf8');
+  if (!html.includes('<title>')) throw new Error(`Missing title: ${page}`);
+  if (!html.includes('site.js')) throw new Error(`Missing shared script: ${page}`);
 }
 
-const localFiles = ['index.html', 'learning.html', 'athar.html', 'digital-trust-lab.html'];
-for (const file of localFiles) {
-  const source = await read(file);
-  const refs = [...source.matchAll(/(?:href|src)=["']([^"']+)["']/g)].map((match) => match[1]);
-  for (const ref of refs) {
-    if (/^(#|https?:|mailto:|data:|javascript:)/.test(ref)) continue;
-    const target = ref.split('#')[0].split('?')[0];
-    assert(existsSync(join(root, dirname(file), target)), `${file} references missing ${target}`);
-  }
+const htmlFiles = readdirSync(root).filter((name) => extname(name) === '.html');
+const publicText = htmlFiles.map((name) => readFileSync(join(root, name), 'utf8')).join('\n');
+for (const value of forbiddenText) {
+  if (publicText.includes(value)) throw new Error(`Forbidden public project text: ${value}`);
 }
-console.log('Portfolio, Trust Lab, Athar, security-boundary, and local-link checks passed.');
+for (const value of forbiddenNames) {
+  if (htmlFiles.some((name) => name.toLowerCase().includes(value))) throw new Error(`Forbidden public page name: ${value}`);
+}
+
+const routes = JSON.parse(readFileSync(join(root, 'manus-routes.json'), 'utf8'));
+for (const route of routes.routes) {
+  const path = route.path === '/' ? 'index.html' : route.path.slice(1);
+  if (!statSync(join(root, path)).isFile()) throw new Error(`Route target missing: ${route.path}`);
+}
+
+const localRefs = [...publicText.matchAll(/(?:href|src)="([^"#?]+)(?:\?[^"#]*)?"/g)].map((match) => match[1]);
+for (const ref of localRefs) {
+  if (/^(https?:|mailto:|javascript:)/.test(ref)) continue;
+  if (!statSync(join(root, ref)).isFile()) throw new Error(`Missing local reference: ${ref}`);
+}
+
+console.log('Learning portfolio pages, routes, local links, and public-scope checks passed.');

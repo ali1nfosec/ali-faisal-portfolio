@@ -1,59 +1,45 @@
-# Ali Faisal — Information Systems & Digital Trust
+# Ali Faisal — Academic and technical learning portfolio
 
-This repository contains the portfolio and working educational prototypes of **Ali Faisal**, a Yemeni secondary-school graduate from 2025 preparing for university.
+هذا المستودع هو سجل تعلم علي فيصل، خريج ثانوية يمنية لعام 2025 يستعد لدراسة **Information Systems Engineering**. يهتم بأمن تطبيقات الويب، الأمن السيبراني، Linux، الشبكات، قواعد البيانات، الذكاء الاصطناعي، التحول الرقمي والخصوصية.
 
-My academic direction is **Information Systems Engineering**, with complementary interests in cybersecurity, web application security, artificial intelligence, information management, digital transformation, privacy, digital trust, and technology for social impact.
+أبني أساسًا أكاديميًا وتقنيًا كمتعلم مستقل. أميز بين المسار الذي أتممت دراسته، والموضوع الذي أدرسه الآن، وما أستكشفه فقط. لا أقدّم نفسي كخبير أو كحاصل على شهادة لم أحصل عليها.
 
-I am an independent learner building foundations rather than presenting myself as an expert. I use projects to connect systems analysis, data organization, security principles, and the needs of people who are not technical specialists.
+## ابدأ من هنا
 
-## Working pages
+- [الصفحة الشخصية](index.html)
+- [Learning Portfolio](learning.html)
+- [السيرة الذاتية](CV.md)
+- [خارطة المبتدئين](ROADMAP.md)
+- [القاموس العربي الإنجليزي](docs/glossary.md)
+- [مصادر التعلم الرسمية](docs/sources.md)
+- [حالة التعلم](docs/learning-status.md)
 
-- [Portfolio](./index.html)
-- [My Learning Journey & Practical Knowledge](./learning.html)
-- [Athar Volunteer Operations System](./athar.html)
-- [Digital Trust Lab](./digital-trust-lab.html)
+## ما أدرسه
 
-## Public repositories
+أتممت دراسة مسار **HTB Academy — Web Penetration Tester Job-Role Path** وفق سجلي الشخصي. هذا ليس إعلانًا عن HTB CWES Certification؛ الاعتماد المهني له اختبار عملي وتقرير ومتطلبات منفصلة.
 
-- [Portfolio repository](https://github.com/ali1nfosec/ali-faisal-portfolio)
-- [athar-volunteer-operations](https://github.com/ali1nfosec/athar-volunteer-operations)
-- [digital-trust-lab](https://github.com/ali1nfosec/digital-trust-lab)
+لدي تعرض لمختبرات PortSwigger في أمن الويب، وأبني أساسيات الشبكات وLinux وKali. أدرس كذلك تحليل الأنظمة، المتطلبات، قواعد البيانات، APIs، الأمن السيبراني والذكاء الاصطناعي المسؤول.
 
-## Projects
+## مبادرة تعلم للمبتدئين
 
-### Athar Volunteer Operations System
+تشرح [خارطة المبتدئين](ROADMAP.md) كيف يبدأ الطالب من فهم الحاسوب والويب، ثم البرمجة والبيانات، ثم تحليل الأنظمة، ثم أساسيات الأمن، ثم مختبرات أمن الويب المصرح بها. كتبتها لتقليل الحيرة التي واجهتها في البداية، مع أمثلة من الجامعات والشركات والخدمات اليومية.
 
-A static, interactive prototype for a small volunteer initiative. It demonstrates fictional volunteer records, skills, tasks, hours, needs, reports, role-aware UI, audit events, and bilingual RTL/LTR presentation. It is intentionally labelled as a prototype: browser storage is not production authentication or a secure institutional database.
+## الخصوصية والنطاق
 
-### Digital Trust Lab
+تم نقل النماذج السابقة إلى مستودعات خاصة. لم تعد جزءًا من هذا العرض العام، وأحتفظ بها كتاريخ تعلم خاص دون روابط أو صور أو وصف تسويقي هنا.
 
-A bilingual, offline-friendly educational quiz with fourteen fictional scam, safe-looking, and insufficient-information scenarios. It teaches users how to identify warning signs, verify official sources, protect accounts, and respond safely. It does not inspect real messages or transmit user input.
+## التحقق
 
-## Contribution and learning statement
+كل موضوع في المكتبة مرتبط بمثال عملي وسؤال مراجعة ومصدر رسمي. لا أضع سجلات مختبرات أو تقارير أو أرقامًا لم أوثقها. أي اختبار أمني أقوم به يجب أن يكون داخل نطاق مصرح به.
 
-I defined the direction, problem framing, user-facing requirements, learning goals, documentation requirements, and review criteria for these prototypes. Development was completed with tool-assisted implementation, and the source is kept readable so I can inspect it, explain the architecture, review the security boundaries, and continue improving it as I learn. I do not claim that every line was handwritten by me or that the prototypes are production systems.
-
-## Field validation boundary
-
-The repository records implementation checks and a concrete consented feedback protocol, but it does not invent beneficiary testimonials, satisfaction scores, or impact measurements. See [`docs/field-validation-and-learning.md`](docs/field-validation-and-learning.md) for the method, feedback template, current self-review findings, core and complementary learning axes, and the criteria for making a future field-evidence claim.
-
-## Study and explanation guides
-
-- [`PROJECT-EXPLANATION-GUIDE-AR.md`](PROJECT-EXPLANATION-GUIDE-AR.md) — Arabic study guide and progressive interview questions.
-- [`docs/learning-references.md`](docs/learning-references.md) — official references and explored/studying/applied status map.
-
-## Run locally
+## تشغيل الموقع محليًا
 
 ```bash
 python3 -m http.server 3000 --bind 0.0.0.0
 ```
 
-Then open `http://localhost:3000`.
+ثم افتح `http://localhost:3000`.
 
 ## Contact
 
-`ali.infosec01@gmail.com`
-
-## License
-
-MIT. Educational content and fictional demo data are provided for learning and community workshops.
+ali.infosec01@gmail.com

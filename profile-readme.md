@@ -1,36 +1,31 @@
 # Ali Faisal
 
-**Aspiring Information Systems Engineering student exploring cybersecurity, digital trust, and technology for social impact.**
+**Prospective Information Systems Engineering student learning web application security.**
 
-I am a Yemeni secondary-school graduate from 2025 preparing for university. I am building my foundations as an independent learner through practical, fictional-data prototypes that connect systems analysis, information management, web security, privacy, and accessible digital education.
-
-I am interested in how **people, processes, data, and technology** work together — and how systems can serve communities without collecting more information than they need.
-
-## Current direction
-
-- Information Systems Engineering
-- Cybersecurity and web application security
-- Information management and digital transformation
-- Artificial intelligence with verification and privacy in mind
-- Digital trust and technology for social impact
-
-## Working evidence
-
-- **[Athar Volunteer Operations System](https://github.com/ali1nfosec/athar-volunteer-operations)** — a bilingual volunteer-operations prototype covering fictional volunteers, skills, tasks, hours, needs, reports, role-aware UI, audit events, and privacy boundaries.
-- **[Digital Trust Lab](https://github.com/ali1nfosec/digital-trust-lab)** — a bilingual, offline-friendly learning lab with fourteen fictional suspicious, safe-looking, and insufficient-information scenarios.
-- **[Portfolio repository](https://github.com/ali1nfosec/ali-faisal-portfolio)** — the complete portfolio site, learning library, documentation, test evidence, and route manifest.
-- **[Field validation and learning log](https://github.com/ali1nfosec/ali-faisal-portfolio/blob/main/docs/field-validation-and-learning.md)** — a transparent boundary between implementation evidence and future consented feedback.
-- **[Arabic project explanation guide](https://github.com/ali1nfosec/ali-faisal-portfolio/blob/main/PROJECT-EXPLANATION-GUIDE-AR.md)** — a study guide for understanding the decisions and preparing to explain them.
+I am a Yemeni secondary-school graduate from 2025 preparing for undergraduate study. I am building foundations in Information Systems Engineering, web security, networking, Linux, databases, privacy, and responsible AI.
 
 ## What I am learning
 
-I have explored introductory networking through Cisco learning, Linux fundamentals and a Kali Linux environment, and beginner web-security labs through PortSwigger Web Security Academy. I am continuing to study programming, databases, systems analysis and design, web application security, and responsible AI.
+- Web fundamentals, HTTP, APIs, authentication, authorization, access control, and secure development.
+- Web application security through the HTB Academy Web Penetration Tester Job-Role Path and introductory PortSwigger labs.
+- Networking fundamentals and Linux/Kali Linux foundations.
+- Systems analysis, requirements, databases, SQL, reporting, accessibility, and information management.
+- Cybersecurity foundations, risk thinking, privacy, logging, incident response, and AI verification.
 
-I do not present myself as an expert. I present the work as evidence of curiosity, structured learning, implementation review, documentation, and a commitment to honest scope.
+## Evidence and accuracy
+
+I completed the **HTB Academy — Web Penetration Tester Job-Role Path** according to my learning record. I do not claim the HTB CWES professional certification because its practical examination and professional report are separate requirements.
+
+My public profile is a learning portfolio, not a list of professional claims. I label completed training, current study, and exploration separately. I do not claim unauthorized testing, production ownership, or expertise I cannot explain.
+
+## Learning resources
+
+- [Academic and technical learning portfolio](https://github.com/ali1nfosec/ali-faisal-portfolio)
+- [CV](https://github.com/ali1nfosec/ali-faisal-portfolio/blob/main/CV.md)
+- [Beginner learning roadmap](https://github.com/ali1nfosec/ali-faisal-portfolio/blob/main/ROADMAP.md)
+- [Web security notes](https://github.com/ali1nfosec/ali-faisal-portfolio/blob/main/docs/web-security-notes.md)
+- [Technical glossary](https://github.com/ali1nfosec/ali-faisal-portfolio/blob/main/docs/glossary.md)
 
 ## Contact
 
-- Email: `ali.infosec01@gmail.com`
-- Portfolio repository: [Ali Faisal — Information Systems & Digital Trust](https://github.com/ali1nfosec/ali-faisal-portfolio)
-
-> Build the system. Explain the boundary. Make the next decision safer.
+ali.infosec01@gmail.com

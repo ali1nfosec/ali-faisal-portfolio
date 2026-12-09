@@ -1,75 +1,45 @@
-# التقرير النهائي — Ali Faisal Portfolio
+# تقرير انتقال الحساب إلى Learning Portfolio
 
-## ملخص تنفيذي
+## القرار المنفذ
 
-تمت مراجعة وبناء Portfolio تعليمي واضح لعلي فيصل حول **هندسة نظم المعلومات، الأمن السيبراني، الذكاء الاصطناعي، والثقة الرقمية**. يحتوي العمل على مشروعين قابلين للتجربة ببيانات خيالية فقط:
+تحول الحساب العام من عرض نماذج برمجية لم يكن علي فيصل مرتاحًا لشرحها إلى سجل تعلم أكاديمي وتقني. أصبح التركيز على الاستعداد لدراسة Information Systems Engineering، مع اهتمام مركز بأمن تطبيقات الويب.
 
-- **Athar Volunteer Operations System:** نموذج متصفح ثنائي اللغة لتنظيم المتطوعين والمهارات والمهام والساعات والاحتياجات والتقارير.
-- **Digital Trust Lab:** مختبر تفاعلي للتوعية بالتصيد والهندسة الاجتماعية والتحقق المستقل.
+تم جعل مستودعي المشاريع السابقين Private عبر GitHub مع الحفاظ على تاريخ الـcommits والملفات. أزيلت روابطهما وصورهما وأزرارهما من Portfolio وProfile README.
 
-لا يصف التقرير أي مشروع بأنه نظام إنتاجي أو دليل أثر ميداني؛ الحدود والقيود موثقة صراحة.
+## المحتوى العام الجديد
 
-## الحالة الحالية
+يحتوي `ali-faisal-portfolio` الآن على:
 
-### Completed and verified
+- صفحة تعريف تعكس التعليم والاتجاه الأكاديمي والمستوى الحقيقي.
+- Learning Portfolio يشرح أمن الويب وهندسة نظم المعلومات والشبكات وLinux والأمن السيبراني والذكاء الاصطناعي.
+- سيرة ذاتية من صفحة واحدة.
+- قاموس عربي إنجليزي.
+- خارطة طريق تطوعية للمبتدئين.
+- ملاحظات عن أمن الويب ونظم المعلومات.
+- مصادر HTB وPortSwigger وOWASP وMDN وNIST وW3C.
+- فحوص آلية تتأكد من وجود الصفحات وعدم عودة روابط أو نصوص المشاريع الخاصة إلى النسخة العامة.
 
-| البند | الدليل |
-|---|---|
-| Portfolio متعدد الصفحات وروابط واضحة للتجربة والمصدر والتعلم | `index.html`, `learning.html`, `athar.html`, `digital-trust-lab.html` |
-| Digital Trust Lab يحتوي 14 سيناريو | فحص آلي ومتصفح؛ العشرة الأصلية محفوظة مع مواقف آمنة ظاهريًا ومعلومات غير كافية |
-| التصنيفات الثلاثة ونظام نقاط منفصل | `suspicious`, `safe`, `uncertain` مع دقة التصنيف وجودة الإشارات |
-| خيارات صحيحة وخاطئة للإشارات وتفسير بعد الإجابة | `trust.js` وفحص السيناريو الأول في المتصفح |
-| DOM آمن في Trust Lab | لا يستخدم `innerHTML` في منطق المختبر؛ يعتمد `createElement` و`textContent` |
-| حماية CSV في Athar | اختبار مباشر للقيم `=1+1`, `+cmd`, `-10+20`, `@SUM(A1)`, و`  =1+1`، وكلها حصلت على apostrophe |
-| اختيار صريح لشخصية المتطوع التجريبية | `VOLUNTEER_ID_KEY` و`#volunteerSelect` |
-| تمييز حدود الأدوار | Role-aware UI demo فقط، وليس مصادقة أو تفويضًا خادميًا |
-| اختبارات محلية آلية | `node --check` للملفات الثلاثة، `tests/verify.mjs`، وJSON validation نجحت |
-| فحص روابط محلية وبنية أساسية | فحص Portfolio والنسختين المستقلتين بلا روابط مفقودة |
-| دعم العربية والإنجليزية | المتصفح أظهر العربية مع `lang=ar` و`dir=rtl` والإنجليزية مع `lang=en` و`dir=ltr` |
-| صور تشغيل حقيقية | `docs/evidence/digital-trust-lab-arabic-rtl.webp` و`docs/evidence/athar-interactive-demo.webp` |
-| توثيق التعلم والمراجع الرسمية | `PROJECT-EXPLANATION-GUIDE-AR.md` و`docs/learning-references.md` |
-| توثيق مصدر الحقيقة والمزامنة | `docs/source-of-truth-and-sync.md` |
-| GitHub Actions جاهز | `.github/workflows/quality.yml` و`.github/workflows/pages.yml` |
+## الصياغة الدقيقة لمسار HTB
 
-### Completed but not externally validated
+يظهر في الحساب العام:
 
-| البند | الحالة الدقيقة |
-|---|---|
-| رفع الإصدار الأخير إلى GitHub | تم رفع Portfolio وAthar وTrust Lab وProfile README إلى فروع `main`، وفُحصت الشجرة البعيدة وHTTP 200؛ آخر commits هي `5c7c826` و`8324010` و`2e6fe27` و`ed15fb3` مع commit Pages لاحق في Portfolio |
-| GitHub Pages | Workflow جاهز، لكن محاولتا التشغيل فشلتا: أولًا لأن Pages غير مفعّل، وثانيًا لأن GitHub رفض إنشاء الموقع برسالة `Resource not accessible by integration`؛ لذلك لا يوجد رابط Live مؤكد |
-| اسم العرض وBio ووصف الحساب | محاولة API فشلت بصلاحية `Resource not accessible by integration`؛ لم يتم الادعاء بتغييرها |
-| تثبيت المستودعات الثلاثة | لم يتم الادعاء بذلك؛ mutations المتاحة لم تسمح بإثبات التثبيت |
-| اختبار Athar الكامل | تم اختيار الدور والهوية وإضافة متطوع وعرض أزرار التعديل/الحذف؛ أصبح المتصفح غير متاح أثناء خطوة التأكيد الأخيرة، لذلك لا أدعي اكتمال edit-delete-reset في المتصفح |
-| نتائج المستخدمين أو الأثر المجتمعي | لا يوجد اختبار مستخدمين موثق؛ لا توجد أرقام رضا أو شهادات مختلقة |
+`HTB Academy — Web Penetration Tester Job-Role Path`
 
-## الروابط العامة المعروفة
+تصف هذه العبارة مسارًا تدريبيًا أتممت دراسته وفق سجلي الشخصي. لا يظهر ادعاء `HTB CWES Certified`. صفحة HTB الرسمية تميز بين إكمال المسار وبين الاعتماد الذي يتطلب استكمال المسار ثم اختبارًا عمليًا وتقريرًا احترافيًا [1] [2].
 
-- Profile repository: <https://github.com/ali1nfosec/ali1nfosec>
-- Portfolio repository: <https://github.com/ali1nfosec/ali-faisal-portfolio>
-- Athar repository: <https://github.com/ali1nfosec/athar-volunteer-operations>
-- Digital Trust Lab repository: <https://github.com/ali1nfosec/digital-trust-lab>
+## ما لم أضعه
 
-هذه روابط المستودعات العامة. لا يوجد في هذا التقرير رابط GitHub Pages مؤكد قبل اجتياز التحقق الخارجي المذكور أعلاه.
+لم أضع عددًا غير موثق لمختبرات PortSwigger، ولم أضف تقارير اختراق أو خبرات وظيفية أو شهادات لم تُرسل تفاصيلها. لم أصف نفسي كخبير Linux أو مطور Full-Stack أو مختبر اختراق محترف.
 
-## الملفات المهمة
+## حالة التحقق
 
-- `README.md`: تعريف العمل وحدوده.
-- `profile-readme.md`: نسخة Profile README المقترحة.
-- `PROJECT-EXPLANATION-GUIDE-AR.md`: دليل عربي لشرح المشروعين وأسئلة المقابلة.
-- `docs/system-design.md`: تحليل المشكلة والمتطلبات وERD والتدفق.
-- `docs/security-privacy.md`: نموذج التهديدات والخصوصية والحدود.
-- `docs/digital-trust-lab.md`: منطق المختبر الجديد.
-- `docs/testing-evidence.md`: نتائج الاختبارات التي تم تشغيلها فعليًا.
-- `docs/learning-references.md`: مصفوفة المفاهيم والمراجع الرسمية وحالة التعلم.
-- `docs/source-of-truth-and-sync.md`: سياسة مزامنة Portfolio والمستودعين المستقلين.
-- `tests/verify.mjs`: فحوص آلية قابلة للتكرار.
+المستودعان السابقان أصبحا خاصين. المستودع العام وProfile README يحتاجان رفع التغييرات الجديدة إلى GitHub بعد تشغيل الفحوص المحلية. GitHub Pages يحتاج تحققًا منفصلًا بعد الرفع.
 
-## طريقة عرض العمل للجنة
+## References
 
-ابدأ بصفحة Portfolio، ثم اطلب من اللجنة تجربة Athar وإضافة متطوع خيالي أو تغيير الدور، وبعدها تجربة Trust Lab والإجابة عن سيناريو تصيد. فسّر أن القيمة الأساسية ليست ادعاء منتج جاهز، بل تحويل مفاهيم مثل CRUD وRBAC وXSS وCSV Formula Injection والتحقق المستقل إلى نموذج يمكن فحصه، مع توثيق ما لم يُبنَ بعد.
-
-## القيود والمرحلة التالية
-
-Athar لا يملك Backend أو قاعدة بيانات أو مصادقة خادمية أو نسخًا احتياطية إنتاجية. Trust Lab ليس اختبارًا يضمن المناعة من التصيد. بيانات الأثر والآراء الميدانية غير موجودة بعد، ولذلك يوجد بروتوكول موافقة وتحقق في `docs/field-validation-and-learning.md` بدل اختلاق النتائج. الشهادات غير مضافة لعدم إرسال تفاصيلها.
-
-الخطوات المتبقية العملية هي: تفعيل Pages يدويًا من إعدادات المستودع أو استخدام صلاحية GitHub تسمح بإنشائه، ثم فتح الرابط كزائر واختباره، وإجراء اختبار Athar كامل عبر متصفح متاح وتحديث هذا التقرير بالنتيجة فقط.
+[1]: https://academy.hackthebox.com/path/preview/web-penetration-tester "HTB Web Penetration Tester Job Role Path"
+[2]: https://academy.hackthebox.com/preview/certifications/htb-certified-web-exploitation-specialist "HTB Certified Web Exploitation Specialist"
+[3]: https://portswigger.net/web-security/learning-paths "PortSwigger Web Security Academy Learning Paths"
+[4]: https://owasp.org/www-project-web-security-testing-guide/ "OWASP Web Security Testing Guide"
+[5]: https://www.nist.gov/cyberframework "NIST Cybersecurity Framework"
+[6]: https://www.nist.gov/itl/ai-risk-management-framework "NIST AI Risk Management Framework"
