@@ -33,7 +33,9 @@
 
 ## حالة التحقق
 
-المستودعان السابقان أصبحا خاصين. المستودع العام وProfile README يحتاجان رفع التغييرات الجديدة إلى GitHub بعد تشغيل الفحوص المحلية. GitHub Pages يحتاج تحققًا منفصلًا بعد الرفع.
+المستودعان السابقان أصبحا خاصين، وبقي `ali-faisal-portfolio` و`ali1nfosec` عامين. رُفعت إعادة بناء Portfolio في commit `12d1fa83f8629a3a59249ee7a1da52388d2967c9`، ورُفع Profile README في commit `d14e8ad4d556688ea5b35f68c9c0fa2cbb404a9f`.
+
+نجحت فحوص الجودة في GitHub Actions في run [48203058579](https://github.com/ali1nfosec/ali-faisal-portfolio/actions/runs/48203058579). لم يُنشر GitHub Pages لأن صلاحية GitHub Actions الحالية لا تسمح بإنشاء Pages site؛ فشل run [48203058542](https://github.com/ali1nfosec/ali-faisal-portfolio/actions/runs/48203058542) عند `Configure Pages` برسالة `Resource not accessible by integration`. لذلك لا أصف الموقع بأنه منشور.
 
 ## References
 
