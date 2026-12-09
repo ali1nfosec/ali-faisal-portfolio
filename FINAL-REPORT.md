@@ -18,6 +18,8 @@
 - ملاحظات عن أمن الويب ونظم المعلومات.
 - مصادر HTB وPortSwigger وOWASP وMDN وNIST وW3C.
 - فحوص آلية تتأكد من وجود الصفحات وعدم عودة روابط أو نصوص المشاريع الخاصة إلى النسخة العامة.
+- ملفات مستقلة لأساسيات قواعد البيانات وSQL، Linux، الشبكات، البرمجة، تحليل وتصميم النظم، الأمن السيبراني، والذكاء الاصطناعي والتحول الرقمي.
+- نسخة `CV.pdf` أكاديمية من صفحة واحدة، مع إبقاء `CV.md` كنص قابل للقراءة.
 
 ## الصياغة الدقيقة لمسار HTB
 
@@ -33,9 +35,9 @@
 
 ## حالة التحقق
 
-المستودعان السابقان أصبحا خاصين، وبقي `ali-faisal-portfolio` و`ali1nfosec` عامين. رُفعت إعادة بناء Portfolio في commit `12d1fa83f8629a3a59249ee7a1da52388d2967c9`، ثم سُجلت حالة النشر في commit `9d8d7cec28912da99f6b48feda3afb2113c5f703`. رُفع Profile README في commit `d14e8ad4d556688ea5b35f68c9c0fa2cbb404a9f`.
+المستودعان السابقان أصبحا خاصين، وبقي `ali-faisal-portfolio` و`ali1nfosec` عامين. آخر commit في Portfolio هو `eda9c9822fe65cf17618a0453966bb86808fc535`، وآخر commit في Profile README هو `3a96e65095dcae5ec819c2acc57a9c315c9028b5`.
 
-نجحت فحوص الجودة في GitHub Actions في run [48203157816](https://github.com/ali1nfosec/ali-faisal-portfolio/actions/runs/48203157816). لم يُنشر GitHub Pages لأن صلاحية GitHub Actions الحالية لا تسمح بإنشاء Pages site؛ فشل run [48203157871](https://github.com/ali1nfosec/ali-faisal-portfolio/actions/runs/48203157871) عند `Configure Pages` برسالة `Resource not accessible by integration`. واختبار الرابط العام أعاد `404`. لذلك لا أصف الموقع بأنه منشور.
+أصبح GitHub Pages مفعّلًا بمصدر `GitHub Actions`. نجحت فحوص الجودة في run [48209974656](https://github.com/ali1nfosec/ali-faisal-portfolio/actions/runs/48209974656)، ونجح النشر في run [48209974682](https://github.com/ali1nfosec/ali-faisal-portfolio/actions/runs/48209974682). يفتح الموقع كزائر على [الرابط المنشور](https://ali1nfosec.github.io/ali-faisal-portfolio/) ويعيد `200` للصفحات الرئيسية و`CV.pdf` والملفات التعليمية. تم تحديث Actions إلى إصدارات Node.js 24 الحالية، ولم يعد تحذير Node.js 20 يظهر في آخر تشغيل.
 
 ## References
 
