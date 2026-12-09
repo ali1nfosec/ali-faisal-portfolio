@@ -35,7 +35,7 @@
 
 ## حالة التحقق
 
-المستودعان السابقان أصبحا خاصين، وبقي `ali-faisal-portfolio` و`ali1nfosec` عامين. آخر commit في Portfolio هو `eda9c9822fe65cf17618a0453966bb86808fc535`، وآخر commit في Profile README هو `3a96e65095dcae5ec819c2acc57a9c315c9028b5`.
+المستودعان السابقان أصبحا خاصين، وبقي `ali-faisal-portfolio` و`ali1nfosec` عامين. commit المحتوى النهائي في Portfolio هو `eda9c9822fe65cf17618a0453966bb86808fc535`، ثم سُجل التقرير في commit `d39e77a52b460870e3bc5215d57449c8bd8185e7`. آخر commit في Profile README هو `3a96e65095dcae5ec819c2acc57a9c315c9028b5`.
 
 أصبح GitHub Pages مفعّلًا بمصدر `GitHub Actions`. نجحت فحوص الجودة في run [48209974656](https://github.com/ali1nfosec/ali-faisal-portfolio/actions/runs/48209974656)، ونجح النشر في run [48209974682](https://github.com/ali1nfosec/ali-faisal-portfolio/actions/runs/48209974682). يفتح الموقع كزائر على [الرابط المنشور](https://ali1nfosec.github.io/ali-faisal-portfolio/) ويعيد `200` للصفحات الرئيسية و`CV.pdf` والملفات التعليمية. تم تحديث Actions إلى إصدارات Node.js 24 الحالية، ولم يعد تحذير Node.js 20 يظهر في آخر تشغيل.
 
