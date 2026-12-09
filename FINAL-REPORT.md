@@ -1,49 +1,94 @@
-# تقرير انتقال الحساب إلى Learning Portfolio
+# التقرير النهائي لجولة التدقيق والإصلاح
 
 ## القرار المنفذ
 
-تحول الحساب العام من عرض نماذج برمجية لم يكن علي فيصل مرتاحًا لشرحها إلى سجل تعلم أكاديمي وتقني. أصبح التركيز على الاستعداد لدراسة Information Systems Engineering، مع اهتمام مركز بأمن تطبيقات الويب.
+بقي GitHub Pages هو رابط النشر الأساسي. لم أحذف Pages ولم أنقل الموقع إلى Cloudflare Pages أو Netlify، لأن البيئة الحالية لا توفر اتصالًا فعليًا من شبكة يمنية يمكن استخدامه لاختبار البديل أو إثبات أن النقل يحل المشكلة.
 
-تم جعل مستودعي المشاريع السابقين Private عبر GitHub مع الحفاظ على تاريخ الـcommits والملفات. أزيلت روابطهما وصورهما وأزرارهما من Portfolio وProfile README.
+الموقع العام هو:
 
-## المحتوى العام الجديد
+<https://ali1nfosec.github.io/ali-faisal-portfolio/>
 
-يحتوي `ali-faisal-portfolio` الآن على:
+يبقى GitHub هو المستودع الأساسي، ويستمر النشر من مستودع `ali1nfosec/ali-faisal-portfolio` عبر GitHub Actions عند التحديث على `main`.
 
-- صفحة تعريف تعكس التعليم والاتجاه الأكاديمي والمستوى الحقيقي.
-- Learning Portfolio يشرح أمن الويب وهندسة نظم المعلومات والشبكات وLinux والأمن السيبراني والذكاء الاصطناعي.
-- سيرة ذاتية من صفحة واحدة.
-- قاموس عربي إنجليزي.
-- خارطة طريق تطوعية للمبتدئين.
-- ملاحظات عن أمن الويب ونظم المعلومات.
-- مصادر HTB وPortSwigger وOWASP وMDN وNIST وW3C.
-- فحوص آلية تتأكد من وجود الصفحات وعدم عودة روابط أو نصوص المشاريع الخاصة إلى النسخة العامة.
-- ملفات مستقلة لأساسيات قواعد البيانات وSQL، Linux، الشبكات، البرمجة، تحليل وتصميم النظم، الأمن السيبراني، والذكاء الاصطناعي والتحول الرقمي.
-- نسخة `CV.pdf` أكاديمية من صفحة واحدة، مع إبقاء `CV.md` كنص قابل للقراءة.
+## الإصلاحات المنفذة في هذه الجولة
 
-## الصياغة الدقيقة لمسار HTB
+- إضافة زر واضح `Download CV (PDF)` في `cv.html`، مع زر منفصل لفتح `CV.pdf` مباشرة في تبويب جديد.
+- إبقاء `CV.md` كرابط نصي قابل للقراءة.
+- إضافة مؤشرات ترجمة عربية وإنجليزية إلى صفحة CV.
+- إضافة قسم `Learning Library` منظم داخل `learning.html` يربط بملفات الأساسيات التسعة:
+  - Information Systems foundations.
+  - Analysis and design.
+  - Databases and SQL.
+  - Networking fundamentals.
+  - Linux fundamentals.
+  - Programming fundamentals.
+  - Web security notes.
+  - Cybersecurity foundations.
+  - AI and digital transformation.
+- إضافة ترجمة عربية لعناصر صفحة Learning الأساسية، وصفحة Roadmap، وخطوات الخارطة الست.
+- الحفاظ على المستودعات والملفات والمحتوى السابق دون إضافة مشروع جديد أو حذف تاريخ Git.
 
-يظهر في الحساب العام:
+صفحات Markdown التعليمية تبقى إنجليزية في هذه الجولة مع عناوين وروابط عربية واضحة في واجهة الموقع. لم أضع ترجمة آلية غير مراجعة داخل الملاحظات التقنية حتى لا تُعرض مصطلحات أمنية بصورة غير دقيقة.
 
-`HTB Academy — Web Penetration Tester Job-Role Path`
+## سبب مشكلة الوصول من اليمن: ما ثبت وما لم يثبت
 
-تصف هذه العبارة مسارًا تدريبيًا أتممت دراسته وفق سجلي الشخصي. لا يظهر ادعاء `HTB CWES Certified`. صفحة HTB الرسمية تميز بين إكمال المسار وبين الاعتماد الذي يتطلب استكمال المسار ثم اختبارًا عمليًا وتقريرًا احترافيًا [1] [2].
+لا توجد من البيئة الحالية شبكة يمنية أو مزود إنترنت يمني، لذلك لا يمكن تحديد أن الحجب من اليمن سببه GitHub أو Fastly أو DNS أو مزودًا محليًا بعينه. لا يوجد دليل صالح للجزم بسبب إقليمي اعتمادًا على اختبار خارجي واحد.
 
-## ما لم أضعه
+الاختبار الخارجي من بيئة Manus Sandbox أعطى النتائج التالية:
 
-لم أضع عددًا غير موثق لمختبرات PortSwigger، ولم أضف تقارير اختراق أو خبرات وظيفية أو شهادات لم تُرسل تفاصيلها. لم أصف نفسي كخبير Linux أو مطور Full-Stack أو مختبر اختراق محترف.
+- DNS أعاد عناوين GitHub Pages IPv4 التالية: `185.199.108.153` و`185.199.109.153` و`185.199.110.153` و`185.199.111.153`، إضافة إلى عناوين IPv6 من نطاق GitHub.
+- طلب `HEAD` مع تتبع إعادة التوجيه إلى `https://ali1nfosec.github.io/ali-faisal-portfolio/` أعاد `HTTP/2 200`.
+- الاستجابة حملت شهادة `CN = *.github.io` صادرة من Let's Encrypt.
+- صلاحية الشهادة التي ظهرت في الفحص الخارجي: من `28 Nov 2026` إلى `26 Feb 2027`.
+- لم يظهر تحويل خاطئ أو خطأ TLS أو خطأ DNS من البيئة الخارجية.
 
-## حالة التحقق
+هذه النتائج تثبت سلامة النطاق من نقطة الاختبار الخارجية فقط. لا تثبت أن الرابط يفتح من اليمن دون VPN.
 
-المستودعان السابقان أصبحا خاصين، وبقي `ali-faisal-portfolio` و`ali1nfosec` عامين. commit المحتوى النهائي في Portfolio هو `eda9c9822fe65cf17618a0453966bb86808fc535`، وآخر commit في Portfolio هو `e24899fcd6a603301fb332abd315309684499d0b`. آخر commit في Profile README هو `3a96e65095dcae5ec819c2acc57a9c315c9028b5`.
+## اختبار اليمن دون VPN
 
-أصبح GitHub Pages مفعّلًا بمصدر `GitHub Actions`. نجحت فحوص الجودة في run [48209974656](https://github.com/ali1nfosec/ali-faisal-portfolio/actions/runs/48209974656)، ونجح النشر في run [48209974682](https://github.com/ali1nfosec/ali-faisal-portfolio/actions/runs/48209974682). يفتح الموقع كزائر على [الرابط المنشور](https://ali1nfosec.github.io/ali-faisal-portfolio/) ويعيد `200` للصفحات الرئيسية و`CV.pdf` والملفات التعليمية. تم تحديث Actions إلى إصدارات Node.js 24 الحالية، ولم يعد تحذير Node.js 20 يظهر في آخر تشغيل.
+لم يُنفذ اختبار فعلي من شبكة يمنية في هذه الجولة، ولا أضع له علامة نجاح. يلزم اختبار المستخدم من هاتف داخل اليمن مع إيقاف VPN وبيانات الهاتف أو Wi‑Fi المحلي. يجب فتح الرابط الكامل ثم تسجيل النتيجة، ووقت الاختبار، واسم الشبكة أو مزود الخدمة، ونوع الخطأ إن ظهر.
 
-## References
+إذا فشل الرابط، يمكن تجربة DNS تلقائيًا ثم DNS عام مثل `1.1.1.1` أو `8.8.8.8`، مع الاحتفاظ بلقطة الخطأ. تغيير DNS لا يحل حجب عنوان IP أو حجب نطاق `github.io`، لذلك يجب تسجيل الفرق بين فشل DNS وفشل HTTPS وفشل فتح الصفحة بعد نجاح الاتصال.
 
-[1]: https://academy.hackthebox.com/path/preview/web-penetration-tester "HTB Web Penetration Tester Job Role Path"
-[2]: https://academy.hackthebox.com/preview/certifications/htb-certified-web-exploitation-specialist "HTB Certified Web Exploitation Specialist"
-[3]: https://portswigger.net/web-security/learning-paths "PortSwigger Web Security Academy Learning Paths"
-[4]: https://owasp.org/www-project-web-security-testing-guide/ "OWASP Web Security Testing Guide"
-[5]: https://www.nist.gov/cyberframework "NIST Cybersecurity Framework"
-[6]: https://www.nist.gov/itl/ai-risk-management-framework "NIST AI Risk Management Framework"
+## نتائج الفحوص المحلية
+
+- `./build-static.sh`: نجح.
+- `git diff --check`: نجح.
+- `node --check site.js`: نجح.
+- `node tests/verify.mjs`: نجح، بما في ذلك الصفحات والمسارات والروابط المحلية وفحوص النطاق العام.
+- فحص ملفات HTML الثلاثة المعدلة: يحتوي كل ملف على مؤشرات ترجمة عربية وإنجليزية.
+- `CV.pdf`: موجود، وحجمه `50,880` بايت. وكان قد اجتاز سابقًا فحص الصفحة الواحدة A4 والفحص البصري و`VERIFY PASS`.
+
+## حالة الحساب والمستودعات
+
+المستودعات العامة:
+
+- Portfolio: <https://github.com/ali1nfosec/ali-faisal-portfolio>
+- Profile: <https://github.com/ali1nfosec>
+
+المستودعات السابقة بقيت خاصة مع الحفاظ على تاريخها وملفاتها:
+
+- `ali1nfosec/athar-volunteer-operations`
+- `ali1nfosec/digital-trust-lab`
+
+لم يظهر في النسخة العامة المعدلة رابط أو صورة أو نص يشير إلى المشروعين السابقين وفق اختبار النطاق العام المحلي.
+
+## ملفات التسليم
+
+- الموقع: <https://ali1nfosec.github.io/ali-faisal-portfolio/>
+- السيرة PDF: <https://ali1nfosec.github.io/ali-faisal-portfolio/CV.pdf>
+- السيرة النصية: <https://ali1nfosec.github.io/ali-faisal-portfolio/CV.md>
+- التقرير الحالي: <https://ali1nfosec.github.io/ali-faisal-portfolio/FINAL-REPORT.md>
+
+## حالة النشر والـ commit
+
+آخر commit محلي قبل رفع هذه الجولة كان `a538bd7`، ثم أضيفت تعديلات CV وLearning وRoadmap والتقرير وأعيد بناء النسخة الثابتة. يجب أخذ رقم commit المنشور من GitHub بعد اكتمال عملية الرفع ونجاح تشغيل Actions؛ لا أعتبر رقم commit المحلي دليلًا على أن النسخة المنشورة حدثت.
+
+كانت آخر عمليات النشر المعروفة قبل هذه الجولة:
+
+- Quality run: `48209974656`
+- Deploy run: `48209974682`
+
+## المشكلة المتبقية
+
+المشكلة الوحيدة التي لا يمكن حسمها من هذه البيئة هي قابلية الوصول من شبكة يمنية فعلية دون VPN. الموقع سليم من نقطة الاختبار الخارجية، لكن اعتماد الرابط النهائي لليمن يحتاج نتيجة هاتف داخل اليمن. لم أفعّل استضافة بديلة لأن اختبارها من اليمن غير متاح، ولأن حذف GitHub Pages قبل إثبات البديل سيزيد المخاطرة بدل حلها.
