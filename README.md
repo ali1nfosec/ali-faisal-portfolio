@@ -8,7 +8,7 @@
 
 - [الصفحة الشخصية](index.html)
 - [Learning Portfolio](learning.html)
-- [الموقع المنشور](https://gleeful-pixie-c42c4f.netlify.app/)
+- [الموقع المنشور](https://hilarious-gelato-d7b1d2.netlify.app/)
 - [السيرة الذاتية PDF](CV.pdf) · [النسخة النصية](CV.md)
 - [خارطة المبتدئين](ROADMAP.md)
 - [القاموس العربي الإنجليزي](docs/glossary.md)

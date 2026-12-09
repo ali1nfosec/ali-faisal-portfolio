@@ -6,7 +6,7 @@
 
 الموقع العام هو:
 
-<https://gleeful-pixie-c42c4f.netlify.app/>
+<https://hilarious-gelato-d7b1d2.netlify.app/>
 
 يبقى GitHub هو المستودع الأساسي، ويستمر النشر من مستودع `ali1nfosec/ali-faisal-portfolio` عبر GitHub Actions عند التحديث على `main`.
 
@@ -37,7 +37,7 @@
 الاختبار الخارجي من بيئة Manus Sandbox أعطى النتائج التالية:
 
 - DNS أعاد عناوين GitHub Pages IPv4 التالية: `185.199.108.153` و`185.199.109.153` و`185.199.110.153` و`185.199.111.153`، إضافة إلى عناوين IPv6 من نطاق GitHub.
-- طلب `HEAD` مع تتبع إعادة التوجيه إلى `https://gleeful-pixie-c42c4f.netlify.app/` أعاد `HTTP/2 200`.
+- طلب `HEAD` مع تتبع إعادة التوجيه إلى `https://hilarious-gelato-d7b1d2.netlify.app/` أعاد `HTTP/2 200`.
 - الاستجابة حملت شهادة `CN = *.github.io` صادرة من Let's Encrypt.
 - صلاحية الشهادة التي ظهرت في الفحص الخارجي: من `28 Nov 2026` إلى `26 Feb 2027`.
 - لم يظهر تحويل خاطئ أو خطأ TLS أو خطأ DNS من البيئة الخارجية.
@@ -75,10 +75,10 @@
 
 ## ملفات التسليم
 
-- الموقع: <https://gleeful-pixie-c42c4f.netlify.app/>
-- السيرة PDF: <https://gleeful-pixie-c42c4f.netlify.app/CV.pdf>
-- السيرة النصية: <https://gleeful-pixie-c42c4f.netlify.app/CV.md>
-- التقرير الحالي: <https://gleeful-pixie-c42c4f.netlify.app/FINAL-REPORT.md>
+- الموقع: <https://hilarious-gelato-d7b1d2.netlify.app/>
+- السيرة PDF: <https://hilarious-gelato-d7b1d2.netlify.app/CV.pdf>
+- السيرة النصية: <https://hilarious-gelato-d7b1d2.netlify.app/CV.md>
+- التقرير الحالي: <https://hilarious-gelato-d7b1d2.netlify.app/FINAL-REPORT.md>
 
 ## حالة النشر والـ commit
 
@@ -97,11 +97,11 @@
 
 تم نشر نسخة عامة بديلة على Netlify بعد تعذر إكمال ربط GitHub بسبب خطأ OAuth من نوع `Invalid state key`. الرابط العام هو:
 
-- الموقع البديل: <https://gleeful-pixie-c42c4f.netlify.app/>
-- السيرة PDF: <https://gleeful-pixie-c42c4f.netlify.app/CV.pdf>
-- صفحة CV: <https://gleeful-pixie-c42c4f.netlify.app/cv.html>
-- مكتبة التعلم: <https://gleeful-pixie-c42c4f.netlify.app/learning.html>
-- خارطة الطريق: <https://gleeful-pixie-c42c4f.netlify.app/roadmap.html>
-- القاموس: <https://gleeful-pixie-c42c4f.netlify.app/glossary.html>
+- الموقع البديل: <https://hilarious-gelato-d7b1d2.netlify.app/>
+- السيرة PDF: <https://hilarious-gelato-d7b1d2.netlify.app/CV.pdf>
+- صفحة CV: <https://hilarious-gelato-d7b1d2.netlify.app/cv.html>
+- مكتبة التعلم: <https://hilarious-gelato-d7b1d2.netlify.app/learning.html>
+- خارطة الطريق: <https://hilarious-gelato-d7b1d2.netlify.app/roadmap.html>
+- القاموس: <https://hilarious-gelato-d7b1d2.netlify.app/glossary.html>
 
 اختُبرت هذه المسارات من بيئة خارجية وأعادت `HTTP 200`، كما أعاد ملف `CV.pdf` نوع `application/pdf` بالحجم المتوقع. هذا نشر يدوي عام من نسخة `dist`، وليس ربطًا تلقائيًا بمستودع GitHub؛ لذلك يبقى GitHub Pages والنشر من GitHub Actions محفوظين كمسار أساسي احتياطي. لم يُنفذ اختبار فعلي من شبكة يمنية، لذلك لا أصف الوصول من اليمن بأنه مثبت.
