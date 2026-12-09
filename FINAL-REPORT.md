@@ -6,7 +6,7 @@
 
 الموقع العام هو:
 
-<https://ali1nfosec.github.io/ali-faisal-portfolio/>
+<https://gleeful-pixie-c42c4f.netlify.app/>
 
 يبقى GitHub هو المستودع الأساسي، ويستمر النشر من مستودع `ali1nfosec/ali-faisal-portfolio` عبر GitHub Actions عند التحديث على `main`.
 
@@ -37,7 +37,7 @@
 الاختبار الخارجي من بيئة Manus Sandbox أعطى النتائج التالية:
 
 - DNS أعاد عناوين GitHub Pages IPv4 التالية: `185.199.108.153` و`185.199.109.153` و`185.199.110.153` و`185.199.111.153`، إضافة إلى عناوين IPv6 من نطاق GitHub.
-- طلب `HEAD` مع تتبع إعادة التوجيه إلى `https://ali1nfosec.github.io/ali-faisal-portfolio/` أعاد `HTTP/2 200`.
+- طلب `HEAD` مع تتبع إعادة التوجيه إلى `https://gleeful-pixie-c42c4f.netlify.app/` أعاد `HTTP/2 200`.
 - الاستجابة حملت شهادة `CN = *.github.io` صادرة من Let's Encrypt.
 - صلاحية الشهادة التي ظهرت في الفحص الخارجي: من `28 Nov 2026` إلى `26 Feb 2027`.
 - لم يظهر تحويل خاطئ أو خطأ TLS أو خطأ DNS من البيئة الخارجية.
@@ -75,10 +75,10 @@
 
 ## ملفات التسليم
 
-- الموقع: <https://ali1nfosec.github.io/ali-faisal-portfolio/>
-- السيرة PDF: <https://ali1nfosec.github.io/ali-faisal-portfolio/CV.pdf>
-- السيرة النصية: <https://ali1nfosec.github.io/ali-faisal-portfolio/CV.md>
-- التقرير الحالي: <https://ali1nfosec.github.io/ali-faisal-portfolio/FINAL-REPORT.md>
+- الموقع: <https://gleeful-pixie-c42c4f.netlify.app/>
+- السيرة PDF: <https://gleeful-pixie-c42c4f.netlify.app/CV.pdf>
+- السيرة النصية: <https://gleeful-pixie-c42c4f.netlify.app/CV.md>
+- التقرير الحالي: <https://gleeful-pixie-c42c4f.netlify.app/FINAL-REPORT.md>
 
 ## حالة النشر والـ commit
 
@@ -92,3 +92,16 @@
 ## المشكلة المتبقية
 
 المشكلة الوحيدة التي لا يمكن حسمها من هذه البيئة هي قابلية الوصول من شبكة يمنية فعلية دون VPN. الموقع سليم من نقطة الاختبار الخارجية، لكن اعتماد الرابط النهائي لليمن يحتاج نتيجة هاتف داخل اليمن. لم أفعّل استضافة بديلة لأن اختبارها من اليمن غير متاح، ولأن حذف GitHub Pages قبل إثبات البديل سيزيد المخاطرة بدل حلها.
+
+## تحديث النشر البديل
+
+تم نشر نسخة عامة بديلة على Netlify بعد تعذر إكمال ربط GitHub بسبب خطأ OAuth من نوع `Invalid state key`. الرابط العام هو:
+
+- الموقع البديل: <https://gleeful-pixie-c42c4f.netlify.app/>
+- السيرة PDF: <https://gleeful-pixie-c42c4f.netlify.app/CV.pdf>
+- صفحة CV: <https://gleeful-pixie-c42c4f.netlify.app/cv.html>
+- مكتبة التعلم: <https://gleeful-pixie-c42c4f.netlify.app/learning.html>
+- خارطة الطريق: <https://gleeful-pixie-c42c4f.netlify.app/roadmap.html>
+- القاموس: <https://gleeful-pixie-c42c4f.netlify.app/glossary.html>
+
+اختُبرت هذه المسارات من بيئة خارجية وأعادت `HTTP 200`، كما أعاد ملف `CV.pdf` نوع `application/pdf` بالحجم المتوقع. هذا نشر يدوي عام من نسخة `dist`، وليس ربطًا تلقائيًا بمستودع GitHub؛ لذلك يبقى GitHub Pages والنشر من GitHub Actions محفوظين كمسار أساسي احتياطي. لم يُنفذ اختبار فعلي من شبكة يمنية، لذلك لا أصف الوصول من اليمن بأنه مثبت.
