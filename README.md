@@ -8,7 +8,7 @@
 
 - [الصفحة الشخصية](index.html)
 - [Learning Portfolio](learning.html)
-- [السيرة الذاتية](CV.md)
+- [السيرة الذاتية PDF](CV.pdf) · [النسخة النصية](CV.md)
 - [خارطة المبتدئين](ROADMAP.md)
 - [القاموس العربي الإنجليزي](docs/glossary.md)
 - [مصادر التعلم الرسمية](docs/sources.md)
