@@ -1,107 +1,77 @@
 # التقرير النهائي لجولة التدقيق والإصلاح
 
-## القرار المنفذ
+## الحالة الحالية
 
-بقي GitHub Pages هو رابط النشر الأساسي. لم أحذف Pages ولم أنقل الموقع إلى Cloudflare Pages أو Netlify، لأن البيئة الحالية لا توفر اتصالًا فعليًا من شبكة يمنية يمكن استخدامه لاختبار البديل أو إثبات أن النقل يحل المشكلة.
+الرابط الرسمي هو:
 
-الموقع العام هو:
+<https://ali-faisal-portfolio.netlify.app/>
 
-<https://hilarious-gelato-d7b1d2.netlify.app/>
+تمت إعادة تسمية موقع Netlify من `hilarious-gelato-d7b1d2` إلى `ali-faisal-portfolio`، وأصبح الموقع العام داخل فريق Netlify `malek-0x` الظاهر في جلسة الحساب الحالية. لم يتم شراء نطاق أو تفعيل خطة مدفوعة.
 
-يبقى GitHub هو المستودع الأساسي، ويستمر النشر من مستودع `ali1nfosec/ali-faisal-portfolio` عبر GitHub Actions عند التحديث على `main`.
-
-## الإصلاحات المنفذة في هذه الجولة
-
-- إضافة زر واضح `Download CV (PDF)` في `cv.html`، مع زر منفصل لفتح `CV.pdf` مباشرة في تبويب جديد.
-- إبقاء `CV.md` كرابط نصي قابل للقراءة.
-- إضافة مؤشرات ترجمة عربية وإنجليزية إلى صفحة CV.
-- إضافة قسم `Learning Library` منظم داخل `learning.html` يربط بملفات الأساسيات التسعة:
-  - Information Systems foundations.
-  - Analysis and design.
-  - Databases and SQL.
-  - Networking fundamentals.
-  - Linux fundamentals.
-  - Programming fundamentals.
-  - Web security notes.
-  - Cybersecurity foundations.
-  - AI and digital transformation.
-- إضافة ترجمة عربية لعناصر صفحة Learning الأساسية، وصفحة Roadmap، وخطوات الخارطة الست.
-- الحفاظ على المستودعات والملفات والمحتوى السابق دون إضافة مشروع جديد أو حذف تاريخ Git.
-
-صفحات Markdown التعليمية تبقى إنجليزية في هذه الجولة مع عناوين وروابط عربية واضحة في واجهة الموقع. لم أضع ترجمة آلية غير مراجعة داخل الملاحظات التقنية حتى لا تُعرض مصطلحات أمنية بصورة غير دقيقة.
-
-## سبب مشكلة الوصول من اليمن: ما ثبت وما لم يثبت
-
-لا توجد من البيئة الحالية شبكة يمنية أو مزود إنترنت يمني، لذلك لا يمكن تحديد أن الحجب من اليمن سببه GitHub أو Fastly أو DNS أو مزودًا محليًا بعينه. لا يوجد دليل صالح للجزم بسبب إقليمي اعتمادًا على اختبار خارجي واحد.
-
-الاختبار الخارجي من بيئة Manus Sandbox أعطى النتائج التالية:
-
-- DNS أعاد عناوين GitHub Pages IPv4 التالية: `185.199.108.153` و`185.199.109.153` و`185.199.110.153` و`185.199.111.153`، إضافة إلى عناوين IPv6 من نطاق GitHub.
-- طلب `HEAD` مع تتبع إعادة التوجيه إلى `https://hilarious-gelato-d7b1d2.netlify.app/` أعاد `HTTP/2 200`.
-- الاستجابة حملت شهادة `CN = *.github.io` صادرة من Let's Encrypt.
-- صلاحية الشهادة التي ظهرت في الفحص الخارجي: من `28 Nov 2026` إلى `26 Feb 2027`.
-- لم يظهر تحويل خاطئ أو خطأ TLS أو خطأ DNS من البيئة الخارجية.
-
-هذه النتائج تثبت سلامة النطاق من نقطة الاختبار الخارجية فقط. لا تثبت أن الرابط يفتح من اليمن دون VPN.
-
-## اختبار اليمن دون VPN
-
-لم يُنفذ اختبار فعلي من شبكة يمنية في هذه الجولة، ولا أضع له علامة نجاح. يلزم اختبار المستخدم من هاتف داخل اليمن مع إيقاف VPN وبيانات الهاتف أو Wi‑Fi المحلي. يجب فتح الرابط الكامل ثم تسجيل النتيجة، ووقت الاختبار، واسم الشبكة أو مزود الخدمة، ونوع الخطأ إن ظهر.
-
-إذا فشل الرابط، يمكن تجربة DNS تلقائيًا ثم DNS عام مثل `1.1.1.1` أو `8.8.8.8`، مع الاحتفاظ بلقطة الخطأ. تغيير DNS لا يحل حجب عنوان IP أو حجب نطاق `github.io`، لذلك يجب تسجيل الفرق بين فشل DNS وفشل HTTPS وفشل فتح الصفحة بعد نجاح الاتصال.
-
-## نتائج الفحوص المحلية
-
-- `./build-static.sh`: نجح.
-- `git diff --check`: نجح.
-- `node --check site.js`: نجح.
-- `node tests/verify.mjs`: نجح، بما في ذلك الصفحات والمسارات والروابط المحلية وفحوص النطاق العام.
-- فحص ملفات HTML الثلاثة المعدلة: يحتوي كل ملف على مؤشرات ترجمة عربية وإنجليزية.
-- `CV.pdf`: موجود، وحجمه `50,880` بايت. وكان قد اجتاز سابقًا فحص الصفحة الواحدة A4 والفحص البصري و`VERIFY PASS`.
-
-## حالة الحساب والمستودعات
-
-المستودعات العامة:
+GitHub هو مصدر الملفات الأساسي:
 
 - Portfolio: <https://github.com/ali1nfosec/ali-faisal-portfolio>
 - Profile: <https://github.com/ali1nfosec>
 
-المستودعات السابقة بقيت خاصة مع الحفاظ على تاريخها وملفاتها:
+## الإصلاحات المنفذة
 
-- `ali1nfosec/athar-volunteer-operations`
-- `ali1nfosec/digital-trust-lab`
+- استكمال علامات الترجمة في الصفحات `index.html` و`learning.html` و`cv.html` و`roadmap.html` و`glossary.html`.
+- ترجمة البطاقات والحالات والفقرات والأزرار والروابط وتعريفات Glossary نفسها.
+- إضافة ترجمة لعناوين المتصفح، وتسميات زر اللغة وقائمة الهاتف.
+- استمرار اللغة المختارة عبر الصفحات باستخدام `localStorage` مع ضبط `RTL/LTR`.
+- تحديث رابط Portfolio داخل `CV.md` إلى الرابط الرسمي الجديد.
+- إنشاء `CV.pdf` جديد بالرابط الرسمي الجديد. الملف صفحة واحدة بمقاس A4.
+- إبقاء ملفات Markdown التعليمية English-first مع ترجمة واجهة الموقع، حتى لا توحي الواجهة بوجود ترجمة كاملة لمحتوى لم يُترجم كاملًا.
+- إبقاء المستودعين السابقين وملفاتهما وتاريخهما دون حذف.
 
-لم يظهر في النسخة العامة المعدلة رابط أو صورة أو نص يشير إلى المشروعين السابقين وفق اختبار النطاق العام المحلي.
+## إعداد Netlify وGitHub
 
-## ملفات التسليم
+تم ضبط موقع Netlify بالبيانات التالية:
 
-- الموقع: <https://hilarious-gelato-d7b1d2.netlify.app/>
-- السيرة PDF: <https://hilarious-gelato-d7b1d2.netlify.app/CV.pdf>
-- السيرة النصية: <https://hilarious-gelato-d7b1d2.netlify.app/CV.md>
-- التقرير الحالي: <https://hilarious-gelato-d7b1d2.netlify.app/FINAL-REPORT.md>
+- Site name: `ali-faisal-portfolio`
+- Site URL: <https://ali-faisal-portfolio.netlify.app/>
+- Git provider: GitHub
+- Repository: `ali1nfosec/ali-faisal-portfolio`
+- Production branch: `main`
+- Build command: `bash build-static.sh`
+- Publish directory: `dist`
+- Team/account shown by Netlify API: `malek-0x`
 
-## حالة النشر والـ commit
+إعداد الربط موجود داخل إعدادات الموقع، وليس داخل ملفات المشروع أو README. لم تُكتب أي رموز وصول داخل Git أو الملفات. الاختبار النهائي للنشر التلقائي يعتمد على commit آمن بعد هذا التقرير؛ يجب أن يظهر له Deploy جديد في Netlify مع بقاء `main` هو فرع الإنتاج.
 
-آخر commit محلي قبل رفع هذه الجولة كان `a538bd7`، ثم أضيفت تعديلات CV وLearning وRoadmap والتقرير وأعيد بناء النسخة الثابتة. يجب أخذ رقم commit المنشور من GitHub بعد اكتمال عملية الرفع ونجاح تشغيل Actions؛ لا أعتبر رقم commit المحلي دليلًا على أن النسخة المنشورة حدثت.
+## نتائج الفحوص المحلية
 
-كانت آخر عمليات النشر المعروفة قبل هذه الجولة:
+- `node --check site.js`: نجح.
+- `node tests/verify.mjs`: نجح.
+- `git diff --check`: نجح.
+- `./build-static.sh`: نجح.
+- `CV.pdf`: صفحة واحدة A4، والرابط الموجود داخله هو `https://ali-faisal-portfolio.netlify.app/`.
+- لا توجد روابط نشر إلى نطاق GitHub Pages أو Manus في الملفات الرسمية المعدلة.
+- المستودعان `athar-volunteer-operations` و`digital-trust-lab` بقيا Private.
+- مستودعا Portfolio وProfile بقيا Public.
 
-- Quality run: `48209974656`
-- Deploy run: `48209974682`
+## مسارات الاختبار العامة
 
-## المشكلة المتبقية
+- <https://ali-faisal-portfolio.netlify.app/>
+- <https://ali-faisal-portfolio.netlify.app/learning.html>
+- <https://ali-faisal-portfolio.netlify.app/cv.html>
+- <https://ali-faisal-portfolio.netlify.app/roadmap.html>
+- <https://ali-faisal-portfolio.netlify.app/glossary.html>
+- <https://ali-faisal-portfolio.netlify.app/CV.pdf>
+- <https://ali-faisal-portfolio.netlify.app/CV.md>
+- <https://ali-faisal-portfolio.netlify.app/docs/learning-status.md>
+- <https://ali-faisal-portfolio.netlify.app/docs/glossary.md>
 
-المشكلة الوحيدة التي لا يمكن حسمها من هذه البيئة هي قابلية الوصول من شبكة يمنية فعلية دون VPN. الموقع سليم من نقطة الاختبار الخارجية، لكن اعتماد الرابط النهائي لليمن يحتاج نتيجة هاتف داخل اليمن. لم أفعّل استضافة بديلة لأن اختبارها من اليمن غير متاح، ولأن حذف GitHub Pages قبل إثبات البديل سيزيد المخاطرة بدل حلها.
+يجب فتح هذه الروابط في نافذة خاصة أو دون تسجيل دخول. اختبار الوصول الخارجي لا يثبت الوصول من شبكة يمنية.
 
-## تحديث النشر البديل
+## اختبار اللغة
 
-تم نشر نسخة عامة بديلة على Netlify بعد تعذر إكمال ربط GitHub بسبب خطأ OAuth من نوع `Invalid state key`. الرابط العام هو:
+في كل صفحة، اضغط زر `العربية` ثم انتقل إلى صفحة أخرى. يجب أن تبقى العربية مفعلة، وأن يتغير اتجاه الصفحة إلى RTL. اضغط `English` للعودة إلى LTR. تم دعم عناوين الصفحات وتسميات قائمة الهاتف ضمن نفس منطق اللغة.
 
-- الموقع البديل: <https://hilarious-gelato-d7b1d2.netlify.app/>
-- السيرة PDF: <https://hilarious-gelato-d7b1d2.netlify.app/CV.pdf>
-- صفحة CV: <https://hilarious-gelato-d7b1d2.netlify.app/cv.html>
-- مكتبة التعلم: <https://hilarious-gelato-d7b1d2.netlify.app/learning.html>
-- خارطة الطريق: <https://hilarious-gelato-d7b1d2.netlify.app/roadmap.html>
-- القاموس: <https://hilarious-gelato-d7b1d2.netlify.app/glossary.html>
+## الوصول من اليمن
 
-اختُبرت هذه المسارات من بيئة خارجية وأعادت `HTTP 200`، كما أعاد ملف `CV.pdf` نوع `application/pdf` بالحجم المتوقع. هذا نشر يدوي عام من نسخة `dist`، وليس ربطًا تلقائيًا بمستودع GitHub؛ لذلك يبقى GitHub Pages والنشر من GitHub Actions محفوظين كمسار أساسي احتياطي. لم يُنفذ اختبار فعلي من شبكة يمنية، لذلك لا أصف الوصول من اليمن بأنه مثبت.
+لم يُنفذ اختبار فعلي من شبكة يمنية دون VPN. لا أصف الوصول من اليمن بأنه مثبت. للاختبار، افتح الرابط الرسمي من هاتف داخل اليمن بعد إيقاف VPN، باستخدام بيانات الهاتف أو Wi‑Fi المحلي، ثم سجّل الصفحة التي فشلت ووقت الاختبار واسم الشبكة ونوع الخطأ.
+
+## ملاحظات الملكية
+
+يظهر الموقع في فريق Netlify `malek-0x` داخل الجلسة التي تم بها إنشاء الحساب ونشر الموقع. يمكن تأكيد الملكية يدويًا بفتح Netlify Dashboard ثم Teams ثم `malek-0x`، وفتح مشروع `ali-faisal-portfolio` ومراجعة Repository وDeploys وAccess. لا ينبغي مشاركة أي رمز وصول أو كلمة مرور.

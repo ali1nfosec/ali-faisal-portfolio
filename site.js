@@ -14,11 +14,17 @@
       if (value.includes('<')) el.innerHTML = value;
       else el.textContent = value;
     });
+    document.querySelectorAll('title[data-en][data-ar]').forEach((el) => {
+      el.textContent = el.dataset[window.siteLang];
+    });
     document.querySelectorAll('[data-lang-label]').forEach((el) => {
       el.textContent = window.siteLang === 'ar' ? 'English' : 'العربية';
     });
     document.querySelectorAll('[data-lang-toggle]').forEach((button) => {
       button.setAttribute('aria-label', window.siteLang === 'ar' ? 'Switch to English' : 'التبديل إلى العربية');
+    });
+    document.querySelectorAll('[data-menu-toggle]').forEach((button) => {
+      button.setAttribute('aria-label', window.siteLang === 'ar' ? 'فتح القائمة' : 'Open menu');
     });
     window.dispatchEvent(new CustomEvent('languagechange', { detail: { lang: window.siteLang } }));
   }

@@ -10,7 +10,7 @@ for (const page of requiredPages) {
   const path = join(root, page);
   if (!statSync(path).isFile()) throw new Error(`Missing page: ${page}`);
   const html = readFileSync(path, 'utf8');
-  if (!html.includes('<title>')) throw new Error(`Missing title: ${page}`);
+  if (!html.includes('<title')) throw new Error(`Missing title: ${page}`);
   if (!html.includes('site.js')) throw new Error(`Missing shared script: ${page}`);
 }
 

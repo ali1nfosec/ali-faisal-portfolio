@@ -4,7 +4,7 @@
 
 Email: ali.infosec01@gmail.com  
 GitHub: https://github.com/ali1nfosec  
-Learning portfolio: https://github.com/ali1nfosec/ali-faisal-portfolio
+Learning portfolio: https://ali-faisal-portfolio.netlify.app/
 
 ## Profile
 
