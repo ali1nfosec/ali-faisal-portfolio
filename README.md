@@ -7,7 +7,7 @@
 ## ابدأ من هنا
 
 - [الصفحة الشخصية](index.html)
-- [Learning Portfolio](learning.html)
+- [Learning Portfolio](https://ali-faisal-portfolio.netlify.app/)
 - [الموقع المنشور](https://ali-faisal-portfolio.netlify.app/)
 - [السيرة الذاتية PDF](CV.pdf) · [النسخة النصية](CV.md)
 - [خارطة المبتدئين](ROADMAP.md)
