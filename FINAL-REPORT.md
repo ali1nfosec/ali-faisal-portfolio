@@ -37,7 +37,7 @@ GitHub هو مصدر الملفات الأساسي:
 - Publish directory: `dist`
 - Team/account shown by Netlify API: `malek-0x`
 
-إعداد الربط موجود داخل إعدادات الموقع، وليس داخل ملفات المشروع أو README. لم تُكتب أي رموز وصول داخل Git أو الملفات. الاختبار النهائي للنشر التلقائي يعتمد على commit آمن بعد هذا التقرير؛ يجب أن يظهر له Deploy جديد في Netlify مع بقاء `main` هو فرع الإنتاج.
+إعداد الربط موجود داخل إعدادات الموقع، وليس داخل ملفات المشروع أو README. لم تُكتب أي رموز وصول داخل Git أو الملفات. تم اختبار النشر التلقائي عبر GitHub Actions. Workflow `Deploy to Netlify` نجح للـcommit `b8cd638ef14f9f43098028c2e4a2c8a2cde09269`، ورفع مجلد `dist` إلى موقع Netlify نفسه.
 
 ## نتائج الفحوص المحلية
 
@@ -46,6 +46,8 @@ GitHub هو مصدر الملفات الأساسي:
 - `git diff --check`: نجح.
 - `./build-static.sh`: نجح.
 - `CV.pdf`: صفحة واحدة A4، والرابط الموجود داخله هو `https://ali-faisal-portfolio.netlify.app/`.
+- جميع مسارات الموقع العامة أعادت HTTP 200 بعد النشر.
+- GitHub Actions: Workflow النشر إلى Netlify نجح للـcommit `b8cd638`.
 - لا توجد روابط نشر إلى نطاق GitHub Pages أو Manus في الملفات الرسمية المعدلة.
 - المستودعان `athar-volunteer-operations` و`digital-trust-lab` بقيا Private.
 - مستودعا Portfolio وProfile بقيا Public.
