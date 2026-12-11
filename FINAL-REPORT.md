@@ -6,7 +6,7 @@
 
 <https://ali-faisal-portfolio.netlify.app/>
 
-تمت إعادة تسمية موقع Netlify من `hilarious-gelato-d7b1d2` إلى `ali-faisal-portfolio`، وأصبح الموقع العام داخل فريق Netlify `malek-0x` الظاهر في جلسة الحساب الحالية. لم يتم شراء نطاق أو تفعيل خطة مدفوعة.
+تم اعتماد اسم موقع Netlify `ali-faisal-portfolio`، وأصبح الموقع العام داخل فريق Netlify `malek-0x` الظاهر في جلسة الحساب الحالية. لم يتم شراء نطاق أو تفعيل خطة مدفوعة.
 
 GitHub هو مصدر الملفات الأساسي:
 
