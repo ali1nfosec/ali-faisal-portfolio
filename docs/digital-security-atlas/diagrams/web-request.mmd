@@ -1,0 +1,22 @@
+sequenceDiagram
+    autonumber
+    actor Person
+    participant Browser
+    participant Resolver
+    participant Service
+    participant App
+    participant Store
+    Person->>Browser: Enter a service name
+    Browser->>Resolver: Resolve the domain name
+    Resolver-->>Browser: Return relevant DNS records
+    Browser->>Service: Establish a protected connection when HTTPS is used
+    Browser->>Service: Send an HTTP request
+    Service->>App: Apply application rules
+    App->>App: Check identity permissions and input
+    opt The application needs stored data
+        App->>Store: Read or update an authorized record
+        Store-->>App: Return the result
+    end
+    App-->>Service: Return the application result
+    Service-->>Browser: Return an HTTP response
+    Browser-->>Person: Render the result

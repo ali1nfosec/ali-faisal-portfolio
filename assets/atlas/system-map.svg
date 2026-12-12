@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 500" role="img" aria-labelledby="title desc">
+  <title id="title">Connected digital systems</title>
+  <desc id="desc">A person and connected devices linked through a network to digital services and information.</desc>
+  <defs>
+    <linearGradient id="path" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#9df5cf"/><stop offset="1" stop-color="#55b5ff"/></linearGradient>
+    <linearGradient id="core" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#26365e"/><stop offset="1" stop-color="#121a34"/></linearGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="8" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <g fill="none" stroke="url(#path)" stroke-opacity=".72" stroke-width="2">
+    <path d="M280 244 116 113M280 244 433 106M280 244 469 332M280 244 119 367M116 113 72 252M433 106 498 210M469 332 390 420M119 367 65 291" stroke-dasharray="5 8"/>
+    <circle cx="280" cy="244" r="119" stroke-opacity=".18"/><circle cx="280" cy="244" r="151" stroke-opacity=".11"/>
+  </g>
+  <g filter="url(#glow)" fill="#a1f3d0"><circle cx="280" cy="125" r="4"/><circle cx="397" cy="244" r="4"/><circle cx="280" cy="363" r="4"/><circle cx="163" cy="244" r="4"/></g>
+  <g transform="translate(198 160)"><rect width="164" height="164" rx="36" fill="url(#core)" stroke="#7ee8bd" stroke-width="1.5"/><path d="M82 37 122 52v30c0 28-18 47-40 58-22-11-40-30-40-58V52l40-15Z" fill="none" stroke="#9df5cf" stroke-width="3"/><path d="m63 82 13 13 26-28" fill="none" stroke="#9df5cf" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/><circle cx="82" cy="82" r="57" fill="none" stroke="#75b6ff" stroke-opacity=".33"/></g>
+  <g transform="translate(69 68)" stroke="#b7cff8" fill="#172343" stroke-width="2"><rect x="20" y="4" width="55" height="80" rx="10"/><rect x="26" y="12" width="43" height="59" rx="3" fill="#23345c" stroke="none"/><circle cx="47.5" cy="77" r="2" fill="#9df5cf" stroke="none"/><path d="M35 35h24M35 44h18" stroke="#8ee5c1" stroke-linecap="round"/></g>
+  <g transform="translate(386 58)" stroke="#b7cff8" stroke-width="2" fill="#172343"><rect x="1" y="13" width="91" height="59" rx="8"/><path d="M31 73h32l6 12H25z"/><path d="M22 31h49M22 40h39M22 49h32" stroke="#8ee5c1" stroke-linecap="round"/></g>
+  <g transform="translate(416 290)" stroke="#b7cff8" stroke-width="2" fill="#172343"><path d="M7 18 48 2l41 16v53L48 88 7 71z"/><path d="M7 18 48 35l41-17M48 35v53"/><circle cx="48" cy="54" r="7" fill="#9df5cf" stroke="none"/><path d="M27 48v15M69 48v15" stroke="#6aa6f4"/></g>
+  <g transform="translate(61 334)" stroke="#b7cff8" stroke-width="2" fill="#172343"><path d="M8 24c0-12 13-19 24-13 8-17 36-14 40 5 19-4 26 21 9 29H21C8 45 1 34 8 24Z"/><path d="M36 31h26M49 20v23" stroke="#9df5cf" stroke-linecap="round"/></g>
+  <g transform="translate(44 242)" fill="#9df5cf"><circle cx="29" cy="27" r="10"/><path d="M11 61c2-17 34-17 36 0M7 68h44" fill="none" stroke="#9df5cf" stroke-width="3" stroke-linecap="round"/></g>
+  <g transform="translate(475 190)" fill="#9df5cf"><circle cx="14" cy="14" r="5"/><circle cx="48" cy="14" r="5"/><circle cx="31" cy="43" r="5"/><path d="M14 14h34L31 43z" fill="none" stroke="#9df5cf" stroke-width="2"/></g>
+  <g fill="#8ca6d8" font-family="Arial,sans-serif" font-size="11" font-weight="700" letter-spacing="2"><text x="67" y="88">DEVICE</text><text x="392" y="52">SERVICE</text><text x="425" y="397">DATA</text><text x="70" y="410">NETWORK</text><text x="233" y="342">TRUST BY DESIGN</text></g>
+</svg>

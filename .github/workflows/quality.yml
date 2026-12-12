@@ -21,8 +21,14 @@ jobs:
           node-version: 20
       - name: Check JavaScript syntax
         run: node --check site.js
+      - name: Check Atlas JavaScript syntax
+        run: node --check academy.js
       - name: Run portfolio verification tests
         run: node tests/verify.mjs
+      - name: Build static site
+        run: bash build-static.sh
+      - name: Verify built Atlas artifacts
+        run: test -s dist/academy.html && test -s dist/academy.js && test -s dist/assets/atlas/web-request.png && test -s dist/docs/digital-security-atlas/sources.md
       - name: Check JSON route manifest
         run: python3 -m json.tool manus-routes.json >/dev/null
       - name: Check for obvious secret material
