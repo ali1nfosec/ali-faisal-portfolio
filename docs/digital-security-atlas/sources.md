@@ -32,6 +32,7 @@
 
 ## Web application security and learning labs
 
+- [NIST SP 800-115: Technical Guide to Information Security Testing and Assessment](https://csrc.nist.gov/pubs/sp/800/115/final) — foundational guidance on planning tests, analyzing findings, and developing mitigations; **published September 2008**, so use it for enduring planning concepts, not as current operational policy. Current authorization and program scope take precedence.
 - [OWASP Top 10:2025](https://top10.owasp.org/2025/en/) — the official awareness list for prominent web-application risks; not a complete audit checklist or proof that a particular application has a flaw.
 - [OWASP Web Security Testing Guide 4.2](https://wstg.owasp.org/v4.2/) — stable testing guidance; use only in an explicitly authorized environment and note that a test guide cannot prove the absence of risk.
 - [OWASP Injection (2025)](https://top10.owasp.org/2025/en/A05_2025-Injection/) — conceptual risk category and prevention direction.
@@ -51,3 +52,5 @@
 ## How sources are used
 
 The page uses short explanations and points to primary or established educational sources. It does not reproduce full proprietary material, program policies, or standards. Where guidance depends on a service, device, jurisdiction, version, or program, the lesson says so and directs the reader to the current owner source. External availability may vary by location.
+
+Each lesson's selected-reference card identifies the source, its title and type, the part of the lesson it supports, and the date the page was last checked. The lesson's explanation appears first; the reference offers the primary wording, technical detail, or further study. A date is shown only after opening the source page directly. A search-result snippet alone is not treated as verification.

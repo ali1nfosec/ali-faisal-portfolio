@@ -31,6 +31,19 @@ The Atlas is designed for two starting points: a person who wants to make everyd
 
 The interactive atlas groups the lessons by stage. The path finder suggests subsets; it never labels a learner as qualified for a job or a real-world assessment.
 
+## Next curriculum strands
+
+The current twelve lessons establish a map of the field. They are not a complete course in operating systems, programming, or application security. The next sequence is planned around six connected strands:
+
+1. **Computer systems and Linux:** files, processes, users, permissions, services, updates, and logs.
+2. **Programming and data:** logic, Python, JSON, SQL, relational tables, CRUD, Git, and version control.
+3. **Web technologies:** HTTP methods and headers, cookies, sessions, APIs, authentication, authorization, and database-backed requests.
+4. **Application security:** access control, injection, XSS, CSRF, file handling, SSRF, API security, and defensive fixes in training environments.
+5. **Authorized testing and reporting:** scope, rules of engagement, evidence, false positives, impact, disclosure, remediation, and retesting.
+6. **Defense and investigation:** monitoring, incident response, digital-forensics foundations, threat intelligence, and privacy-aware OSINT.
+
+These are curriculum plans, not claims that the complete lesson sets or labs are already published. New material should include a working explanation, an appropriate practice activity, and a source that supports the point before it is presented as a finished lesson.
+
 ## Lesson rhythm
 
 A lesson moves through five prompts:
