@@ -18,7 +18,12 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@v7
         with:
-          node-version: 20
+          node-version: 24
+          cache: npm
+      - name: Install test dependencies
+        run: npm ci
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
       - name: Check JavaScript syntax
         run: node --check site.js
       - name: Check Atlas JavaScript syntax
@@ -27,6 +32,8 @@ jobs:
         run: node --check academy-notes.js && node --check academy-notes-data.js
       - name: Run portfolio verification tests
         run: node tests/verify.mjs
+      - name: Run browser interaction tests
+        run: npm run test:browser
       - name: Build static site
         run: bash build-static.sh
       - name: Verify built Atlas artifacts

@@ -1,0 +1,13 @@
+{
+  "name": "ali-faisal-portfolio-quality",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test:verify": "node tests/verify.mjs",
+    "test:browser": "playwright test",
+    "build": "bash build-static.sh"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.57.0"
+  }
+}

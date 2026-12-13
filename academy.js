@@ -202,7 +202,7 @@
 
   let scenarioIndex = 0;
   let score = 0;
-  let answered = new Set();
+  let scenarioAnswers = new Map();
   function renderScenario() {
     const host = byId('lab-content');
     if (!host) return;
@@ -219,10 +219,11 @@
       const title = document.createElement('h3'); title.className = 'scenario-title'; title.textContent = lang() === 'ar' ? 'أربعة قرارات تستحق التفكير.' : 'Four decisions considered.';
       const paragraph = document.createElement('p'); paragraph.className = 'scenario-prompt'; paragraph.textContent = lang() === 'ar' ? 'الهدف ليس الحصول على درجة كاملة. الهدف شرح افتراضاتك وتقليل الضرر ومعرفة متى تتوقف أو تطلب المساعدة.' : 'The goal is not a perfect score. It is to explain your assumptions, reduce harm, and know when to pause or ask for help.';
       const button = document.createElement('button'); button.className = 'scenario-next'; button.type = 'button'; button.textContent = t('finish');
-      button.addEventListener('click', () => { scenarioIndex = 0; score = 0; answered = new Set(); renderScenario(); });
+      button.addEventListener('click', () => { scenarioIndex = 0; score = 0; scenarioAnswers = new Map(); renderScenario(); });
       box.append(tag, title, paragraph, button); host.append(box); return;
     }
     const item = scenarios[scenarioIndex];
+    const selected = scenarioAnswers.get(scenarioIndex);
     const tag = document.createElement('span'); tag.className = 'scenario-tag'; tag.textContent = item.tag[lang()];
     const title = document.createElement('h3'); title.className = 'scenario-title'; title.textContent = item.title[lang()];
     const prompt = document.createElement('p'); prompt.className = 'scenario-prompt'; prompt.textContent = item.prompt[lang()];
@@ -230,28 +231,29 @@
     const letters = ['A','B','C'];
     item.options.forEach((option, index) => {
       const button = document.createElement('button'); button.className = 'scenario-option'; button.type = 'button';
+      button.setAttribute('aria-pressed', String(index === selected));
+      if (index === selected) button.classList.add('chosen');
       const marker = document.createElement('span'); marker.className = 'option-marker'; marker.textContent = letters[index];
       const copyText = document.createElement('span'); copyText.textContent = option[lang()];
       button.append(marker, copyText);
       button.addEventListener('click', () => {
-        if (answered.has(scenarioIndex)) return;
-        answered.add(scenarioIndex);
-        const correct = index === item.correct;
-        if (correct) score += 1;
-        options.querySelectorAll('button').forEach((entry) => { entry.disabled = true; });
-        button.classList.add('chosen');
-        const feedback = document.createElement('div'); feedback.className = `scenario-feedback${correct ? '' : ' caution'}`; feedback.setAttribute('role','status');
-        const heading = document.createElement('strong'); heading.textContent = correct ? t('feedbackGood') : t('feedbackCaution');
-        const explanation = document.createElement('span'); explanation.textContent = `${correct ? t('correct') + ' ' : t('tryAgain') + ' '}${item.explanation[lang()]}`;
-        feedback.append(heading, explanation);
-        const next = document.createElement('button'); next.className = 'scenario-next'; next.type = 'button'; next.textContent = scenarioIndex === scenarios.length - 1 ? t('finish') : t('next');
-        next.addEventListener('click', () => { scenarioIndex += 1; renderScenario(); });
-        host.append(feedback, next);
-        text(byId('lab-score'), `${score} ${score === 1 ? copy[lang()].decision : copy[lang()].thoughtful}`);
+        scenarioAnswers.set(scenarioIndex, index);
+        score = [...scenarioAnswers].filter(([number, answer]) => answer === scenarios[number].correct).length;
+        renderScenario();
       });
       options.append(button);
     });
     host.append(tag, title, prompt, options);
+    if (selected !== undefined) {
+      const correct = selected === item.correct;
+      const feedback = document.createElement('div'); feedback.className = `scenario-feedback${correct ? '' : ' caution'}`; feedback.setAttribute('role','status');
+      const heading = document.createElement('strong'); heading.textContent = correct ? t('feedbackGood') : t('feedbackCaution');
+      const explanation = document.createElement('span'); explanation.textContent = `${correct ? t('correct') + ' ' : t('tryAgain') + ' '}${item.explanation[lang()]}`;
+      feedback.append(heading, explanation);
+      const next = document.createElement('button'); next.className = 'scenario-next'; next.type = 'button'; next.textContent = scenarioIndex === scenarios.length - 1 ? t('finish') : t('next');
+      next.addEventListener('click', () => { scenarioIndex += 1; renderScenario(); });
+      host.append(feedback, next);
+    }
   }
 
   function renderGlossary() {
@@ -284,8 +286,7 @@
     document.querySelectorAll('[data-placeholder-en][data-placeholder-ar]').forEach((field) => {
       field.placeholder = field.dataset[lang() === 'ar' ? 'placeholderAr' : 'placeholderEn'];
     });
-    filterLessons(); renderGlossary(); renderFlow(flowIndex); setProgress();
-    if (scenarioIndex < scenarios.length && answered.has(scenarioIndex)) renderScenario();
+    filterLessons(); renderGlossary(); renderFlow(flowIndex); setProgress(); renderScenario();
     const startResult = byId('path-result');
     if (startResult && startResult.dataset.path) renderPath(startResult.dataset.path);
   }

@@ -1,8 +1,8 @@
 # Sources & version notes / المصادر وملاحظات الإصدارات
 
-**Reviewed for this release: 12 December 2026.** External organizations may update pages, move URLs, change product interfaces, or retire guidance. Check the current source before relying on it. A link is a reading recommendation, not a certification of all content on the destination page.
+**Reviewed for this release: 13 December 2026.** External organizations may update pages, move URLs, change product interfaces, or retire guidance. Check the current source before relying on it. A link is a reading recommendation, not a certification of all content on the destination page.
 
-**مراجعة هذه النسخة: 12 ديسمبر 2026.** قد تحدث الجهات صفحاتها أو تنقل الروابط أو تغير واجهات المنتجات أو تسحب إرشاداتها. راجع المصدر الحالي قبل الاعتماد عليه. رابط القراءة لا يعني اعتماد كل ما في الصفحة.
+**مراجعة هذه النسخة: 13 ديسمبر 2026.** قد تحدث الجهات صفحاتها أو تنقل الروابط أو تغير واجهات المنتجات أو تسحب إرشاداتها. راجع المصدر الحالي قبل الاعتماد عليه. رابط القراءة لا يعني اعتماد كل ما في الصفحة.
 
 ## Security, privacy, and risk
 
