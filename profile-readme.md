@@ -21,8 +21,10 @@ My public profile is a learning portfolio, not a list of professional claims. I 
 ## Learning resources
 
 - [Academic and technical learning portfolio](https://github.com/ali1nfosec/ali-faisal-portfolio)
-- [Published learning site](https://ali-faisal-portfolio.netlify.app/)
-- [CV PDF](https://github.com/ali1nfosec/ali-faisal-portfolio/blob/main/CV.pdf) · [text version](https://github.com/ali1nfosec/ali-faisal-portfolio/blob/main/CV.md)
+- [Published portfolio — Netlify](https://ali-faisal-portfolio.netlify.app/)
+- [GitHub Pages portfolio](https://ali1nfosec.github.io/ali-faisal-portfolio/)
+- [Digital Security Atlas](https://ali-faisal-portfolio.netlify.app/academy.html)
+- [CV webpage](https://ali-faisal-portfolio.netlify.app/cv.html) · [CV PDF](https://ali1nfosec.github.io/ali-faisal-portfolio/CV.pdf) · [text version](https://github.com/ali1nfosec/ali-faisal-portfolio/blob/main/CV.md)
 - [Beginner learning roadmap](https://github.com/ali1nfosec/ali-faisal-portfolio/blob/main/ROADMAP.md)
 - [Web security notes](https://github.com/ali1nfosec/ali-faisal-portfolio/blob/main/docs/web-security-notes.md)
 - [Technical glossary](https://github.com/ali1nfosec/ali-faisal-portfolio/blob/main/docs/glossary.md)

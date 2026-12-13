@@ -20,6 +20,9 @@
     document.querySelectorAll('[data-lang-label]').forEach((el) => {
       el.textContent = window.siteLang === 'ar' ? 'English' : 'العربية';
     });
+    document.querySelectorAll('[data-en-label][data-ar-label]').forEach((el) => {
+      el.setAttribute('aria-label', el.dataset[window.siteLang === 'ar' ? 'arLabel' : 'enLabel']);
+    });
     document.querySelectorAll('[data-lang-toggle]').forEach((button) => {
       button.setAttribute('aria-label', window.siteLang === 'ar' ? 'Switch to English' : 'التبديل إلى العربية');
     });

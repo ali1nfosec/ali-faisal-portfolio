@@ -3,14 +3,18 @@
 
   const copy = {
     en: {
-      routeStart: 'Choose a card to reveal a tailored route. You can change direction at any time.',
-      routeLead: 'A good starting sequence:',
-      routeTail: 'Keep the pace comfortable; this is a map, not a race.',
+      routeStart: 'Choose a question to see the lessons that fit it. You can switch routes whenever you like.',
+      routeLead: 'Suggested lessons',
+      routeTail: 'Open any lesson directly, or start with the first one.',
+      routeResult: 'Suggested learning route', routeBenefit: 'What this lesson helps you understand',
+      routePrerequisites: 'Useful background', noPrerequisites: 'No prior lesson is needed.',
+      routeOptional: 'These are recommendations, not entry requirements.', routeNext: 'How it leads to the next lesson',
+      routeBegin: 'Start with the first lesson', routeChange: 'Choose another route at any time.',
       routes: {
-        protect: { title: 'Personal resilience', ids: ['03','04','07','11'], why: 'Begin with the account you depend on most, then practice spotting pressure tactics, review your data trail, and make a calm response plan.' },
-        understand: { title: 'Systems foundations', ids: ['01','05','06','02'], why: 'Start with the big picture, trace names and network requests, then connect architecture to risk and safeguards.' },
-        test: { title: 'Responsible web security', ids: ['01','02','05','06','08','09'], why: 'Build a system model before learning testing. Understand weaknesses and fixes, then read scope rules before considering any assessment.' },
-        investigate: { title: 'Evidence-aware research', ids: ['01','02','07','10','11'], why: 'Practice separating observation from inference, protect privacy, evaluate sources, and understand how analysis informs response.' }
+        protect: { title: 'Account and digital-life protection', ids: ['03','04','07','11'], why: 'Start with account security, then learn how deception targets it, review what your data can reveal, and consider how to respond when an alert or problem appears.' },
+        understand: { title: 'How networks and the web work', ids: ['01','05','06','02'], why: 'Begin with the core ideas, trace a request from a domain name to a web service, and use that model to reason about risk.' },
+        test: { title: 'Understanding weaknesses and authorized testing', ids: ['01','02','05','06','08','09'], why: 'First understand the system and its risks. Then study access control and the limits of authorized testing.' },
+        investigate: { title: 'Researching threats and evidence', ids: ['01','02','03','04','07','10','11'], why: 'Begin with assets and risk, then consider accounts, deception, and privacy before evaluating information and responding to what it reveals.' }
       },
       lessons: 'lessons', lessonOne: 'lesson', noLessons: 'No lesson matched. Try a broader term or search in Arabic or English.',
       markRead: 'Mark read', marked: 'Completed', progress: 'lessons marked', clearConfirm: 'Clear all locally saved lesson progress on this device?',
@@ -19,20 +23,49 @@
       meanings: 'Meaning', why: 'Why it matters', noTerms: 'No term matched. Try a shorter query.'
     },
     ar: {
-      routeStart: 'اختر بطاقة لعرض مسار مقترح. تقدر تغيّر اتجاهك بأي وقت.',
-      routeLead: 'ترتيب بداية مفيد:',
-      routeTail: 'خذ وقتك؛ هذه خريطة وليست سباقًا.',
+      routeStart: 'اختر السؤال الأقرب إلى اهتمامك لعرض الدروس المناسبة. يمكنك الانتقال إلى مسار آخر متى شئت.',
+      routeLead: 'الدروس المقترحة',
+      routeTail: 'افتح أي درس مباشرة، أو ابدأ بالدرس الأول.',
+      routeResult: 'مسار التعلم المقترح', routeBenefit: 'ما الذي ستفهمه من هذا الدرس؟',
+      routePrerequisites: 'معرفة سابقة مفيدة', noPrerequisites: 'لا يلزمك درس سابق.',
+      routeOptional: 'هذه توصيات تساعد على الفهم، وليست شروطًا للبدء.', routeNext: 'كيف يمهّد للدرس التالي',
+      routeBegin: 'ابدأ بالدرس الأول', routeChange: 'يمكنك اختيار مسار آخر في أي وقت.',
       routes: {
-        protect: { title: 'المرونة الشخصية', ids: ['03','04','07','11'], why: 'ابدأ بالحساب الأهم لك، ثم تدرّب على ملاحظة أساليب الضغط، وراجع أثر بياناتك، وضع خطة هادئة للاستجابة.' },
-        understand: { title: 'أساسيات الأنظمة', ids: ['01','05','06','02'], why: 'ابدأ بالصورة العامة، ثم تتبع الأسماء وطلبات الشبكة، واربط بنية الأنظمة بالمخاطر والضوابط.' },
-        test: { title: 'أمن الويب المسؤول', ids: ['01','02','05','06','08','09'], why: 'ابنِ نموذجًا للنظام قبل التفكير في اختباره. افهم نقاط الضعف ومعالجتها، ثم اقرأ النطاق قبل أي تقييم.' },
-        investigate: { title: 'بحث يعتمد على الأدلة', ids: ['01','02','07','10','11'], why: 'تدرّب على فصل الملاحظة عن الاستنتاج، واحمِ الخصوصية، وقيّم المصادر، وافهم كيف يدعم التحليل الاستجابة.' }
+        protect: { title: 'حماية الحسابات والحياة الرقمية', ids: ['03','04','07','11'], why: 'ابدأ بتأمين حساباتك، ثم تعرّف إلى الخداع الذي يستهدفها، وراجع ما تكشفه بياناتك، وتعلّم كيف تتصرف عند ظهور تنبيه أو مشكلة.' },
+        understand: { title: 'فهم الشبكات والويب', ids: ['01','05','06','02'], why: 'ابدأ بالمفاهيم الأساسية، ثم تتبّع انتقال الطلب من اسم النطاق إلى خدمة الويب، واستخدم هذا الفهم لتقدير المخاطر.' },
+        test: { title: 'فهم نقاط الضعف واختبارها بإذن', ids: ['01','02','05','06','08','09'], why: 'افهم مكونات النظام والمخاطر أولًا، ثم تعرّف إلى التحكم بالوصول وحدود الاختبار المصرح به.' },
+        investigate: { title: 'البحث في التهديدات والأدلة', ids: ['01','02','03','04','07','10','11'], why: 'ابدأ بتحديد الأصول والمخاطر، ثم راجع الحسابات وأساليب الخداع والخصوصية قبل تقييم المعلومات والاستجابة لما تكشفه.' }
       },
-      lessons: 'دروس', lessonOne: 'درس', noLessons: 'ما لقينا درسًا بهذا البحث. جرّب كلمة أوسع أو ابحث بالعربية أو الإنجليزية.',
-      markRead: 'علّم كمكتمل', marked: 'مكتمل', progress: 'درسًا مكتملًا', clearConfirm: 'هل تريد مسح تقدم الدروس المحفوظ محليًا على هذا الجهاز؟',
+      lessons: 'دروس', lessonOne: 'درس', noLessons: 'لم نعثر على درس يطابق بحثك. جرّب كلمة أوسع أو ابحث بالعربية أو الإنجليزية.',
+      markRead: 'علّم كمكتمل', marked: 'مكتمل', progress: 'درسًا مكتملًا', clearConfirm: 'هل تريد مسح تقدمك المحفوظ على هذا الجهاز؟',
       step: 'الخطوة', securityQuestion: 'سؤال أمني', thoughtful: 'قرارات مدروسة', decision: 'قرار', choose: 'اختر التصرف الذي يحمي الناس ويحترم حدود الإذن.',
-      feedbackGood: 'تفكير مسؤول', feedbackCaution: 'راجع المخاطر', next: 'السيناريو التالي ←', finish: 'أعد السيناريوهات', correct: 'هذا هو التصرف الأكثر مسؤولية في هذا الموقف.', tryAgain: 'هذا الخيار يخلق مخاطر يمكن تجنبها. راجع النطاق والأشخاص المتأثرين وإمكانية التحقق بقناة موثوقة.',
-      meanings: 'المعنى', why: 'لماذا يهم', noTerms: 'ما لقينا مصطلحًا. جرّب كلمة أقصر.'
+      feedbackGood: 'تفكير مسؤول', feedbackCaution: 'راجع المخاطر', next: 'السيناريو التالي ←', finish: 'أعد السيناريوهات', finishedTitle: 'أربعة قرارات تستحق التفكير.', finishedText: 'لا يهم أن تحقق درجة كاملة. اشرح افتراضاتك، وقلّل الضرر، واعرف متى تتوقف أو تطلب المساعدة.', correct: 'هذا هو التصرف الأكثر مسؤولية في هذا الموقف.', tryAgain: 'هذا الخيار يخلق مخاطر يمكن تجنبها. راجع النطاق والأشخاص المتأثرين وإمكانية التحقق بقناة موثوقة.',
+      meanings: 'المعنى', why: 'لماذا يهم', noTerms: 'لم نعثر على مصطلح. جرّب كلمة أقصر.'
+    }
+  };
+
+  const lessonPrerequisites = {
+    '01': [], '02': ['01'], '03': [], '04': ['03'], '05': ['01'], '06': ['05'],
+    '07': ['03'], '08': ['01','02','06'], '09': ['01','02','06','08'],
+    '10': ['01','02','07'], '11': ['03','04','07'], '12': ['01','02','06','08','10','11']
+  };
+
+  const pathTransitions = {
+    protect: {
+      en: ['Account safeguards help you recognize when a message is trying to bypass them.', 'Once you know what an attacker may seek, review the information your accounts and devices can reveal.', 'Privacy habits give you a sound starting point for handling an unexpected warning or incident.'],
+      ar: ['بعد تعلّم حماية الحساب، تعرّف إلى الرسائل التي تحاول تجاوز هذه الحماية.', 'معرفة ما قد يستهدفه المحتال تساعدك على مراجعة المعلومات التي تكشفها حساباتك وأجهزتك.', 'تمنحك عادات الخصوصية أساسًا مناسبًا للتصرف عند ظهور تنبيه أو حادثة.']
+    },
+    understand: {
+      en: ['The overview gives context for how a domain name helps locate a service.', 'Once DNS resolves a name, follow how the browser connects and sends its request.', 'With the request path in view, identify assets, threats, weaknesses, and possible impact.'],
+      ar: ['تضعك الصورة العامة في سياق فهم دور اسم النطاق في الوصول إلى الخدمة.', 'بعد تعرّف كيفية العثور على عنوان الخدمة عبر DNS، تتبّع اتصال المتصفح وطلبه.', 'بعد فهم مسار الطلب، اربط الأصول بالتهديدات ونقاط الضعف والأثر المحتمل.']
+    },
+    test: {
+      en: ['Risk concepts help you ask what a weakness could affect before looking at a system component.', 'DNS and network basics explain where a browser sends a request.', 'Tracing that request shows where the service should apply its rules.', 'The request path makes it easier to locate where permissions must be checked.', 'Once you understand access control, learn what written authorization allows—and what it does not.'],
+      ar: ['يساعدك فهم المخاطر على تحديد ما قد يتأثر قبل دراسة مكونات النظام.', 'توضح أساسيات DNS والشبكات الوجهة التي يرسل إليها المتصفح طلبه.', 'يكشف تتبّع الطلب الموضع الذي ينبغي أن تطبّق فيه الخدمة قواعدها.', 'يساعدك فهم مسار الطلب على تحديد الموضع الذي يجب أن تُفحص فيه الصلاحيات.', 'بعد فهم التحكم بالوصول، تعرّف إلى ما يسمح به الإذن المكتوب وما لا يشمله.']
+    },
+    investigate: {
+      en: ['Risk analysis helps frame why account and identity information may matter.', 'Account protection provides context for recognizing attempts to manipulate a person.', 'Recognizing those tactics leads naturally to a closer look at privacy and data trails.', 'Privacy boundaries help you decide what information is necessary to collect and share.', 'With the scope of information clear, evaluate sources and separate evidence from inference.', 'A careful assessment can then support a proportionate response.'],
+      ar: ['يساعدك فهم المخاطر على إدراك أهمية حماية الحسابات والهوية.', 'تمنحك حماية الحسابات سياقًا للتعرف إلى محاولات التأثير على المستخدم.', 'بعد معرفة أساليب الخداع، راجع أثر بياناتك وحدود الخصوصية.', 'تساعدك معرفة حدود الخصوصية على تقرير ما يلزم جمعه أو مشاركته.', 'بعد تحديد ما تحتاج إليه من معلومات، قيّم المصادر وافصل الدليل عن الاستنتاج.', 'يساعدك التقييم المنضبط على اختيار استجابة متناسبة.']
     }
   };
 
@@ -144,27 +177,104 @@
     });
   }
 
+  function lessonTitle(id, language) {
+    const heading = document.querySelector(`#module-${id} .lesson-main h3`);
+    return heading?.dataset[language] || heading?.textContent?.trim() || id;
+  }
+
+  function openLesson(id) {
+    const card = byId(`module-${id}`);
+    if (!card) return;
+    if (card.hidden) {
+      const search = byId('lesson-search');
+      if (search) { search.value = ''; filterLessons(); }
+    }
+    const details = card.querySelector('.lesson-main > details');
+    if (details) details.open = true;
+  }
+
+  function lessonLink(id, language, className = '') {
+    const anchor = document.createElement('a');
+    anchor.href = `#module-${id}`;
+    anchor.className = className;
+    anchor.textContent = lessonTitle(id, language);
+    anchor.addEventListener('click', () => openLesson(id));
+    return anchor;
+  }
+
   function renderPath(key) {
-    const selected = copy[lang()].routes[key];
+    const language = lang();
+    const selected = copy[language].routes[key];
     const result = byId('path-result');
     if (!selected || !result) return;
     result.replaceChildren();
-    const marker = document.createElement('span');
-    marker.className = 'result-icon'; marker.textContent = '↳';
-    const paragraph = document.createElement('p');
-    const strong = document.createElement('strong'); strong.textContent = selected.title;
-    paragraph.append(strong, document.createTextNode(` — ${selected.why} `));
-    const lead = document.createElement('span'); lead.textContent = `${t('routeLead')} `;
-    paragraph.append(document.createElement('br'), lead);
+    result.dataset.path = key;
+    result.setAttribute('aria-label', t('routeResult'));
+
+    const header = document.createElement('div'); header.className = 'path-result-heading';
+    const marker = document.createElement('span'); marker.className = 'result-icon'; marker.textContent = '↳';
+    const headingGroup = document.createElement('div');
+    const eyebrow = document.createElement('span'); eyebrow.className = 'path-result-label'; eyebrow.textContent = t('routeResult');
+    const title = document.createElement('h3'); title.className = 'path-result-title'; title.textContent = selected.title;
+    const why = document.createElement('p'); why.className = 'path-result-why'; why.textContent = selected.why;
+    headingGroup.append(eyebrow, title, why); header.append(marker, headingGroup); result.append(header);
+
+    const list = document.createElement('ol'); list.className = 'path-step-list';
+    const notes = new Map((window.ATLAS_LESSON_NOTES || []).map((note) => [String(note.id).padStart(2, '0'), note]));
     selected.ids.forEach((id, index) => {
-      const anchor = document.createElement('a');
-      anchor.href = `#module-${id}`;
-      anchor.textContent = `${id}${index < selected.ids.length - 1 ? ' → ' : ''}`;
-      anchor.style.color = '#9df5cf';
-      paragraph.append(anchor);
+      const item = document.createElement('li'); item.className = 'path-step'; item.dataset.module = id;
+      const number = document.createElement('span'); number.className = 'path-step-number'; number.textContent = String(index + 1).padStart(2, '0');
+      const body = document.createElement('div'); body.className = 'path-step-body';
+      const link = lessonLink(id, language, 'path-lesson-link');
+      const benefitLabel = document.createElement('strong'); benefitLabel.className = 'path-field-label'; benefitLabel.textContent = t('routeBenefit');
+      const benefit = document.createElement('p'); benefit.className = 'path-benefit';
+      const note = notes.get(id);
+      benefit.textContent = note?.[`walkthrough_${language}`] || '';
+
+      const prerequisites = document.createElement('p'); prerequisites.className = 'path-prerequisites';
+      const prerequisiteLabel = document.createElement('strong'); prerequisiteLabel.className = 'path-field-label';
+      prerequisiteLabel.textContent = `${t('routePrerequisites')}: `;
+      prerequisites.append(prerequisiteLabel);
+      const prerequisiteIds = lessonPrerequisites[id] || [];
+      if (prerequisiteIds.length) {
+        prerequisiteIds.forEach((required, requiredIndex) => {
+          prerequisites.append(lessonLink(required, language, 'path-prerequisite-link'));
+          if (requiredIndex < prerequisiteIds.length - 1) prerequisites.append(document.createTextNode(' · '));
+        });
+        const optional = document.createElement('span'); optional.className = 'path-optional';
+        optional.textContent = ` (${t('routeOptional')})`; prerequisites.append(optional);
+      } else {
+        prerequisites.append(document.createTextNode(t('noPrerequisites')));
+      }
+      body.append(link, benefitLabel, benefit, prerequisites);
+      item.append(number, body); list.append(item);
+
+      const transitionText = pathTransitions[key]?.[language]?.[index];
+      if (transitionText) {
+        const transition = document.createElement('li'); transition.className = 'path-transition';
+        const transitionLabel = document.createElement('strong'); transitionLabel.textContent = `${t('routeNext')}: `;
+        transition.append(transitionLabel, document.createTextNode(transitionText)); list.append(transition);
+      }
     });
-    paragraph.append(document.createTextNode(` · ${t('routeTail')}`));
-    result.append(marker, paragraph);
+    result.append(list);
+
+    const footer = document.createElement('div'); footer.className = 'path-result-footer';
+    const start = document.createElement('a'); start.className = 'atlas-button bright path-start';
+    start.href = `#module-${selected.ids[0]}`;
+    start.addEventListener('click', () => openLesson(selected.ids[0]));
+    start.append(document.createTextNode(`${t('routeBegin')}: `), document.createTextNode(lessonTitle(selected.ids[0], language)));
+    const change = document.createElement('span'); change.className = 'path-change-note'; change.textContent = t('routeChange');
+    footer.append(start, change); result.append(footer);
+
+    if (window.matchMedia('(max-width: 700px)').matches) {
+      window.requestAnimationFrame(() => {
+        const rect = result.getBoundingClientRect();
+        if (rect.bottom > window.innerHeight || rect.top < 0) {
+          const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          result.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'nearest' });
+        }
+      });
+    }
   }
 
   function filterLessons() {
@@ -216,8 +326,8 @@
     if (finished) {
       const box = document.createElement('div'); box.className = 'scenario-finish';
       const tag = document.createElement('span'); tag.className = 'scenario-tag'; tag.textContent = 'LAB / COMPLETE';
-      const title = document.createElement('h3'); title.className = 'scenario-title'; title.textContent = lang() === 'ar' ? 'أربعة قرارات تستحق التفكير.' : 'Four decisions considered.';
-      const paragraph = document.createElement('p'); paragraph.className = 'scenario-prompt'; paragraph.textContent = lang() === 'ar' ? 'الهدف ليس الحصول على درجة كاملة. الهدف شرح افتراضاتك وتقليل الضرر ومعرفة متى تتوقف أو تطلب المساعدة.' : 'The goal is not a perfect score. It is to explain your assumptions, reduce harm, and know when to pause or ask for help.';
+      const title = document.createElement('h3'); title.className = 'scenario-title'; title.textContent = t('finishedTitle');
+      const paragraph = document.createElement('p'); paragraph.className = 'scenario-prompt'; paragraph.textContent = t('finishedText');
       const button = document.createElement('button'); button.className = 'scenario-next'; button.type = 'button'; button.textContent = t('finish');
       button.addEventListener('click', () => { scenarioIndex = 0; score = 0; scenarioAnswers = new Map(); renderScenario(); });
       box.append(tag, title, paragraph, button); host.append(box); return;
@@ -294,9 +404,9 @@
   function init() {
     safeStorage.get().forEach((id) => progress.add(id));
     setProgress();
-    document.querySelectorAll('[data-path]').forEach((button) => button.addEventListener('click', () => {
+    document.querySelectorAll('.path-choice').forEach((button) => button.addEventListener('click', () => {
       const key = button.dataset.path;
-      document.querySelectorAll('[data-path]').forEach((choice) => choice.setAttribute('aria-pressed', String(choice === button)));
+      document.querySelectorAll('.path-choice').forEach((choice) => choice.setAttribute('aria-pressed', String(choice === button)));
       const result = byId('path-result'); if (result) result.dataset.path = key;
       renderPath(key);
     }));
@@ -313,8 +423,14 @@
     byId('flow-prev')?.addEventListener('click', () => renderFlow(flowIndex - 1));
     byId('flow-next')?.addEventListener('click', () => renderFlow(flowIndex + 1));
     byId('glossary-search')?.addEventListener('input', renderGlossary);
+    window.addEventListener('hashchange', () => {
+      const module = window.location.hash.match(/^#module-(\d{2})$/);
+      if (module) openLesson(module[1]);
+    });
     window.addEventListener('languagechange', syncPlaceholders);
     syncPlaceholders(); renderScenario();
+    const initialModule = window.location.hash.match(/^#module-(\d{2})$/);
+    if (initialModule) openLesson(initialModule[1]);
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, { once: true });

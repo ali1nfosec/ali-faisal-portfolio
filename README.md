@@ -6,10 +6,10 @@
 
 ## ابدأ من هنا
 
-- [الصفحة الشخصية](index.html)
-- [Learning Portfolio](https://ali-faisal-portfolio.netlify.app/)
-- [الموقع المنشور](https://ali-faisal-portfolio.netlify.app/)
-- [السيرة الذاتية PDF](CV.pdf) · [النسخة النصية](CV.md)
+- [الموقع الأساسي على Netlify](https://ali-faisal-portfolio.netlify.app/)
+- [نسخة GitHub Pages](https://ali1nfosec.github.io/ali-faisal-portfolio/)
+- [أطلس الأمن الرقمي](https://ali-faisal-portfolio.netlify.app/academy.html)
+- [السيرة الذاتية المنشورة](https://ali-faisal-portfolio.netlify.app/cv.html) · [PDF على GitHub Pages](https://ali1nfosec.github.io/ali-faisal-portfolio/CV.pdf) · [النسخة النصية](CV.md)
 - [خارطة المبتدئين](ROADMAP.md)
 - [القاموس العربي الإنجليزي](docs/glossary.md)
 - [مصادر التعلم الرسمية](docs/sources.md)

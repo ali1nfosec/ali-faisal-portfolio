@@ -20,6 +20,57 @@ for (const page of requiredPages) {
   }
 }
 
+const siteOrigin = 'https://ali-faisal-portfolio.netlify.app';
+const canonicalPages = {
+  'index.html': `${siteOrigin}/`,
+  'learning.html': `${siteOrigin}/learning.html`,
+  'academy.html': `${siteOrigin}/academy.html`,
+  'glossary.html': `${siteOrigin}/glossary.html`,
+  'cv.html': `${siteOrigin}/cv.html`,
+  'roadmap.html': `${siteOrigin}/roadmap.html`
+};
+function readAttribute(tag, name) {
+  return tag.match(new RegExp(`\\b${name}="([^"]*)"`))?.[1] || '';
+}
+function readMeta(html, attribute, value, page) {
+  const tags = [...html.matchAll(/<meta\b[^>]*>/g)].map((match) => match[0])
+    .filter((tag) => tag.includes(`${attribute}="${value}"`));
+  if (tags.length !== 1) throw new Error(`${page} should have one ${attribute}=${value} meta tag.`);
+  return readAttribute(tags[0], 'content');
+}
+const seenTitles = new Set();
+const seenDescriptions = new Set();
+for (const [page, canonical] of Object.entries(canonicalPages)) {
+  const html = readFileSync(join(root, page), 'utf8');
+  const titleMatch = html.match(/<title\b[^>]*>([\s\S]*?)<\/title>/);
+  if (!titleMatch) throw new Error(`SEO title missing on ${page}.`);
+  const title = titleMatch[1].trim();
+  const description = readMeta(html, 'name', 'description', page);
+  if (title.length < 25 || title.length > 70 || seenTitles.has(title)) throw new Error(`SEO title is too short, long, or duplicated on ${page}.`);
+  if (description.length < 50 || description.length > 160 || seenDescriptions.has(description)) throw new Error(`SEO description is out of range or duplicated on ${page}.`);
+  seenTitles.add(title); seenDescriptions.add(description);
+  const canonicalTag = html.match(/<link\b[^>]*rel="canonical"[^>]*>/g) || [];
+  if (canonicalTag.length !== 1 || readAttribute(canonicalTag[0], 'href') !== canonical) throw new Error(`Incorrect canonical on ${page}.`);
+  if (readMeta(html, 'property', 'og:title', page) !== title) throw new Error(`Open Graph title mismatch on ${page}.`);
+  if (readMeta(html, 'property', 'og:description', page) !== description) throw new Error(`Open Graph description mismatch on ${page}.`);
+  if (readMeta(html, 'property', 'og:url', page) !== canonical) throw new Error(`Open Graph URL mismatch on ${page}.`);
+  if (!readMeta(html, 'property', 'og:image', page).startsWith(`${siteOrigin}/assets/`)) throw new Error(`Open Graph image missing or not hosted on the primary site for ${page}.`);
+  if (readMeta(html, 'name', 'twitter:card', page) !== 'summary_large_image') throw new Error(`Twitter card missing on ${page}.`);
+  if (/name="robots"[^>]*content="[^"]*noindex/i.test(html)) throw new Error(`Public page ${page} is unexpectedly noindex.`);
+  const schemaTag = html.match(/<script\s+type="application\/ld\+json">([\s\S]*?)<\/script>/);
+  if (!schemaTag) throw new Error(`Structured data missing on ${page}.`);
+  const schema = JSON.parse(schemaTag[1]);
+  if (schema['@context'] !== 'https://schema.org' || !schema['@graph']?.some((item) => item.url === canonical)) throw new Error(`Structured data URL missing on ${page}.`);
+}
+const sitemap = readFileSync(join(root, 'sitemap.xml'), 'utf8');
+const sitemapUrls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
+if (sitemapUrls.length !== requiredPages.length || new Set(sitemapUrls).size !== requiredPages.length) throw new Error('Sitemap must contain exactly the six public page URLs.');
+if (Object.values(canonicalPages).some((url) => !sitemapUrls.includes(url))) throw new Error('Sitemap is missing a canonical public URL.');
+if (sitemapUrls.some((url) => !url.startsWith(siteOrigin))) throw new Error('Sitemap contains a non-primary or unpublished URL.');
+const robots = readFileSync(join(root, 'robots.txt'), 'utf8');
+if (!/^User-agent:\s*\*/m.test(robots) || !/^Allow:\s*\//m.test(robots) || !robots.includes(`${siteOrigin}/sitemap.xml`)) throw new Error('robots.txt must allow public crawling and identify the primary sitemap.');
+if (!readFileSync(join(root, 'build-static.sh'), 'utf8').includes('cp -- robots.txt sitemap.xml dist/')) throw new Error('Static build does not publish robots.txt and sitemap.xml.');
+
 const atlas = readFileSync(join(root, 'academy.html'), 'utf8');
 for (const marker of ['id="pathfinder"', 'id="curriculum"', 'id="module-12"', 'id="request-map"', 'id="scenario-lab"', 'id="glossary"', 'assets/atlas/system-map.svg']) {
   if (!atlas.includes(marker)) throw new Error(`Atlas feature missing: ${marker}`);
@@ -95,6 +146,13 @@ const localRefs = [...publicText.matchAll(/(?:href|src)="([^"#?]+)(?:\?[^"#]*)?"
 for (const ref of localRefs) {
   if (/^(https?:|mailto:|javascript:)/.test(ref)) continue;
   if (!statSync(join(root, ref)).isFile()) throw new Error(`Missing local reference: ${ref}`);
+}
+
+for (const file of ['README.md', 'profile-readme.md']) {
+  const markdown = readFileSync(join(root, file), 'utf8');
+  if (!markdown.includes('https://ali-faisal-portfolio.netlify.app/')) throw new Error(`${file} must link to the primary Netlify site.`);
+  if (!markdown.includes('https://ali1nfosec.github.io/ali-faisal-portfolio/')) throw new Error(`${file} must link to the actual GitHub Pages project path.`);
+  if (/https:\/\/ali1nfosec\.github\.io\/(?:[\s)"'<>]|$)/.test(markdown)) throw new Error(`${file} contains the incorrect short GitHub Pages URL.`);
 }
 
 console.log('Learning portfolio pages, routes, local links, and public-scope checks passed.');

@@ -1,6 +1,6 @@
 window.ATLAS_LESSON_NOTES = [
   {
-    "action_ar": "من دون فتح رابط أو تثبيت شيء، اختر معلومة اعتيادية تعرفها عن موعد أو طلب، ثم فكّر: من يحتاج إلى رؤيتها؟ ما التغيير الذي يجعلها غير صحيحة؟ وكيف تتصرف إن لم تستطع الوصول إليها؟ هذه الأسئلة الثلاثة تربط السرية والسلامة والتوافر بموقف ملموس.",
+    "action_ar": "من دون فتح رابط أو تثبيت شيء، اختر تفصيلًا عاديًا تعرفه عن موعد أو طلب، ثم فكّر: من يحتاج إلى رؤيته؟ ما التغيير الذي يجعله غير صحيح؟ وكيف تتصرف إن لم تستطع الوصول إليه؟ هذه الأسئلة الثلاثة تربط السرية والسلامة والتوافر بموقف ملموس.",
     "action_en": "Without opening a link or installing anything, think of an everyday appointment or order detail you know. Ask yourself: who needs to see it, what change would make it wrong, and what would you do if you could not access it? These questions connect confidentiality, integrity, and availability to a concrete situation.",
     "example_ar": "مثال افتراضي: متجر صغير يسجل طلبات الزبائن في دفتر وهاتف يستخدمه أكثر من موظف. حصر الاطلاع بالمعنيين يحمي الخصوصية، ومراجعة الطلب قبل تسجيله تقلل أخطاء البيانات، ووضوح طريقة العثور على السجل يساعد على توافره وقت الحاجة.",
     "example_en": "Fictional example: A small shop records customer orders in a notebook and on a phone shared by several staff members. Limiting access to the people who need it protects privacy, checking each order before recording it reduces data errors, and a clear way to find the record helps keep it available when needed.",
@@ -10,7 +10,7 @@ window.ATLAS_LESSON_NOTES = [
     "quiz_answer": 1,
     "quiz_choices_ar": [
       "منع غير المعنيين من رؤية بيانات الزبائن فقط.",
-      "حماية البيانات من الاطلاع والتغيير، وإتاحتها للعامل المخوّل عند الحاجة.",
+      "حماية البيانات من الاطلاع أو التغيير غير المصرح بهما، وإتاحتها للعاملين المخوّلين عند الحاجة.",
       "نقل جميع السجلات إلى الهاتف لتصبح رقمية."
     ],
     "quiz_choices_en": [
@@ -18,7 +18,7 @@ window.ATLAS_LESSON_NOTES = [
       "Protecting records from improper access and changes, while keeping them available to authorized staff.",
       "Moving every record onto the phone so it becomes digital."
     ],
-    "quiz_feedback_ar": "الخيار الثاني هو الأنسب لأنه يجمع حماية البيانات من الاطلاع والتغيير غير المناسبين مع إتاحتها لمن يحتاجها لأداء عمله. هذا يطبق السرية والسلامة والتوافر على سجل المتجر نفسه؛ أما إخفاء البيانات وحده أو تحويلها إلى صيغة رقمية فلا يضمن أمنها.",
+    "quiz_feedback_ar": "الخيار الثاني هو الأنسب لأنه يجمع حماية البيانات من الاطلاع أو التغيير غير المصرح بهما مع إتاحتها لمن يحتاجها لأداء عمله. هذا يطبق السرية والسلامة والتوافر على سجل المتجر نفسه؛ أما إخفاء البيانات وحده أو تحويلها إلى صيغة رقمية فلا يضمن أمنها.",
     "quiz_feedback_en": "The second option is best because it addresses improper viewing and changes while keeping the records accessible to staff who need them. It applies confidentiality, integrity, and availability to the shop’s actual records; hiding data alone or making it digital does not ensure security.",
     "quiz_question_ar": "في متجر صغير يستخدم دفترًا وهاتفًا مشتركًا لتسجيل الطلبات، أي وصف أقرب للأمن؟",
     "quiz_question_en": "A small shop uses a notebook and a shared phone to record orders. Which description best captures security?",
@@ -35,12 +35,12 @@ window.ATLAS_LESSON_NOTES = [
     "source_type_en": "Glossary entry"
   },
   {
-    "action_ar": "اختر أصلًا واحدًا تعتمد عليه في البيت أو المدرسة، ثم اكتب بجانبه تهديدًا محتملًا ونقطة ضعف وأثرًا على السرية أو سلامة المعلومات أو التوافر؛ دوّن ما افترضته بدل اختراع تقدير رقمي.",
+    "action_ar": "اختر أصلًا واحدًا تعتمد عليه في البيت أو المدرسة، ثم اكتب بجانبه تهديدًا محتملًا ونقطة ضعف وأثرًا على السرية أو سلامة المعلومات أو التوافر؛ وسجّل افتراضاتك بدلًا من وضع تقدير رقمي بلا أساس.",
     "action_en": "Choose one asset you rely on at home or school, then note a possible threat, a vulnerability, and an effect on confidentiality, integrity, or availability; write down your assumptions instead of inventing a numerical rating.",
-    "example_ar": "مثال افتراضي: تستخدم مدرسة بوابة تسجيل تحفظ أرقام أولياء الأمور، ويستطيع عدد من الموظفين الدخول بالحساب نفسه. إذا خُمّنَت كلمة مروره، فقد تُكشف بيانات الاتصال؛ هنا الأصل هو السجلات، والتهديد هو التخمين، ونقطة الضعف هي الحساب المشترك.",
+    "example_ar": "مثال افتراضي: تستخدم مدرسة بوابة تسجيل تحفظ أرقام أولياء الأمور، ويستطيع عدد من الموظفين الدخول بالحساب نفسه. إذا تمكّن شخص من تخمين كلمة مرور الحساب، فقد تُكشف بيانات الاتصال؛ هنا الأصل هو السجلات، والتهديد هو تخمين كلمة المرور، ونقطة الضعف هي الحساب المشترك.",
     "example_en": "Fictional example: A school portal stores parents’ phone numbers, and several staff members use the same account. If someone guesses its password, contact details could be exposed; the records are the asset, password guessing is the threat, and the shared account is a vulnerability.",
     "id": "02",
-    "misconception_ar": "من الشائع اعتبار كل ثغرة خطرًا مرتفعًا بحد ذاتها. الثغرة عامل في تقدير الخطر، الذي يتطلب النظر أيضًا في احتمال التهديد والأثر المحتمل على الأصل.",
+    "misconception_ar": "من الشائع اعتبار كل ثغرة خطرًا مرتفعًا بحد ذاتها. الثغرة عامل في تقدير الخطر، الذي يتطلب النظر أيضًا في احتمال وقوع التهديد وأثره المحتمل على الأصل.",
     "misconception_en": "A common mistake is to treat every vulnerability as a high risk by itself. A vulnerability is one factor; risk assessment also considers the threat’s likelihood and its potential impact on the asset.",
     "quiz_answer": 1,
     "quiz_choices_ar": [
@@ -53,7 +53,7 @@ window.ATLAS_LESSON_NOTES = [
       "A guess could exploit the weakness to change records, harming their integrity.",
       "The addresses have already been changed because the shared account exists."
     ],
-    "quiz_feedback_ar": "الخيار الثاني يربط التهديد المحتمل، وهو تخمين كلمة المرور، بنقطة الضعف وبأثر محدد على أصل مهم هو سجلات الطلاب. هذا يصف سيناريو خطر دون الخلط بين احتمال الحادثة ووقوعها، ويربط أثر تغيير السجلات بسلامة المعلومات.",
+    "quiz_feedback_ar": "الخيار الثاني يربط التهديد المحتمل، وهو تخمين كلمة المرور، بنقطة الضعف وبأثر محدد على أصل مهم هو سجلات الطلاب. هذا يصف سيناريو خطر دون الخلط بين احتمال وقوع الحادثة ووقوعها بالفعل، ويربط أثر تغيير السجلات بسلامة المعلومات.",
     "quiz_feedback_en": "The second choice links a possible threat—guessing the password—to a vulnerability and a specific impact on the valuable student records. It describes a risk scenario without confusing a possible event with one that has already happened, and identifies changed records as an integrity impact.",
     "quiz_question_ar": "في بوابة تسجيل مدرسية، قد يخمّن شخص كلمة مرور مشتركة ويغيّر عناوين الطلاب. أي عبارة تصف الخطر بأفضل صورة؟",
     "quiz_question_en": "On a school registration portal, someone might guess a shared password and change students’ addresses. Which statement describes the risk best?",
@@ -64,18 +64,18 @@ window.ATLAS_LESSON_NOTES = [
     "source_url": "https://csrc.nist.gov/pubs/sp/800/30/r1/final",
     "source_why_ar": "اخترت دليل NIST لأنه يشرح مباشرة كيفية إجراء تقييمات المخاطر، ويذكر التهديدات والثغرات ضمن موضوعه؛ لذا يسند الربط بين سيناريو تهديد محتمل ونقطة ضعف وأثره عند تقدير الخطر.",
     "source_why_en": "I chose this NIST guide because it directly addresses how to conduct risk assessments and explicitly covers threats and vulnerabilities. It supports connecting a possible threat scenario and a weakness to their potential impact when assessing risk.",
-    "walkthrough_ar": "تتضح المخاطر حين نصل بين أصل ذي قيمة، وواقعة تهديد محتملة، ونقطة ضعف قد تتيح أثرًا ضارًا. مثلًا، قد تتيح كلمة مرور مشتركة لشخص غير مخوّل الاطلاع على سجلات الطلاب؛ عندها تتأثر السرية، ويعتمد تقدير الخطر على احتمال ذلك والأثر على المدرسة والطلاب. ضعف كلمة المرور وحده لا يحدد الخطر، كما أن تقدير تعطل الخدمة يختلف عن تقدير كشف البيانات.",
+    "walkthrough_ar": "يتضح الخطر عندما نربط بين أصل ذي قيمة وتهديد محتمل ونقطة ضعف قد تسمح بوقوع ضرر. مثلًا، قد تسمح كلمة مرور مشتركة لشخص غير مخوّل بالاطلاع على سجلات الطلاب؛ عندها تتأثر السرية، ويعتمد تقدير الخطر على احتمال حدوث ذلك وأثره على المدرسة والطلاب. ضعف كلمة المرور وحده لا يحدد الخطر، كما أن تقدير تعطل الخدمة يختلف عن تقدير كشف البيانات.",
     "walkthrough_en": "Risk becomes clearer when we connect a valued asset to a possible threat event and a weakness that could enable harm. For example, a shared password could let an unauthorized person view student records, affecting confidentiality; the risk assessment depends on how likely that event is and what its impact would be. The weak password alone does not determine the risk, and a service outage would involve a different impact from exposed records.",
     "source_type_ar": "وثيقة تقنية",
     "source_type_en": "Technical document"
   },
   {
-    "action_ar": "اختر حسابًا واحدًا وفكّر دون فتحه: ما الموقع أو التطبيق الرسمي الذي يخصه؟ وأين يُحفظ مفتاح مروره، وما طريق الاسترداد إذا فقدت الجهاز؟ لا تكتب أي سر؛ ضع علامة ذهنية على نقطة تحتاج إلى مراجعتها لاحقًا.",
+    "action_ar": "اختر حسابًا واحدًا وفكّر فيه دون فتحه: ما الموقع أو التطبيق الرسمي لهذا الحساب؟ وأين يُحفظ مفتاح المرور المرتبط به؟ وكيف يمكنك استعادة الحساب إذا فقدت الجهاز؟ لا تكتب أي سر؛ وتذكّر أي نقطة تحتاج إلى مراجعتها لاحقًا.",
     "action_en": "Pick one account and think it through without opening it: what is its official site or app, where is its passkey kept, and how could you recover the account if you lost the device? Do not write down any secret; note mentally what you may need to review later.",
-    "example_ar": "مثال افتراضي: يصل إلى طالب رابط يقول إنه يفتح بوابة المدرسة، لكن عنوان الصفحة مختلف عن العنوان الرسمي. يغلق الصفحة ويفتح البوابة من مدخلها المعروف، ثم يسجّل الدخول بمفتاح المرور المسجل لها.",
+    "example_ar": "مثال افتراضي: يصل إلى طالب رابط يُفترض أنه يفتح بوابة المدرسة، لكن عنوان الصفحة لا يطابق العنوان الرسمي. يغلق الصفحة، ثم يفتح البوابة بالطريقة الرسمية التي يعرفها ويسجّل الدخول بمفتاح المرور المرتبط بها.",
     "example_en": "Fictional example: A student receives a link that claims to open the school portal, but the page address differs from the official one. The student closes it, opens the portal through its known official route, and signs in with the passkey registered for it.",
     "id": "03",
-    "misconception_ar": "مفتاح المرور ليس كلمة مرور تُكتب على الهاتف؛ ففتح الجهاز يجيز توقيعًا تشفيريًا، ولا يرسل الموقعَ المفتاحَ الخاص نفسه.",
+    "misconception_ar": "مفتاح المرور ليس كلمة مرور تُكتب على الهاتف؛ فإلغاء قفل الجهاز يتيح لمدير المفاتيح إنشاء توقيع تشفيري، ولا يُرسل المفتاح الخاص نفسه إلى الموقع.",
     "misconception_en": "A passkey is not a password typed on your phone: unlocking the device authorizes a cryptographic signature, while the private key itself is not sent to the site.",
     "quiz_answer": 1,
     "quiz_choices_ar": [
@@ -88,7 +88,7 @@ window.ATLAS_LESSON_NOTES = [
       "Open the portal at its official address and use the passkey.",
       "Send the sign-in code to the link sender for verification."
     ],
-    "quiz_feedback_ar": "الخيار الثاني يوجّهك إلى الموقع الذي سُجّل له مفتاح المرور، حيث يستطيع الموقع التحقق من توقيعه. صفحة تشبه البوابة لا تكتسب هذه القدرة بمجرد نسخ شكلها.",
+    "quiz_feedback_ar": "الخيار الثاني يوجّهك إلى الموقع المرتبط بمفتاح المرور، حيث يمكن للموقع التحقق من التوقيع. ومجرد تقليد مظهر البوابة لا يمكّن الصفحة من ذلك.",
     "quiz_feedback_en": "The second choice takes you to the site for which the passkey was registered, where the service can verify its signature. A page does not gain that ability just by copying the portal’s appearance.",
     "quiz_question_ar": "تصل رسالة برابط إلى صفحة تشبه بوابة المدرسة، ولديك مفتاح مرور مسجل للبوابة. ما التصرف الأفضل؟",
     "quiz_question_en": "A message links to a page that looks like your school portal, and you have a passkey registered for the portal. What is the best choice?",
@@ -99,15 +99,15 @@ window.ATLAS_LESSON_NOTES = [
     "source_url": "https://fidoalliance.org/passkeys/",
     "source_why_ar": "تشرح الصفحة مفاتيح المرور بوصفها بيانات اعتماد تشفيرية، وتذكر أزواج المفاتيح ومقاومة التصيد؛ لذلك تسند مباشرة شرح ارتباط المفتاح بالموقع وآلية تسجيل الدخول.",
     "source_why_en": "The page explains passkeys as cryptographic credentials, including key pairs and phishing resistance, directly supporting the lesson’s explanation of site binding and sign-in.",
-    "walkthrough_ar": "عند إعداد مفتاح المرور، ينشئ مدير المفاتيح زوجًا تشفيريًا: يحتفظ بالمفتاح الخاص، ويسجّل الموقع المفتاح العام. عند الدخول، يرسل الموقع تحديًا، فيوقّع مدير المفاتيح ردًا عليه بعد أن تفتح المفتاح ببصمة أو رمز جهازك؛ ثم يتحقق الموقع من التوقيع. ولأن بيانات الاعتماد مرتبطة بالموقع الأصلي، لا تستطيع صفحة مقلدة استخدامها لتسجيل الدخول إلى حسابك الحقيقي.",
+    "walkthrough_ar": "عند إعداد مفتاح المرور، ينشئ مدير المفاتيح زوجًا تشفيريًا: يحتفظ بالمفتاح الخاص، ويسجّل الموقع المفتاح العام. عند الدخول، يرسل الموقع تحديًا، فيوقّع مدير المفاتيح ردًا عليه بعد أن تفتح قفل جهازك ببصمتك أو برمزه؛ ثم يتحقق الموقع من التوقيع. ولأن بيانات الاعتماد مرتبطة بالموقع الأصلي، لا تستطيع صفحة مقلدة استخدامها لتسجيل الدخول إلى حسابك الحقيقي.",
     "walkthrough_en": "When you set up a passkey, its manager creates a key pair: it keeps the private key, while the service registers the public key. At sign-in, the service sends a challenge; after you unlock your passkey with your device’s fingerprint or PIN, the manager signs a response that the service verifies. Because the credential is scoped to the genuine site, a look-alike page cannot use it to sign in to your real account.",
     "source_type_ar": "صفحة تعليمية",
     "source_type_en": "Educational webpage"
   },
   {
-    "action_ar": "إذا طلبت مكالمة إجراءً فوريًا، أنهها دون مشاركة بيانات، ثم اتصل برقم موثوق لديك مسبقًا، لا برقم يمليه المتصل.",
+    "action_ar": "إذا طلب منك المتصل أن تتصرف فورًا، فأنهِ المكالمة دون مشاركة أي بيانات، ثم اتصل برقم موثوق لديك مسبقًا، لا برقم يمليه عليك المتصل.",
     "action_en": "If a caller demands immediate action, end the call without sharing information, then call a number you already trust—not one the caller gives you.",
-    "example_ar": "مثال افتراضي: في البيت، يظهر على الهاتف اسم عيادة معتاد، ويطلب المتصل إبقاء المكالمة مفتوحة لتأكيد موعد ثم يطلب تاريخ الميلاد. ينهي الشخص المكالمة ويتصل بالعيادة عبر الرقم المدوّن على بطاقة الموعد.",
+    "example_ar": "مثال افتراضي: في البيت، يظهر على الهاتف اسم عيادة مألوف. يطلب المتصل من الشخص البقاء على الخط لتأكيد موعد، ثم يسأله عن تاريخ ميلاده. ينهي الشخص المكالمة ويتصل بالعيادة عبر الرقم المدوّن على بطاقة الموعد.",
     "example_en": "Fictional example: At home, a call appears under a familiar clinic name. The caller asks the person to stay on the line to confirm an appointment, then requests a birth date; the person hangs up and calls the clinic using the number on an appointment card.",
     "id": "04",
     "misconception_ar": "سوء فهم شائع: ظهور اسم جهة معروفة على الهاتف يثبت أن المتصل منها. يمكن تزوير الاسم أو الرقم الظاهر، لذا تحقّق بقناة مستقلة.",
@@ -123,7 +123,7 @@ window.ATLAS_LESSON_NOTES = [
       "Hang up and call the clinic’s known number",
       "Ask the caller’s name, then decide"
     ],
-    "quiz_feedback_ar": "إنهاء المكالمة يوقف الضغط، والاتصال برقم تعرفه يختبر الطلب عبر مسار مستقل عن هوية المتصل الظاهرة. الاسم على الشاشة أو الاسم الذي يذكره المتصل لا يثبتان هويته.",
+    "quiz_feedback_ar": "إنهاء المكالمة يوقف الضغط، والاتصال برقم تعرفه يتيح لك التحقق من الطلب عبر مسار مستقل عن هوية المتصل الظاهرة. الاسم على الشاشة أو الاسم الذي يذكره المتصل لا يثبتان هويته.",
     "quiz_feedback_en": "Hanging up stops the pressure, and calling a number you already know checks the request through a route independent of the displayed caller ID. A screen label or a caller’s claimed name does not verify who they are.",
     "quiz_question_ar": "تظهر المكالمة باسم العيادة المحفوظ، ويطلب المتصل بقاءك على الخط وإعطاء بيانات لتأكيد الموعد. ماذا تفعل؟",
     "quiz_question_en": "A call shows your clinic’s saved name. The caller asks you to stay on the line and share details to confirm an appointment. What do you do?",
@@ -132,17 +132,17 @@ window.ATLAS_LESSON_NOTES = [
     "source_title": "Phone Scams",
     "source_type": "مقال إرشادي للمستهلك / Consumer advice article",
     "source_url": "https://consumer.ftc.gov/articles/phone-scams",
-    "source_why_ar": "هذا دليل عملي مخصص للاحتيال عبر الهاتف؛ يشرح أن المحتال يستطيع إظهار اسم أو رقم يختاره على شاشة المتصل، وينصح بعدم الاستجابة لضغط اتخاذ القرار فورًا. يدعم ذلك الفكرة المحددة في الدرس: افصل المكالمة عن التحقق من هوية المتصل.",
+    "source_why_ar": "هذا دليل عملي مخصص للاحتيال عبر الهاتف؛ يشرح أن المحتال يستطيع تزوير الاسم أو الرقم الذي يظهر على شاشة الهاتف، ويحذر من اتخاذ قرار تحت الضغط. وهذا يدعم الفكرة المحددة في الدرس: إنهاء المكالمة والتحقق من هوية المتصل عبر قناة مستقلة.",
     "source_why_en": "This practical guide focuses on phone scams. It explains that callers can spoof the name or number shown on caller ID and warns against pressure to decide on the spot. That directly supports the lesson’s point: separate the call from the act of verifying the caller.",
-    "walkthrough_ar": "يعرض الهاتف اسمًا أو رقمًا يختاره المتصل؛ ظهور اسم مألوف لا يثبت من أين جاءت المكالمة. وإذا ألحّ المتصل على إبقائك معه، فلن تتاح لك لحظة هادئة لمقارنة طلبه بما تعرفه. إنهاء المكالمة يقطع هذا الضغط، ثم يمكنك التحقق عبر رقم تعرفه مسبقًا.",
+    "walkthrough_ar": "قد يظهر على هاتفك اسم أو رقم يختاره المتصل؛ لكن ظهور اسم مألوف لا يثبت هوية المتصل. وإذا ألحّ المتصل على بقائك على الخط، يصعب عليك التوقف والتحقق بنفسك من الطلب. أنهِ المكالمة لتضع حدًا لهذا الضغط، ثم تحقق عبر رقم تعرفه مسبقًا.",
     "walkthrough_en": "Your phone displays a name or number supplied by the caller, so a familiar label does not prove who is calling. If the caller keeps you talking, it is harder to pause and check the request on your own. Ending the call breaks that pressure; you can then verify it through a number you already trust.",
     "source_type_ar": "مقال إرشادي للمستهلك",
     "source_type_en": "Consumer advice article"
   },
   {
-    "action_ar": "تدرّب ذهنيًا على مسار فتح موقع: اسم النطاق ← محلّل DNS (قد يجيب من الذاكرة المؤقتة) ← عنوان IP ← طلب التطبيق. حدّد أين يمكن للذاكرة أن تختصر استعلامًا، وأين يبدأ طلب صفحة الموقع.",
+    "action_ar": "تتبّع ذهنيًا خطوات فتح موقع: اسم النطاق ← محلّل DNS (قد يجيب من الذاكرة المؤقتة) ← عنوان IP ← طلب التطبيق. حدّد أين يمكن للذاكرة أن تختصر استعلامًا، وأين يبدأ طلب صفحة الموقع.",
     "action_en": "Mentally trace a website visit: domain name ← DNS resolver (which may answer from its cache) ← IP address ← application request. Identify where the cache can avoid a lookup and where the request for the webpage begins.",
-    "example_ar": "مثال افتراضي: يفتح طالب بوابة المدرسة على هاتفه، ثم يعود إليها بعد دقائق. إذا بقي سجل عنوانها في ذاكرة محلّل DNS، فقد يُعثر على العنوان من الذاكرة بدل إجراء الاستعلام من جديد.",
+    "example_ar": "مثال افتراضي: يفتح طالب بوابة المدرسة على هاتفه، ثم يعود إليها بعد دقائق. إذا بقي سجل عنوانها في ذاكرة محلّل DNS، فقد يعثر المحلّل على العنوان في الذاكرة بدلًا من إجراء الاستعلام من جديد.",
     "example_en": "Fictional example: A student opens the school portal on a phone, then returns to it a few minutes later. If the DNS resolver still has the address record cached, it may retrieve the address from memory instead of making the lookup again.",
     "id": "05",
     "misconception_ar": "قد يُظن أن ذاكرة DNS تحفظ الموقع لفتحه دون اتصال. هي تحفظ سجلات أسماء وعناوين مؤقتًا؛ أما جلب محتوى الموقع فيأتي عبر اتصال التطبيق بالخادم.",
@@ -169,18 +169,18 @@ window.ATLAS_LESSON_NOTES = [
     "source_url": "https://www.rfc-editor.org/rfc/rfc1034.html",
     "source_why_ar": "اخترت RFC 1034 لأنه يشرح وظيفة محلّل DNS، ويذكر أن الإجابة من الذاكرة المؤقتة تقلل تأخير الشبكة والضغط على خوادم الأسماء؛ وهذا يسند مباشرة فكرة الإضافة.",
     "source_why_en": "RFC 1034 directly explains the DNS resolver and notes that answering from cache reduces network delay and name-server load, which supports the lesson's added concept.",
-    "walkthrough_ar": "قد يجد محلّل DNS سجل الاسم في ذاكرته المؤقتة، فلا يحتاج إلى طلبه مجددًا من خادم أسماء بعيد. يحتفظ بالسجل للمدة المحددة في بياناته؛ وبعد انتهائها قد يستعلم عنه من جديد. هذا يسرّع العثور على العنوان ويخفف الطلبات، لكنه لا يخزّن صفحة الموقع نفسها.",
+    "walkthrough_ar": "قد يجد محلّل DNS سجل الاسم في ذاكرته المؤقتة، فلا يحتاج إلى طلبه مجددًا من خادم أسماء بعيد. يحتفظ بالسجل للمدة المحددة في بيانات السجل؛ وبعد انتهائها قد يستعلم عنه من جديد. هذا يسرّع العثور على العنوان ويخفف الطلبات، لكنه لا يخزّن صفحة الموقع نفسها.",
     "walkthrough_en": "A DNS resolver may find a name record in its cache, so it does not need to ask a remote name server again. It keeps the record for the period specified in its data; after that, it may look it up again. This speeds up address lookup and reduces queries, but it does not store the website itself.",
     "source_type_ar": "وثيقة تقنية",
     "source_type_en": "Technical document"
   },
   {
-    "action_ar": "من دون فتح أي موقع، تصوّر طلبًا لعرض كتاب في فهرس مكتبة: تتبّع ذهنيًا انتقال الطلب من المتصفح إلى الخدمة، ثم احتمال استعلامها من قاعدة البيانات وعودة النتيجة. حدّد أين تُفحص صلاحية المستخدم قبل عرض سجل خاص.",
+    "action_ar": "من دون فتح أي موقع، تخيّل طلبًا لمعرفة ما إذا كان كتاب متاحًا في فهرس مكتبة. تتبّع ذهنيًا مسار الطلب: من المتصفح إلى الخدمة، ثم تصوّر كيف قد تستعلم الخدمة من قاعدة البيانات وتعيد النتيجة. حدّد أين ينبغي التحقق من صلاحية المستخدم قبل عرض سجل خاص.",
     "action_en": "Without opening a website, picture a request to view a book in a library catalogue: mentally trace it from the browser to the service, then a possible database query and the returning result. Identify where the user’s permission should be checked before showing a private record.",
-    "example_ar": "مثال افتراضي: يفتح طالب فهرس مكتبة المدرسة على هاتفه ويطلب معرفة ما إذا كان كتاب متاحًا. تستعلم الخدمة عن حالة الكتاب في قاعدة البيانات، ثم ترسل النتيجة إلى المتصفح ليعرضها.",
+    "example_ar": "مثال افتراضي: يفتح طالب فهرس مكتبة المدرسة على هاتفه ويطلب معرفة ما إذا كان الكتاب متاحًا. تستعلم الخدمة عن حالة الكتاب في قاعدة البيانات، ثم ترسل النتيجة إلى المتصفح ليعرضها.",
     "example_en": "Fictional example: A student opens the school library catalogue on a phone and asks whether a book is available. The service checks the book’s status in the database, then sends the result to the browser to display.",
     "id": "06",
-    "misconception_ar": "قد يبدو أن المتصفح يتصل بقاعدة البيانات مباشرة، لكن غالبًا ترسل الخدمة الوسيطة الاستعلام وتفسر نتيجته. كما أن ظهور زر في الواجهة أو اختفاءه لا يثبت وحده أن الخدمة سمحت بالإجراء أو منعته.",
+    "misconception_ar": "قد يبدو أن المتصفح يتصل بقاعدة البيانات مباشرة، لكن غالبًا ترسل الخدمة الوسيطة الاستعلام وتفسر نتيجته. كما أن ظهور زر في الواجهة أو اختفاؤه لا يثبت وحده أن الخدمة سمحت بالإجراء أو منعته.",
     "misconception_en": "It may seem that the browser talks directly to the database, but usually an intermediary service sends the query and interprets the result. A button appearing or disappearing in the interface alone does not show whether the service allowed or blocked the action.",
     "quiz_answer": 0,
     "quiz_choices_ar": [
@@ -193,9 +193,9 @@ window.ATLAS_LESSON_NOTES = [
       "The browser reads the database directly; the service prints what it read.",
       "The database starts the request; the browser decides whether it is allowed."
     ],
-    "quiz_feedback_ar": "الخيار الأول يتبع مسار الطلب والاستجابة: يبدأ الطلب من المتصفح، وتنسق الخدمة مع قاعدة البيانات عند الحاجة، ثم ترسل النتيجة. بذلك تظل قواعد التطبيق وفحص الصلاحية ضمن مسؤولية الخدمة لا واجهة المتصفح.",
+    "quiz_feedback_ar": "الخيار الأول يتبع مسار الطلب والاستجابة: يبدأ الطلب من المتصفح، وتستعلم الخدمة من قاعدة البيانات عند الحاجة، ثم ترسل النتيجة. بذلك تظل قواعد التطبيق وفحص الصلاحية ضمن مسؤولية الخدمة لا واجهة المتصفح.",
     "quiz_feedback_en": "The first choice follows the request-response path: the browser starts the request, the service consults the database when needed, then sends back a result. Application rules and permission checks belong to the service, not the browser interface.",
-    "quiz_question_ar": "طلب هاتف عرض توفر كتاب في فهرس المكتبة. أي تسلسل يصف دور المكوّنات على نحو أدق؟",
+    "quiz_question_ar": "طلب الهاتف معرفة مدى توفر كتاب في فهرس المكتبة. أي تسلسل يصف أدوار المكوّنات على نحو أدق؟",
     "quiz_question_en": "A phone requests a book’s availability in a library catalogue. Which sequence best describes the components’ roles?",
     "source_checked": "2026-12-13",
     "source_name": "MDN Web Docs — Mozilla",
@@ -204,13 +204,13 @@ window.ATLAS_LESSON_NOTES = [
     "source_url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview",
     "source_why_ar": "اخترته لأنه يشرح مباشرة نموذج العميل والخادم ورسائل الطلب والاستجابة، ويذكر كيف يمكن أن يعمل خادم الويب مع قاعدة بيانات. وهذا يساند تسلسل الدرس من دون اختزال النظام في المتصفح وحده.",
     "source_why_en": "I chose it because it directly explains the client-server model and request-response messages, and describes how a web server may work with a database. This supports the lesson’s flow without reducing the system to the browser alone.",
-    "walkthrough_ar": "عندما يطلب المتصفح بيانات صفحة، يرسل طلب HTTP إلى خدمة الويب يحدد المورد أو الإجراء المطلوب. تتحقق الخدمة من الطلب والصلاحية، ثم قد تستعلم من قاعدة البيانات؛ فالقاعدة لا تتلقى عادةً طلب المتصفح مباشرة. تستخدم الخدمة النتيجة لصنع استجابة HTTP، ويعرض المتصفح ما تحتويه.",
+    "walkthrough_ar": "عندما يطلب المتصفح بيانات الصفحة، يرسل طلب HTTP إلى خدمة الويب يحدد المورد أو الإجراء المطلوب. تتحقق الخدمة من الطلب ومن صلاحية المستخدم، ثم قد تستعلم من قاعدة البيانات؛ فالقاعدة لا تتلقى عادةً طلب المتصفح مباشرة. تستخدم الخدمة النتيجة لإعداد استجابة HTTP، ويعرض المتصفح محتواها.",
     "walkthrough_en": "When a browser needs page data, it sends an HTTP request to a web service that identifies the requested resource or action. The service checks the request and permission, then may query a database; the database does not usually receive the browser’s request directly. The service uses the result to build an HTTP response, which the browser displays.",
     "source_type_ar": "مادة تعليمية",
     "source_type_en": "Educational resource"
   },
   {
-    "action_ar": "اختر صورة واحدة قبل مشاركتها، وافتح معلوماتها أو تفاصيلها إن كان هاتفك يعرضها، ثم افحص ما يظهر في المشهد أيضًا. إذا لم تكن هناك حاجة لحفظ موقع الصور، أوقف إذن الموقع للكاميرا من إعدادات الهاتف.",
+    "action_ar": "اختر صورة واحدة قبل مشاركتها، وافتح معلوماتها أو تفاصيلها إن كان هاتفك يعرضها، ثم افحص ما يظهر في المشهد أيضًا. إذا لم تكن بحاجة إلى حفظ مواقع الصور، فأوقف إذن الكاميرا بالوصول إلى الموقع من إعدادات الهاتف.",
     "action_en": "Choose one photo before sharing it. Open its info or details if your phone offers that view, and check what is visible in the image too. If you do not need photos to store locations, turn off the camera’s location permission in your phone settings.",
     "example_ar": "مثال افتراضي: تلتقط طالبة صورة لواجبها في المنزل وترسل الملف الأصلي إلى مجموعة مدرسية عامة. قد تكشف بيانات الموقع المرفقة بالملف مكان التصوير، حتى إن لم يظهر عنوان المنزل في الصورة.",
     "example_en": "Fictional example: A student takes a photo of her homework at home and sends the original file to a public school group. Location metadata attached to the file could reveal where it was taken, even if the home address is not visible in the image.",
@@ -228,7 +228,7 @@ window.ATLAS_LESSON_NOTES = [
       "Rely on the lack of a visible address; the file cannot reveal the place.",
       "Delete the photo; every photo inevitably reveals its location."
     ],
-    "quiz_feedback_ar": "الخيار الأول يراعي أن وجود بيانات الموقع يختلف باختلاف الملف والإعدادات، وأن المشهد قد يكشف تفاصيل أخرى. فحص الاثنين ثم تقليل ما تشاركه يطبق مبدأ إتاحة أقل قدر لازم من البيانات.",
+    "quiz_feedback_ar": "الخيار الأول يراعي أن وجود بيانات الموقع يختلف باختلاف الملف والإعدادات، وأن المشهد قد يكشف تفاصيل أخرى. فحص الاثنين ثم تقليل ما تشاركه يطبّق مبدأ تقليل البيانات إلى الحد الأدنى اللازم.",
     "quiz_feedback_en": "The first option accounts for metadata varying by file and settings, while the scene may reveal other clues. Checking both and sharing only what is needed applies the principle of data minimization.",
     "quiz_question_ar": "سترسل صورة من هاتفك إلى مجموعة عامة. لا يظهر عنوان في الصورة؛ ما الخطوة الأفضل قبل الإرسال؟",
     "quiz_question_en": "You are about to send a phone photo to a public group. No address is visible in the image; what is the best step before sending it?",
@@ -239,7 +239,7 @@ window.ATLAS_LESSON_NOTES = [
     "source_url": "https://ssd.eff.org/module/attending-protest",
     "source_why_ar": "يتناول الدليل بيانات الصور الوصفية مباشرة، ويذكر أن بعضها قد يشمل طراز الكاميرا ووقت التصوير وموقعه، مع خيارات للتعامل معها قبل النشر؛ وهذا يطابق محور الدرس عن أثر مشاركة الملف.",
     "source_why_en": "The guide addresses photo metadata directly, noting that it can include the camera model and the time and location of capture, and offers ways to handle it before posting. This directly supports the lesson’s focus on the data trail created by sharing a file.",
-    "walkthrough_ar": "قد يحمل ملف الصورة الأصلي وقت التقاطها أو إحداثيات موقعها، بحسب الجهاز والإعدادات؛ وهذه بيانات تصف الملف لا ما يظهر داخله. إذا وصلت الصورة إلى شخص آخر، فقد تساعده هذه التفاصيل على ربطها بمكان أو وقت حتى لو لم يظهر العنوان في المشهد. حذف البيانات الوصفية لا يزيل العلامات الظاهرة في الصورة، لذا افحص الملف والمشهد كلًّا على حدة.",
+    "walkthrough_ar": "قد يتضمن ملف الصورة الأصلي، بحسب الجهاز وإعداداته، وقت التقاطها أو إحداثيات موقعها؛ وهذه معلومات عن الملف لا عن العناصر الظاهرة في الصورة. وإذا وصلت الصورة إلى شخص آخر، فقد تساعده هذه التفاصيل على ربطها بمكان أو وقت، حتى لو لم يظهر العنوان في المشهد. حذف البيانات الوصفية لا يزيل العلامات الظاهرة في الصورة، لذا افحص الملف والمشهد كلًّا على حدة.",
     "walkthrough_en": "Depending on the device and its settings, an original photo file may contain the time it was taken or its location coordinates; these describe the file, not just what appears in the image. If someone else receives it, those details may link the photo to a place or time even when no address is visible. Removing metadata does not remove clues shown in the image, so check the file and the scene separately.",
     "source_type_ar": "مادة تعليمية",
     "source_type_en": "Educational resource"
@@ -255,7 +255,7 @@ window.ATLAS_LESSON_NOTES = [
     "quiz_answer": 1,
     "quiz_choices_ar": [
       "إخفاء رابط التقرير في واجهة الطالب",
-      "فحص الخادم صلاحية كل طلب للتقرير",
+      "أن يتحقق الخادم من صلاحية كل طلب للوصول إلى التقرير",
       "إظهار التقرير لكل من سجّل الدخول"
     ],
     "quiz_choices_en": [
@@ -263,7 +263,7 @@ window.ATLAS_LESSON_NOTES = [
       "Have the server check permission on every report request",
       "Show the report to everyone who has signed in"
     ],
-    "quiz_feedback_ar": "فحص الخادم لكل طلب هو الأنسب لأن الواجهة لا تضمن أن الطلب لن يُرسل من مسار آخر. يطبّق هذا مبدأ التفويض عند نقطة موثوقة، مع السماح فقط لمن يملك الصلاحية بالوصول إلى التقرير.",
+    "quiz_feedback_ar": "التحقق من كل طلب على الخادم هو الأنسب، لأن الطلب قد يصل إلى الخادم من دون المرور بالواجهة. يطبّق ذلك التفويض عند نقطة موثوقة، ولا يتيح التقرير إلا لمن يملك صلاحية الوصول إليه.",
     "quiz_feedback_en": "Checking every request on the server is best because the interface cannot guarantee that a request will not arrive by another route. This enforces authorization at a trusted point and lets only permitted users access the report.",
     "quiz_question_ar": "تطبيق مدرسي يخفي تقريرًا خاصًا بالمعلمين عن الطلاب. ما القرار التصميمي الأفضل لحماية بيانات التقرير؟",
     "quiz_question_en": "A school application hides a teachers-only report from students. Which design decision best protects the report's data?",
@@ -274,18 +274,18 @@ window.ATLAS_LESSON_NOTES = [
     "source_url": "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html",
     "source_why_ar": "اخترته لأنه يتناول مباشرة تصميم التفويض، ويوصي بالمنع الافتراضي والتحقق من الصلاحيات في كل طلب، وبإجراء الفحص في جهة الخادم لا في الواجهة وحدها.",
     "source_why_en": "This source directly addresses authorization design. It recommends denying by default, checking permissions on every request, and enforcing checks server-side rather than relying on the interface alone.",
-    "walkthrough_ar": "إخفاء زرّ في الصفحة لا يمنع الطلب إلى التطبيق؛ فواجهة المتصفح تعرض الخيارات، لكنها ليست جهة موثوقة لاتخاذ قرار الصلاحية. لذلك يفحص الخادم، عند كل طلب، هوية المستخدم وما إذا كان مسموحًا له بتنفيذ هذا الإجراء على هذا المورد، ويرفض الطلب ما لم توجد صلاحية واضحة. بهذه الطريقة لا يكفي تجاوز الواجهة للوصول إلى وظيفة محمية.",
+    "walkthrough_ar": "إخفاء زرّ في الصفحة لا يمنع إرسال طلب إلى التطبيق؛ فواجهة المتصفح تعرض الخيارات، لكنها ليست جهة موثوقة لاتخاذ قرار الصلاحية. لذلك يتحقق الخادم عند كل طلب من هوية المستخدم ومن صلاحية هذا المستخدم لتنفيذ الإجراء على المورد، ويرفض الطلب ما لم تُثبت له الصلاحية صراحةً. بهذه الطريقة، لا يتيح تجاوز الواجهة وحده الوصول إلى وظيفة محمية.",
     "walkthrough_en": "Hiding a button does not prevent a request from reaching the application: the browser presents options, but it is not a trusted place to make the authorization decision. On every request, the server should check who is asking and whether that person may perform that action on that resource; if permission is not explicitly established, it should deny access. Then bypassing the interface alone cannot unlock a protected feature.",
     "source_type_ar": "ورقة مرجعية تقنية",
     "source_type_en": "Technical cheat sheet"
   },
   {
-    "action_ar": "على ورقة، دوّن من سياسة تدريبية أو منشورة: الأصل المسموح، وما يُستثنى، وطريقة الإبلاغ. ضع علامة بجانب أي أصل غير واضح، واكتب سؤالًا لتوضيحه من دون فتحه أو اختباره.",
+    "action_ar": "على ورقة، دوّن من سياسة نموذجية أو منشورة: الأصل المسموح، وما يُستثنى، وطريقة الإبلاغ. ضع علامة بجانب أي أصل غير واضح، واكتب سؤالًا لتوضيحه من دون فتحه أو اختباره.",
     "action_en": "On paper, note the allowed asset, exclusions, and reporting route from a sample or published policy. Mark any unclear asset and write a question to clarify it without opening or testing it.",
     "example_ar": "مثال افتراضي: تسمح سياسة متجر إلكتروني بفحص صفحة كتالوج محددة، وتستثني نطاقًا فرعيًا آخر. إذا ظهر رابط إلى ذلك النطاق أثناء القراءة، يتوقف المتعلم ويسأل عن النطاق بدل أن يفترض أن الرابط يوسّع الإذن.",
     "example_en": "Fictional example: An online shop’s policy allows testing a named catalog page but excludes another subdomain. When a link to that subdomain appears, the learner pauses and asks whether it is covered instead of treating the link as added permission.",
     "id": "09",
-    "misconception_ar": "شيوع الموقع أو ظهور صفحة للعامة لا يجعلها ضمن النطاق. الذي يحدد الإذن هو الأصل والشروط المذكورة في سياسة البرنامج.",
+    "misconception_ar": "شهرة العلامة التجارية أو ظهور صفحة للعامة لا يعنيان أنها ضمن النطاق. تحدد سياسة البرنامج الأصول المشمولة بالإذن والشروط التي ينطبق عليها.",
     "misconception_en": "A well-known brand or publicly visible page is not automatically in scope. The program policy defines which assets and conditions are authorized.",
     "quiz_answer": 1,
     "quiz_choices_ar": [
@@ -298,7 +298,7 @@ window.ATLAS_LESSON_NOTES = [
       "Pause and ask whether it is in scope.",
       "Choose another page on that subdomain."
     ],
-    "quiz_feedback_ar": "طلب التوضيح هو الأنسب لأن الرابط لا يضيف أصلًا جديدًا إلى التفويض. المبدأ هو أن حدود النطاق تُحدَّد بالسياسة، لا بالعلاقة التقنية أو البصرية بين الصفحات.",
+    "quiz_feedback_ar": "طلب التوضيح هو الأنسب، فوجود رابط لا يعني أن الإذن يشمل أصلًا آخر. تحدد السياسة حدود النطاق، لا مجرد الصلة التقنية أو البصرية بين الصفحات.",
     "quiz_feedback_en": "Asking for clarification is best because a link does not add a new asset to the authorization. Scope comes from the policy, not from a technical or visual connection between pages.",
     "quiz_question_ar": "تسمح السياسة بفحص صفحة كتالوج مسماة، لكنها لا تذكر نطاقًا فرعيًا يظهر رابطُه فيها. ما الخطوة الأنسب؟",
     "quiz_question_en": "A policy allows testing a named catalog page but does not mention a subdomain linked from it. What is the best next step?",
@@ -307,7 +307,7 @@ window.ATLAS_LESSON_NOTES = [
     "source_title": "NIST SP 800-115: Technical Guide to Information Security Testing and Assessment",
     "source_type": "دليل تقني / Technical guide",
     "source_url": "https://csrc.nist.gov/pubs/sp/800/115/final",
-    "source_why_ar": "يشرح دليل NIST تخطيط اختبارات أمن المعلومات وتحليل نتائجها ووضع المعالجات، وقد نُشر في سبتمبر 2008. أستشهد به لتأطير التخطيط والتقرير على مستوى عام؛ أما تحديد الإذن والنطاق لأي برنامج حالي فيرجع إلى شروط الجهة المالكة السارية.",
+    "source_why_ar": "يشرح دليل NIST تخطيط اختبارات أمن المعلومات وتحليل نتائجها ووضع المعالجات، وقد نُشر في سبتمبر 2008. أستشهد به للاستئناس بالجوانب العامة لتخطيط الاختبار والإبلاغ عن نتائجه؛ أما تحديد الإذن والنطاق لأي برنامج حالي فيرجع إلى شروط الجهة المالكة السارية.",
     "source_why_en": "This NIST guide covers planning information security tests, analyzing findings, and developing mitigations; it was published in September 2008. It is cited here for general testing-planning and reporting context. The current program policy and explicit authorization determine the scope of any present-day test.",
     "walkthrough_ar": "يرتبط الإذن بأصل محدد وبالطريقة والوقت اللذين تسمح بهما السياسة؛ لذلك لا ينتقل تلقائيًا إلى نطاق فرعي أو حساب آخر لمجرد ارتباطه بالموقع نفسه. تدوين هذه الحدود قبل الاختبار يوضح متى يجب التوقف، ويجعل التقرير قابلًا للمراجعة من دون تجاوز ما أُذن به.",
     "walkthrough_en": "Authorization applies to the named asset and to the methods and time window the policy allows; it does not automatically extend to a related subdomain or another account. Writing those limits down before testing makes the stop point clear and keeps the report within the permission granted.",
@@ -315,9 +315,9 @@ window.ATLAS_LESSON_NOTES = [
     "source_type_en": "Technical guide"
   },
   {
-    "action_ar": "على ورقة، اكتب الادعاء ومصدره وتاريخه، ثم ارسم سهمًا يبين إن كان مصدر آخر ينقله عن الأصل نفسه؛ ميّز ما لوحظ عما استُنتج، ولا ترفع الثقة بسبب التكرار وحده.",
+    "action_ar": "على ورقة، اكتب الادعاء ومصدره وتاريخه، ثم ارسم سهمًا إذا كان مصدر آخر ينقله عن الأصل نفسه؛ ميّز ما لوحظ عما استُنتج، ولا ترفع الثقة بسبب التكرار وحده.",
     "action_en": "On paper, note a claim, its source, and its date, then draw an arrow if another source is repeating the same original. Separate what was observed from what was inferred, and do not raise confidence based on repetition alone.",
-    "example_ar": "مثال افتراضي: تتلقى إدارة مدرسة تنبيهًا عامًا بأن رسالة نصية تنتحل اسم منصة تعليمية وتطلب كلمة المرور؛ ثم ترى التنبيه نفسه منقولًا في مجموعتين. قبل تعميمه، تسجل الإدارة أن المنشورين يرجعان إلى التنبيه ذاته، وتصف الادعاء بأنه غير مؤكد إلى أن يظهر تأييد مستقل.",
+    "example_ar": "مثال افتراضي: تتلقى إدارة مدرسة تنبيهًا عامًا بأن رسالة نصية تنتحل اسم منصة تعليمية وتطلب كلمة المرور؛ ثم تجد التنبيه نفسه متداولًا في مجموعتين. قبل تعميمه، تسجل الإدارة أن المنشورين يرجعان إلى التنبيه ذاته، وتصف الادعاء بأنه غير مؤكد إلى أن يظهر تأييد مستقل.",
     "example_en": "Fictional example: A school office receives a public alert that a text impersonating an education platform asks for a password, then sees the same alert forwarded in two groups. Before sharing it widely, the office notes that both posts trace back to the same alert and keeps the claim unconfirmed until there is independent support.",
     "id": "10",
     "misconception_ar": "من الشائع اعتبار الخبر مؤكدًا لمجرد أن ناشرًا موثوقًا قاله أو أن صفحات كثيرة كررته. موثوقية المصدر لا تثبت كل ادعاء، والنقل عن أصل واحد لا يصنع تأكيدًا مستقلًا.",
@@ -333,7 +333,7 @@ window.ATLAS_LESSON_NOTES = [
       "Keep it unconfirmed and seek independent support",
       "Dismiss it because repetition proves it is a rumor"
     ],
-    "quiz_feedback_ar": "الخيار الثاني هو الأنسب: المجموعتان ليستا شاهدين مستقلين إذا كانتا تنقلان عن أصل واحد، لذا لا تزيدان قوة الدليل. إبقاء الثقة محدودة إلى أن يظهر تأييد مستقل يفصل بين انتشار الادعاء وصحته.",
+    "quiz_feedback_ar": "الخيار الثاني هو الأنسب: المجموعتان ليستا شاهدين مستقلين إذا كانتا تنقلان عن أصل واحد، لذا لا تزيدان قوة الدليل. إبقاء الثقة محدودة إلى أن يظهر تأييد مستقل يساعد على التمييز بين انتشار الادعاء وصحته.",
     "quiz_feedback_en": "The second choice is best: the groups are not independent sources if both copied one original, so they do not strengthen the evidence. Keeping confidence limited until independent support appears distinguishes a claim’s circulation from its truth.",
     "quiz_question_ar": "وصل تنبيه عن رابط مزيف إلى مجموعتين، وكلتاهما تنقله عن المنشور نفسه؛ ما القرار الأدق؟",
     "quiz_question_en": "An alert about a fake link reaches two groups, but both copied the same original post. What is the soundest judgment?",
@@ -368,7 +368,7 @@ window.ATLAS_LESSON_NOTES = [
       "Note the alert time and open the official app yourself",
       "Delete the alert and reset the phone immediately"
     ],
-    "quiz_feedback_ar": "تدوين الوقت يحفظ تفصيلًا يفيد عند مراجعة ما جرى، وفتح التطبيق بنفسك يوصلك إلى مسار الحساب المعروف من دون الاعتماد على رابط داخل تنبيه مريب. المبدأ هو حفظ المعلومة المفيدة والتحقق عبر قناة تسيطر عليها.",
+    "quiz_feedback_ar": "تدوين الوقت يحفظ تفصيلًا يفيد عند مراجعة ما جرى، وفتح التطبيق بنفسك يوصلك إلى الحساب عبر مسار معروف، من دون الاعتماد على رابط داخل تنبيه مريب. المبدأ هو الاحتفاظ بالمعلومات المفيدة والتحقق عبر قناة موثوقة تصل إليها بنفسك.",
     "quiz_feedback_en": "Noting the time preserves a detail that can help make sense of events, and opening the app yourself takes you to a known account route without relying on a link in a suspicious alert. The principle is to retain useful information and verify through a channel you control.",
     "quiz_question_ar": "وصلك تنبيه بتغيير كلمة مرور حسابك من دون طلبك، وما زال بإمكانك فتح الحساب. ما الخطوة الأولى الأنسب؟",
     "quiz_question_en": "You receive an alert about a password change you did not request, but you can still open the account. What is the best first step?",
@@ -379,18 +379,18 @@ window.ATLAS_LESSON_NOTES = [
     "source_url": "https://consumer.ftc.gov/articles/how-recover-your-hacked-email-or-social-media-account",
     "source_why_ar": "اخترته لأنه يتناول مباشرة علامات اختراق البريد والحسابات الاجتماعية، ويوجه القارئ إلى تعليمات الاسترداد الرسمية ثم فحص تغييرات الحساب وتأمينه.",
     "source_why_en": "This guide directly addresses signs of compromised email and social accounts, points readers to official recovery instructions, and explains how to review and secure account changes.",
-    "walkthrough_ar": "تنبيه الدخول غير المألوف علامة تستحق المتابعة، لكنه لا يحدد وحده إن كان الحساب أو الجهاز مخترقًا. تدوين وقت التنبيه وما تغيّر يحفظ وصفًا دقيقًا يمكن أن يساعد صاحب الحساب أو فريق الدعم على فهم التسلسل، من دون إعادة إرسال بيانات خاصة. بعد ذلك، استخدم قناة الاسترداد الرسمية التي تفتحها بنفسك؛ أما حساب المدرسة أو العمل فيتبع مسار الفريق المسؤول.",
+    "walkthrough_ar": "تنبيه الدخول غير المألوف علامة تستحق المتابعة، لكنه لا يحدد وحده إن كان الحساب أو الجهاز مخترقًا. تدوين وقت التنبيه وما تغيّر يسجل ما حدث بوضوح، وقد يساعد صاحب الحساب أو فريق الدعم على فهم تسلسل الأحداث، من دون تداول تفاصيل خاصة. بعد ذلك، استخدم بنفسك مسار الاسترداد الرسمي؛ أما حساب المدرسة أو العمل فيتبع إجراءات الفريق المسؤول.",
     "walkthrough_en": "An unfamiliar sign-in alert is a clue to check, but it does not by itself tell you whether the account or device is compromised. Noting when it appeared and what changed preserves a useful account of events for the owner or support team without spreading private details. Then use a recovery route you open yourself; school and work accounts should follow their responsible team’s process.",
     "source_type_ar": "مقال إرشادي للمستهلك",
     "source_type_en": "Consumer advice article"
   },
   {
-    "action_ar": "على ورقة، ارسم المستخدم والخدمة ومكان حفظ السجلات ومن يراجعها، ثم صِل بينها بأسهم وعلّم مواضع انتقال البيانات. اختر حقلًا واحدًا واسأل: من يحتاج إليه، وأين يظهر؟ استخدم أسماء وبيانات اصطناعية فقط.",
+    "action_ar": "على ورقة، ارسم المستخدم والخدمة ومكان حفظ السجلات ومن يراجعها، ثم صِل بينها بأسهم وأشر إلى مواضع انتقال البيانات. اختر حقلًا واحدًا واسأل: من يحتاج إليه، وأين يظهر؟ استخدم أسماء وبيانات اصطناعية فقط.",
     "action_en": "On paper, draw the user, the service, where records are kept, and who reviews them; connect them with arrows and mark each point where data changes hands. Pick one field and ask who needs it and where it appears. Use synthetic names and data only.",
     "example_ar": "مثال افتراضي: يصمم طالب نموذجًا خياليًا لتسجيل أعضاء نادٍ مدرسي، وتصل الطلبات إلى مشرف النادي للمراجعة. يبيّن مخطط التدفق أن بيانات التواصل تعبر من جهاز الطالب إلى قائمة يراها المشرف، فيسأل المصمم من يحتاج إلى رؤية كل حقل قبل أن يقرر ما يُجمع.",
     "example_en": "Fictional example: A student designs a fictional form for joining a school club, with submissions sent to the club supervisor for review. A flow diagram shows contact details moving from a student’s device to a list the supervisor can see, prompting the designer to decide who needs each field before deciding what to collect.",
     "id": "12",
-    "misconception_ar": "سوء فهم شائع: نمذجة التهديدات تعني اختبار نظام حقيقي بحثًا عن ثغرات. هي تبدأ بفهم تصميم الخدمة لتحديد المخاطر والضوابط، ويمكن إنجاز هذا التمرين على تصميم خيالي من دون لمس نظام فعلي.",
+    "misconception_ar": "سوء فهم شائع: نمذجة التهديدات تعني اختبار نظام حقيقي بحثًا عن ثغرات. هي تبدأ بفهم تصميم الخدمة لتحديد المخاطر والضوابط، ويمكن إنجاز هذا التمرين على تصميم خيالي من دون التعامل مع نظام فعلي.",
     "misconception_en": "A common misconception is that threat modeling means probing a real system for weaknesses. It starts by understanding a service’s design so risks and safeguards can be identified; this exercise can use a fictional design without touching a live system.",
     "quiz_answer": 0,
     "quiz_choices_ar": [
@@ -414,7 +414,7 @@ window.ATLAS_LESSON_NOTES = [
     "source_url": "https://cheatsheetseries.owasp.org/cheatsheets/Threat_Modeling_Cheat_Sheet.html",
     "source_why_ar": "اخترته لأنه يشرح نمذجة النظام بتدفقات البيانات وحدود الثقة، ثم تحديد التهديدات والاستجابات ومراجعة التصميم؛ وهذه هي صلة مباشرة بمخططات المشروع وجدول التهديدات والضوابط.",
     "source_why_en": "This practical guide explains how to model a system’s data flows and trust boundaries, then identify threats, responses, and design-review steps. That directly supports this lesson’s system diagrams and threat-and-safeguard table.",
-    "walkthrough_ar": "ابدأ برسم الخدمة وتدفق البيانات قبل اختيار الضوابط: فهذا يوضح أين تدخل البيانات، وأين تُخزَّن، ومن يتعامل معها. عندما تعبر البيانات حدًّا بين المستخدم والخدمة أو بين الخدمة ومن يراجعها، تتغير الثقة والصلاحيات؛ عندها يصبح تحديد ما قد يسوء واختيار معالجة مناسبة أدق من قائمة تهديدات عامة.",
+    "walkthrough_ar": "ابدأ برسم الخدمة وتدفق البيانات قبل اختيار الضوابط؛ فهذا يوضح أين تدخل البيانات، وأين تُخزَّن، ومن يتعامل معها. عندما تنتقل البيانات من المستخدم إلى الخدمة، أو من الخدمة إلى المراجع، تتغير حدود الثقة والصلاحيات المتاحة لكل طرف. يساعدك ذلك على تحديد التهديدات واختيار استجابات مناسبة بحسب تصميم الخدمة، بدلًا من الاعتماد على قائمة عامة.",
     "walkthrough_en": "Map the service and its data flows before choosing safeguards; this shows where information enters, where it is stored, and who handles it. When data crosses a boundary between a user and the service, or between the service and a reviewer, trust and permissions change, so threats and responses can be tied to the actual design rather than a generic list.",
     "source_type_ar": "ورقة مرجعية تقنية",
     "source_type_en": "Technical cheat sheet"

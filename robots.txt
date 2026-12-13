@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ali-faisal-portfolio.netlify.app/sitemap.xml

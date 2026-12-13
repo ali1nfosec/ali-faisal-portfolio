@@ -169,3 +169,166 @@ test('essential controls remain usable on a narrow mobile viewport', async ({ pa
   await expect(page.locator('.scenario-feedback')).toBeVisible();
   await expect(page.locator('.scenario-next')).toBeVisible();
 });
+
+const learningRoutes = [
+  { key: 'protect', modules: ['03', '04', '07', '11'] },
+  { key: 'understand', modules: ['01', '05', '06', '02'] },
+  { key: 'test', modules: ['01', '02', '05', '06', '08', '09'] },
+  { key: 'investigate', modules: ['01', '02', '03', '04', '07', '10', '11'] }
+];
+
+test('all four learning routes match published lesson headings and retain selection across languages', async ({ page }) => {
+  for (const language of ['en', 'ar']) {
+    await setLanguage(page, language);
+    await expect(page.locator('html')).toHaveAttribute('dir', language === 'ar' ? 'rtl' : 'ltr');
+    await expect(page.locator('.path-chooser')).toHaveAttribute(
+      'aria-label', language === 'ar' ? 'اختر مجال اهتمامك' : 'Choose a learning interest'
+    );
+    for (const route of learningRoutes) {
+      await page.locator(`.path-choice[data-path="${route.key}"]`).click();
+      await expect(page.locator(`.path-choice[data-path="${route.key}"]`)).toHaveAttribute('aria-pressed', 'true');
+      await expect(page.locator('.path-choice[aria-pressed="true"]')).toHaveCount(1);
+      await expect(page.locator('#path-result')).toHaveAttribute('data-path', route.key);
+      await expect(page.locator('.path-result-title')).not.toBeEmpty();
+      await expect(page.locator('.path-result-why')).not.toBeEmpty();
+      const steps = page.locator('#path-result .path-step');
+      await expect(steps).toHaveCount(route.modules.length);
+      await expect(page.locator('#path-result .path-transition')).toHaveCount(route.modules.length - 1);
+
+      for (let index = 0; index < route.modules.length; index += 1) {
+        const id = route.modules[index];
+        const step = steps.nth(index);
+        const link = step.locator('.path-lesson-link');
+        const actualTitle = await page.locator(`#module-${id} .lesson-main h3`).getAttribute(`data-${language}`);
+        await expect(step).toHaveAttribute('data-module', id);
+        await expect(link).toHaveAttribute('href', `#module-${id}`);
+        await expect(link).toHaveText(actualTitle);
+        await expect(step.locator('.path-benefit')).not.toBeEmpty();
+        await expect(step.locator('.path-prerequisites')).not.toBeEmpty();
+      }
+      await expect(page.locator('.path-start')).toHaveAttribute('href', `#module-${route.modules[0]}`);
+
+      const otherLanguage = language === 'en' ? 'ar' : 'en';
+      await setLanguage(page, otherLanguage);
+      await expect(page.locator(`.path-choice[data-path="${route.key}"]`)).toHaveAttribute('aria-pressed', 'true');
+      await expect(page.locator('#path-result')).toHaveAttribute('data-path', route.key);
+      const firstId = route.modules[0];
+      await expect(page.locator('.path-lesson-link').first()).toHaveText(
+        await page.locator(`#module-${firstId} .lesson-main h3`).getAttribute(`data-${otherLanguage}`)
+      );
+      await setLanguage(page, language);
+    }
+  }
+});
+
+test('direct route links and the start button open lessons hidden by a prior search', async ({ page }) => {
+  await page.locator('.path-choice[data-path="protect"]').click();
+  await page.locator('#lesson-search').fill('bug bounty');
+  await expect(page.locator('#module-03')).toBeHidden();
+  await page.locator('#path-result .path-lesson-link[href="#module-03"]').click();
+  await expect(page.locator('#lesson-search')).toHaveValue('');
+  await expect(page.locator('#module-03')).toBeVisible();
+  await expect(page.locator('#module-03 .lesson-main > details')).toHaveJSProperty('open', true);
+  await expect(page).toHaveURL(/#module-03$/);
+
+  await page.locator('.path-choice[data-path="understand"]').click();
+  await page.locator('#lesson-search').fill('bug bounty');
+  await expect(page.locator('#module-01')).toBeHidden();
+  await page.locator('.path-start').click();
+  await expect(page.locator('#lesson-search')).toHaveValue('');
+  await expect(page.locator('#module-01')).toBeVisible();
+  await expect(page.locator('#module-01 .lesson-main > details')).toHaveJSProperty('open', true);
+  await expect(page).toHaveURL(/#module-01$/);
+});
+
+test('mobile path selection is stable and respects reduced motion while bringing the result into view', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.evaluate(() => {
+    window.__pathScrollCalls = [];
+    const original = Element.prototype.scrollIntoView;
+    Element.prototype.scrollIntoView = function (options) {
+      if (this.id === 'path-result') window.__pathScrollCalls.push(options);
+      return original.call(this, options);
+    };
+  });
+  await page.locator('#pathfinder').scrollIntoViewIfNeeded();
+  await page.locator('.path-choice[data-path="investigate"]').click();
+  await expect(page.locator('.path-choice[data-path="investigate"]')).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('.path-choice[aria-pressed="true"]')).toHaveCount(1);
+  await page.waitForFunction(() => window.__pathScrollCalls.length > 0);
+  expect(await page.evaluate(() => window.__pathScrollCalls.at(-1)?.behavior)).toBe('auto');
+  await setLanguage(page, 'ar');
+  await expect(page.locator('.path-choice[data-path="investigate"]')).toHaveAttribute('aria-pressed', 'true');
+  await page.locator('.path-choice[data-path="test"]').click();
+  await expect(page.locator('.path-choice[data-path="test"]')).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('.path-choice[aria-pressed="true"]')).toHaveCount(1);
+  await expect(page.locator('#path-result')).toHaveAttribute('data-path', 'test');
+  const dimensions = await page.evaluate(() => ({
+    viewport: document.documentElement.clientWidth,
+    document: document.documentElement.scrollWidth
+  }));
+  expect(dimensions.document).toBeLessThanOrEqual(dimensions.viewport + 1);
+});
+
+test('all public pages expose distinct primary SEO metadata and the published sitemap endpoints', async ({ page }) => {
+  const pages = [
+    ['index.html', 'https://ali-faisal-portfolio.netlify.app/'],
+    ['learning.html', 'https://ali-faisal-portfolio.netlify.app/learning.html'],
+    ['academy.html', 'https://ali-faisal-portfolio.netlify.app/academy.html'],
+    ['glossary.html', 'https://ali-faisal-portfolio.netlify.app/glossary.html'],
+    ['cv.html', 'https://ali-faisal-portfolio.netlify.app/cv.html'],
+    ['roadmap.html', 'https://ali-faisal-portfolio.netlify.app/roadmap.html']
+  ];
+  const titles = new Set();
+  const descriptions = new Set();
+  for (const [path, canonical] of pages) {
+    await page.goto(path);
+    const metadata = await page.evaluate(() => {
+      const getMeta = (selector) => document.querySelectorAll(selector)[0]?.content || '';
+      const scripts = [...document.querySelectorAll('script[type="application/ld+json"]')];
+      return {
+        lang: document.documentElement.lang,
+        dir: document.documentElement.dir,
+        title: document.title,
+        description: getMeta('meta[name="description"]'),
+        canonical: document.querySelector('link[rel="canonical"]')?.href || '',
+        ogTitle: getMeta('meta[property="og:title"]'),
+        ogDescription: getMeta('meta[property="og:description"]'),
+        ogUrl: getMeta('meta[property="og:url"]'),
+        ogImage: getMeta('meta[property="og:image"]'),
+        twitterCard: getMeta('meta[name="twitter:card"]'),
+        schemas: scripts.map((script) => JSON.parse(script.textContent))
+      };
+    });
+    expect(metadata.lang).toBe('en');
+    expect(metadata.dir).toBe('ltr');
+    expect(metadata.title.length).toBeGreaterThan(24);
+    expect(metadata.title.length).toBeLessThan(71);
+    expect(titles.has(metadata.title)).toBe(false);
+    expect(metadata.description.length).toBeGreaterThan(49);
+    expect(metadata.description.length).toBeLessThan(161);
+    expect(descriptions.has(metadata.description)).toBe(false);
+    titles.add(metadata.title);
+    descriptions.add(metadata.description);
+    expect(metadata.canonical).toBe(canonical);
+    expect(metadata.ogTitle).toBe(metadata.title);
+    expect(metadata.ogDescription).toBe(metadata.description);
+    expect(metadata.ogUrl).toBe(canonical);
+    expect(metadata.ogImage).toMatch(/^https:\/\/ali-faisal-portfolio\.netlify\.app\/assets\//);
+    expect(metadata.twitterCard).toBe('summary_large_image');
+    expect(metadata.schemas).toHaveLength(1);
+    expect(metadata.schemas[0]['@context']).toBe('https://schema.org');
+    expect(metadata.schemas[0]['@graph'].some((item) => item.url === canonical)).toBe(true);
+  }
+
+  const [robotsResponse, sitemapResponse] = await Promise.all([
+    page.request.get(new URL('robots.txt', page.url()).href),
+    page.request.get(new URL('sitemap.xml', page.url()).href)
+  ]);
+  expect(robotsResponse.status()).toBe(200);
+  expect(sitemapResponse.status()).toBe(200);
+  expect(await robotsResponse.text()).toContain('https://ali-faisal-portfolio.netlify.app/sitemap.xml');
+  const sitemap = await sitemapResponse.text();
+  for (const [, canonical] of pages) expect(sitemap).toContain(`<loc>${canonical}</loc>`);
+});
