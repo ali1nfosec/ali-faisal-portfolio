@@ -302,7 +302,7 @@ window.ATLAS_LESSON_NOTES = [
     "quiz_feedback_en": "Asking for clarification is best because a link does not add a new asset to the authorization. Scope comes from the policy, not from a technical or visual connection between pages.",
     "quiz_question_ar": "تسمح السياسة بفحص صفحة كتالوج مسماة، لكنها لا تذكر نطاقًا فرعيًا يظهر رابطُه فيها. ما الخطوة الأنسب؟",
     "quiz_question_en": "A policy allows testing a named catalog page but does not mention a subdomain linked from it. What is the best next step?",
-    "source_checked": "2026-12-13",
+    "source_checked": "2026-12-16",
     "source_name": "المعهد الوطني الأمريكي للمعايير والتقنية (NIST)",
     "source_title": "NIST SP 800-115: Technical Guide to Information Security Testing and Assessment",
     "source_type": "دليل تقني / Technical guide",

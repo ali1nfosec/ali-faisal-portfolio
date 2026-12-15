@@ -32,7 +32,7 @@
 
 ## Web application security and learning labs
 
-- [NIST SP 800-115: Technical Guide to Information Security Testing and Assessment](https://csrc.nist.gov/pubs/sp/800/115/final) — foundational guidance on planning tests, analyzing findings, and developing mitigations; **published September 2008**, so use it for enduring planning concepts, not as current operational policy. Current authorization and program scope take precedence.
+- [NIST SP 800-115: Technical Guide to Information Security Testing and Assessment](https://csrc.nist.gov/pubs/sp/800/115/final) — [official NIST PDF](https://nvlpubs.nist.gov/nistpubs/legacy/sp/nistspecialpublication800-115.pdf). Foundational guidance on planning tests, analyzing findings, and developing mitigations; **published September 2008**, so use it for enduring planning concepts, not as current operational policy. Current authorization and program scope take precedence.
 - [OWASP Top 10:2025](https://top10.owasp.org/2025/en/) — the official awareness list for prominent web-application risks; not a complete audit checklist or proof that a particular application has a flaw.
 - [OWASP Web Security Testing Guide 4.2](https://wstg.owasp.org/v4.2/) — stable testing guidance; use only in an explicitly authorized environment and note that a test guide cannot prove the absence of risk.
 - [OWASP Injection (2025)](https://top10.owasp.org/2025/en/A05_2025-Injection/) — conceptual risk category and prevention direction.

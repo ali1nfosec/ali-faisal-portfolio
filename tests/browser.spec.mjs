@@ -269,16 +269,25 @@ test('mobile path selection is stable and respects reduced motion while bringing
     document: document.documentElement.scrollWidth
   }));
   expect(dimensions.document).toBeLessThanOrEqual(dimensions.viewport + 1);
+  const finalLessonLink = page.locator('#path-result .path-step').last().locator('.path-lesson-link');
+  await finalLessonLink.scrollIntoViewIfNeeded();
+  expect(await finalLessonLink.evaluate((element) => {
+    const rect = element.getBoundingClientRect();
+    const hit = document.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2);
+    return element === hit || element.contains(hit);
+  })).toBe(true);
+  await finalLessonLink.click();
+  await expect(page).toHaveURL(/#module-09$/);
 });
 
 test('all public pages expose distinct primary SEO metadata and the published sitemap endpoints', async ({ page }) => {
   const pages = [
-    ['index.html', 'https://ali-faisal-portfolio.netlify.app/'],
-    ['learning.html', 'https://ali-faisal-portfolio.netlify.app/learning.html'],
-    ['academy.html', 'https://ali-faisal-portfolio.netlify.app/academy.html'],
-    ['glossary.html', 'https://ali-faisal-portfolio.netlify.app/glossary.html'],
-    ['cv.html', 'https://ali-faisal-portfolio.netlify.app/cv.html'],
-    ['roadmap.html', 'https://ali-faisal-portfolio.netlify.app/roadmap.html']
+    ['index.html', 'https://ali1nfosec.github.io/ali-faisal-portfolio/'],
+    ['learning.html', 'https://ali1nfosec.github.io/ali-faisal-portfolio/learning.html'],
+    ['academy.html', 'https://ali1nfosec.github.io/ali-faisal-portfolio/academy.html'],
+    ['glossary.html', 'https://ali1nfosec.github.io/ali-faisal-portfolio/glossary.html'],
+    ['cv.html', 'https://ali1nfosec.github.io/ali-faisal-portfolio/cv.html'],
+    ['roadmap.html', 'https://ali1nfosec.github.io/ali-faisal-portfolio/roadmap.html']
   ];
   const titles = new Set();
   const descriptions = new Set();
@@ -315,7 +324,7 @@ test('all public pages expose distinct primary SEO metadata and the published si
     expect(metadata.ogTitle).toBe(metadata.title);
     expect(metadata.ogDescription).toBe(metadata.description);
     expect(metadata.ogUrl).toBe(canonical);
-    expect(metadata.ogImage).toMatch(/^https:\/\/ali-faisal-portfolio\.netlify\.app\/assets\//);
+    expect(metadata.ogImage).toMatch(/^https:\/\/ali1nfosec\.github\.io\/ali-faisal-portfolio\/assets\//);
     expect(metadata.twitterCard).toBe('summary_large_image');
     expect(metadata.schemas).toHaveLength(1);
     expect(metadata.schemas[0]['@context']).toBe('https://schema.org');
@@ -328,7 +337,25 @@ test('all public pages expose distinct primary SEO metadata and the published si
   ]);
   expect(robotsResponse.status()).toBe(200);
   expect(sitemapResponse.status()).toBe(200);
-  expect(await robotsResponse.text()).toContain('https://ali-faisal-portfolio.netlify.app/sitemap.xml');
+  expect(await robotsResponse.text()).toContain('https://ali1nfosec.github.io/ali-faisal-portfolio/sitemap.xml');
   const sitemap = await sitemapResponse.text();
   for (const [, canonical] of pages) expect(sitemap).toContain(`<loc>${canonical}</loc>`);
+});
+
+test('fresh browser context has no injected Netlify badge on any primary page at desktop and mobile widths', async ({ page }) => {
+  const pages = ['index.html', 'learning.html', 'academy.html', 'glossary.html', 'cv.html', 'roadmap.html'];
+  for (const viewport of [{ width: 1280, height: 900 }, { width: 390, height: 844 }]) {
+    await page.setViewportSize(viewport);
+    for (const route of pages) {
+      await page.goto(route);
+      await expect(page.locator('main')).toBeVisible();
+      await expect(page.locator('#nl-badge-frame, [id*="nl-badge"], iframe[src*="netlify"]')).toHaveCount(0);
+      await expect(page.locator('body')).not.toContainText(/Powered by Netlify/i);
+      const geometry = await page.evaluate(() => ({
+        viewportWidth: document.documentElement.clientWidth,
+        documentWidth: document.documentElement.scrollWidth
+      }));
+      expect(geometry.documentWidth).toBeLessThanOrEqual(geometry.viewportWidth + 1);
+    }
+  }
 });
