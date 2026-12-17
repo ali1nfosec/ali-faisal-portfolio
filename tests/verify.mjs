@@ -1,4 +1,4 @@
-import { readFileSync, readdirSync, statSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, extname } from 'node:path';
 
 const root = new URL('..', import.meta.url).pathname;
@@ -70,9 +70,9 @@ if (sitemapUrls.some((url) => !url.startsWith(siteOrigin))) throw new Error('Sit
 const robots = readFileSync(join(root, 'robots.txt'), 'utf8');
 if (!/^User-agent:\s*\*/m.test(robots) || !/^Allow:\s*\//m.test(robots) || !robots.includes(`${siteOrigin}/sitemap.xml`)) throw new Error('robots.txt must allow public crawling and identify the primary sitemap.');
 if (!readFileSync(join(root, 'build-static.sh'), 'utf8').includes('cp -- robots.txt sitemap.xml dist/')) throw new Error('Static build does not publish robots.txt and sitemap.xml.');
-if (!readFileSync(join(root, 'build-static.sh'), 'utf8').includes('cp -- netlify/_redirects dist/_redirects')) throw new Error('Static build does not publish the legacy-host redirect rule to Netlify.');
-const legacyRedirects = readFileSync(join(root, 'netlify/_redirects'), 'utf8');
-if (!legacyRedirects.includes('/* https://ali1nfosec.github.io/ali-faisal-portfolio/:splat 301!')) throw new Error('Legacy Netlify host does not redirect all paths to the primary site.');
+const buildScript = readFileSync(join(root, 'build-static.sh'), 'utf8');
+if (/netlify\/_redirects|dist\/_redirects/.test(buildScript)) throw new Error('Static build must not publish a redirect from Netlify to another host.');
+if (existsSync(join(root, 'netlify', '_redirects'))) throw new Error('Netlify redirect rules must be absent so the site is served directly.');
 
 const atlas = readFileSync(join(root, 'academy.html'), 'utf8');
 for (const marker of ['id="pathfinder"', 'id="curriculum"', 'id="module-12"', 'id="request-map"', 'id="scenario-lab"', 'id="glossary"', 'assets/atlas/system-map.svg']) {
