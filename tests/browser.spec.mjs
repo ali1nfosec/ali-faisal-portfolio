@@ -69,12 +69,14 @@ test('each scenario can be answered, changed, translated, and scored exactly onc
 
       await page.locator('.scenario-option').nth(wrong).click();
       await expect(page.locator('.scenario-feedback')).toBeVisible();
+      await expect(page.locator('.scenario-option').nth(wrong)).toBeFocused();
       await expect(page.locator('.scenario-next')).toBeVisible();
       await expect(page.locator('.scenario-option').nth(wrong)).toHaveAttribute('aria-pressed', 'true');
       await expect(page.locator('#lab-score')).toContainText(scenario === 0 ? '0' : String(scenario));
 
       const otherLanguage = language === 'en' ? 'ar' : 'en';
       await setLanguage(page, otherLanguage);
+      await expect(page.locator('[data-lang-toggle]')).toBeFocused();
       await expect(page.locator('.scenario-title')).toContainText(scenarioTitles[otherLanguage][scenario]);
       await expect(page.locator('.scenario-option').nth(wrong)).toHaveAttribute('aria-pressed', 'true');
       await expect(page.locator('.scenario-feedback')).toBeVisible();
@@ -99,6 +101,7 @@ test('each scenario can be answered, changed, translated, and scored exactly onc
       await expect(page.locator('.scenario-option').nth(correct)).toHaveAttribute('aria-pressed', 'true');
 
       await page.locator('.scenario-next').click();
+      if (scenario < 3) await expect(page.locator('.scenario-title')).toBeFocused();
     }
     await expect(page.locator('.scenario-finish')).toBeVisible();
     await expect(page.locator('#lab-score')).toContainText('4');
@@ -187,8 +190,16 @@ test('essential controls remain usable on a narrow mobile viewport', async ({ pa
   await expect(page.locator('#lab-content .scenario-option').first()).toBeVisible();
   await page.locator('[data-menu-toggle]').click();
   await expect(page.locator('.nav-links')).toHaveClass(/open/);
+  await expect(page.locator('[data-menu-toggle]')).toHaveAttribute('aria-expanded', 'true');
+  await expect(page.locator('[data-menu-toggle]')).toHaveAttribute('aria-label', 'Close menu');
+  await expect(page.locator('[data-menu-toggle]')).toHaveAttribute('aria-controls', 'primary-navigation');
   await page.locator('[data-menu-toggle]').click();
   await expect(page.locator('.nav-links')).not.toHaveClass(/open/);
+  await expect(page.locator('[data-menu-toggle]')).toHaveAttribute('aria-expanded', 'false');
+  await page.locator('[data-menu-toggle]').click();
+  await page.keyboard.press('Escape');
+  await expect(page.locator('.nav-links')).not.toHaveClass(/open/);
+  await expect(page.locator('[data-menu-toggle]')).toBeFocused();
   const widths = await page.evaluate(() => ({
     viewport: document.documentElement.clientWidth,
     document: document.documentElement.scrollWidth
@@ -199,6 +210,19 @@ test('essential controls remain usable on a narrow mobile viewport', async ({ pa
   await page.locator('#lab-content .scenario-option').first().click();
   await expect(page.locator('.scenario-feedback')).toBeVisible();
   await expect(page.locator('.scenario-next')).toBeVisible();
+});
+
+test('homepage copy and accessible labels follow the selected language', async ({ page }) => {
+  await page.goto('index.html');
+  await expect(page.locator('.evidence-rail .tag')).toHaveText('Accuracy rule');
+  await expect(page.locator('.evidence-rail .card p')).toContainText('Completed means I record it as completed.');
+  await page.locator('[data-lang-toggle]').click();
+  await expect(page.locator('html')).toHaveAttribute('lang', 'ar');
+  await expect(page.locator('.evidence-rail .tag')).toHaveText('قاعدة الدقة');
+  await expect(page.locator('.evidence-rail .card p')).toContainText('مكتمل يعني أنني أوثّق إنجازه.');
+  await expect(page.locator('.evidence-panel > div > .hero-copy')).toContainText('خطوتي المفيدة التالية ليست مشروعًا للزينة');
+  await expect(page.locator('.nav-links')).toHaveAttribute('aria-label', 'التنقل الرئيسي');
+  await expect(page.locator('.signal-card')).toHaveAttribute('aria-label', 'حالة التعلم');
 });
 
 const learningRoutes = [

@@ -4,6 +4,22 @@
   try { saved = window.localStorage.getItem(key); } catch { /* Storage may be disabled; keep the session usable. */ }
   window.siteLang = saved === 'ar' ? 'ar' : 'en';
 
+  function syncPrimaryNavigation() {
+    const nav = document.querySelector('.nav-links');
+    if (!nav) return;
+    if (!nav.id) nav.id = 'primary-navigation';
+    const isArabic = window.siteLang === 'ar';
+    const expanded = nav.classList.contains('open');
+    nav.setAttribute('aria-label', isArabic ? 'التنقل الرئيسي' : 'Primary navigation');
+    document.querySelectorAll('[data-menu-toggle]').forEach((button) => {
+      button.setAttribute('aria-controls', nav.id);
+      button.setAttribute('aria-expanded', String(expanded));
+      button.setAttribute('aria-label', isArabic
+        ? (expanded ? 'إغلاق القائمة' : 'فتح القائمة')
+        : (expanded ? 'Close menu' : 'Open menu'));
+    });
+  }
+
   function applyLanguage(lang) {
     window.siteLang = lang === 'ar' ? 'ar' : 'en';
     try { window.localStorage.setItem(key, window.siteLang); } catch { /* Language still applies in memory. */ }
@@ -24,12 +40,13 @@
     document.querySelectorAll('[data-en-label][data-ar-label]').forEach((el) => {
       el.setAttribute('aria-label', el.dataset[window.siteLang === 'ar' ? 'arLabel' : 'enLabel']);
     });
+    document.querySelectorAll('[data-en-alt][data-ar-alt]').forEach((el) => {
+      el.setAttribute('alt', el.dataset[window.siteLang === 'ar' ? 'arAlt' : 'enAlt']);
+    });
     document.querySelectorAll('[data-lang-toggle]').forEach((button) => {
       button.setAttribute('aria-label', window.siteLang === 'ar' ? 'Switch to English' : 'التبديل إلى العربية');
     });
-    document.querySelectorAll('[data-menu-toggle]').forEach((button) => {
-      button.setAttribute('aria-label', window.siteLang === 'ar' ? 'فتح القائمة' : 'Open menu');
-    });
+    syncPrimaryNavigation();
     window.dispatchEvent(new CustomEvent('languagechange', { detail: { lang: window.siteLang } }));
   }
 
@@ -52,10 +69,22 @@
     const menuButton = event.target.closest('[data-menu-toggle]');
     if (menuButton) {
       const menu = document.querySelector('.nav-links');
-      if (menu) menu.classList.toggle('open');
+      if (menu) { menu.classList.toggle('open'); syncPrimaryNavigation(); }
     }
     const closeMenuLink = event.target.closest('.nav-links a');
-    if (closeMenuLink) document.querySelector('.nav-links')?.classList.remove('open');
+    if (closeMenuLink) {
+      document.querySelector('.nav-links')?.classList.remove('open');
+      syncPrimaryNavigation();
+    }
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape') return;
+    const menu = document.querySelector('.nav-links');
+    if (!menu?.classList.contains('open')) return;
+    menu.classList.remove('open');
+    syncPrimaryNavigation();
+    document.querySelector('[data-menu-toggle]')?.focus();
   });
 
   document.addEventListener('DOMContentLoaded', () => {

@@ -313,7 +313,7 @@
   let scenarioIndex = 0;
   let score = 0;
   let scenarioAnswers = new Map();
-  function renderScenario() {
+  function renderScenario(focusMode = null) {
     const host = byId('lab-content');
     if (!host) return;
     host.replaceChildren();
@@ -331,18 +331,22 @@
     if (finished) {
       const box = document.createElement('div'); box.className = 'scenario-finish';
       const tag = document.createElement('span'); tag.className = 'scenario-tag'; tag.textContent = 'LAB / COMPLETE';
-      const title = document.createElement('h3'); title.className = 'scenario-title'; title.textContent = t('finishedTitle');
+      const title = document.createElement('h3'); title.className = 'scenario-title'; title.tabIndex = -1; title.textContent = t('finishedTitle');
       const paragraph = document.createElement('p'); paragraph.className = 'scenario-prompt'; paragraph.textContent = t('finishedText');
       const button = document.createElement('button'); button.className = 'scenario-next'; button.type = 'button'; button.textContent = t('finish');
-      button.addEventListener('click', () => { scenarioIndex = 0; score = 0; scenarioAnswers = new Map(); renderScenario(); });
-      box.append(tag, title, paragraph, button); host.append(box); return;
+      button.addEventListener('click', () => { scenarioIndex = 0; score = 0; scenarioAnswers = new Map(); renderScenario('title'); });
+      box.append(tag, title, paragraph, button); host.append(box);
+      if (focusMode === 'title') title.focus({ preventScroll: true });
+      return;
     }
     const item = scenarios[scenarioIndex];
     const selected = scenarioAnswers.get(scenarioIndex);
     const tag = document.createElement('span'); tag.className = 'scenario-tag'; tag.textContent = item.tag[lang()];
-    const title = document.createElement('h3'); title.className = 'scenario-title'; title.textContent = item.title[lang()];
+    const title = document.createElement('h3'); title.className = 'scenario-title'; title.tabIndex = -1; title.textContent = item.title[lang()];
     const prompt = document.createElement('p'); prompt.className = 'scenario-prompt'; prompt.textContent = item.prompt[lang()];
     const options = document.createElement('div'); options.className = 'scenario-options';
+    options.setAttribute('role', 'group');
+    options.setAttribute('aria-label', t('choose'));
     const letters = ['A','B','C'];
     item.options.forEach((option, index) => {
       const button = document.createElement('button'); button.className = 'scenario-option'; button.type = 'button';
@@ -354,7 +358,7 @@
       button.addEventListener('click', () => {
         scenarioAnswers.set(scenarioIndex, index);
         score = [...scenarioAnswers].filter(([number, answer]) => answer === scenarios[number].correct).length;
-        renderScenario();
+        renderScenario('answer');
       });
       options.append(button);
     });
@@ -366,8 +370,13 @@
       const explanation = document.createElement('span'); explanation.textContent = `${correct ? t('correct') + ' ' : t('tryAgain') + ' '}${item.explanation[lang()]}`;
       feedback.append(heading, explanation);
       const next = document.createElement('button'); next.className = 'scenario-next'; next.type = 'button'; next.textContent = scenarioIndex === scenarios.length - 1 ? t('finish') : t('next');
-      next.addEventListener('click', () => { scenarioIndex += 1; renderScenario(); });
+      next.addEventListener('click', () => { scenarioIndex += 1; renderScenario('title'); });
       host.append(feedback, next);
+    }
+    if (focusMode === 'answer' && selected !== undefined) {
+      options.querySelectorAll('button')[selected]?.focus({ preventScroll: true });
+    } else if (focusMode === 'title') {
+      title.focus({ preventScroll: true });
     }
   }
 
