@@ -225,6 +225,33 @@ test('homepage copy and accessible labels follow the selected language', async (
   await expect(page.locator('.signal-card')).toHaveAttribute('aria-label', 'حالة التعلم');
 });
 
+test('homepage About copy stays bilingual, split into two readable paragraphs, and fits mobile', async ({ page }) => {
+  await page.goto('index.html');
+  await setLanguage(page, 'en');
+  const paragraphs = page.locator('.about-bio .about-paragraph');
+  const english = await paragraphs.evaluateAll(nodes => nodes.map(node => node.getAttribute('data-en')));
+  const arabic = await paragraphs.evaluateAll(nodes => nodes.map(node => node.getAttribute('data-ar')));
+  expect(english).toHaveLength(2);
+  expect(arabic).toHaveLength(2);
+  await expect(paragraphs).toHaveText(english);
+
+  await page.locator('[data-lang-toggle]').click();
+  await expect(page.locator('html')).toHaveAttribute('lang', 'ar');
+  await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
+  await expect(paragraphs).toHaveText(arabic);
+
+  for (const viewport of [{ width: 390, height: 844 }, { width: 1280, height: 900 }]) {
+    await page.setViewportSize(viewport);
+    const widths = await page.evaluate(() => ({
+      viewport: document.documentElement.clientWidth,
+      document: document.documentElement.scrollWidth,
+      section: document.querySelector('.about-bio').getBoundingClientRect().width
+    }));
+    expect(widths.document).toBeLessThanOrEqual(widths.viewport + 1);
+    expect(widths.section).toBeLessThanOrEqual(widths.viewport + 1);
+  }
+});
+
 const learningRoutes = [
   { key: 'protect', modules: ['03', '04', '07', '11'] },
   { key: 'understand', modules: ['01', '05', '06', '02'] },

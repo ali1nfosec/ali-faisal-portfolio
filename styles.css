@@ -73,6 +73,15 @@ body[dir="rtl"] .eyebrow, body[dir="rtl"] .tag { letter-spacing: 0; }
 .card h3 { margin: 6px 0 9px; font-size: 20px; line-height: 1.18; }
 .card p { margin: 0; color: var(--ink-soft); font-size: 14px; }
 .card .micro { margin-top: 16px; color: var(--blue-dark); font-size: 12px; font-weight: 800; }
+.about-heading { margin-bottom: 26px; }
+.about-bio { display: grid; gap: 17px; max-width: 1040px; margin-inline: auto; }
+.about-card { display: grid; grid-template-columns: 46px minmax(0, 1fr); align-items: start; gap: 20px; padding: clamp(22px, 4vw, 38px); border: 1px solid var(--line); border-inline-start: 4px solid var(--blue); border-radius: 24px; background: rgba(255,255,255,.96); box-shadow: 0 18px 50px rgba(16,24,47,.07); }
+.about-card-lead { border-color: rgba(255,255,255,.12); border-inline-start-color: var(--mint); background: linear-gradient(135deg, #10182f 0%, #20365c 100%); box-shadow: 0 24px 60px rgba(16,24,47,.18); }
+.about-card-index { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid #d8e2f6; border-radius: 14px; background: #e9effc; color: var(--blue-dark); font-size: 12px; font-weight: 900; letter-spacing: .1em; }
+.about-card-lead .about-card-index { border-color: rgba(131,229,189,.3); background: rgba(131,229,189,.12); color: var(--mint); }
+.about-paragraph { max-width: 76ch; margin: 0; color: var(--ink-soft); font-size: clamp(15px, 1.25vw, 17px); line-height: 1.95; overflow-wrap: break-word; }
+.about-card-lead .about-paragraph { max-width: 74ch; color: #f5f8ff; }
+body[dir="rtl"] .about-paragraph { max-width: 74ch; line-height: 2.05; }
 .project-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
 .project-card { border-radius: 26px; padding: 28px; background: var(--ink); color: white; min-height: 390px; display: flex; flex-direction: column; justify-content: space-between; position: relative; overflow: hidden; }
 .project-card.light { background: #e7f6f0; color: var(--ink); }
@@ -218,6 +227,10 @@ hr.rule { border: 0; border-top: 1px solid var(--line); margin: 28px 0; }
   .section-heading p { margin-top: 16px; }
   .project-grid, .two-col, .learning-layout, .knowledge-grid { grid-template-columns: 1fr; }
   .card-grid { grid-template-columns: 1fr; }
+  .about-card { grid-template-columns: 1fr; gap: 12px; padding: 22px 18px; border-radius: 20px; }
+  .about-card-index { width: 34px; height: 34px; border-radius: 11px; }
+  .about-paragraph { max-width: none; font-size: 15px; line-height: 1.9; }
+  body[dir="rtl"] .about-paragraph { line-height: 2; }
   .sticky-nav, .demo-nav { position: static; grid-template-columns: repeat(2, 1fr); }
   .demo-layout { grid-template-columns: 1fr; }
   .demo-nav button { text-align: center; }
