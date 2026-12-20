@@ -129,7 +129,7 @@
     {en:'Asset',ar:'أصل',pron:'أَسِت',meaning:{en:'Something valuable that a person or organization wants to protect: an account, service, device, or record.',ar:'شيء ذو قيمة يريد شخص أو جهة حمايته: حساب أو خدمة أو جهاز أو سجل.'},why:{en:'Risk discussions need a clear answer to “what could be harmed?”',ar:'لا يمكن فهم المخاطر قبل تحديد «ما الذي قد يتضرر؟».'}},
     {en:'Threat',ar:'تهديد',pron:'ثريت',meaning:{en:'A possible cause of an unwanted event or harm.',ar:'سبب محتمل لحدث غير مرغوب أو ضرر.'},why:{en:'It helps teams consider plausible ways a system or person could be affected.',ar:'يساعد الفرق على التفكير في طرق محتملة لتأثر النظام أو الشخص.'}},
     {en:'Vulnerability',ar:'ثغرة / نقطة ضعف',pron:'فَلنَرَبِلِتي',meaning:{en:'A weakness in design, implementation, configuration, or process that may be misused.',ar:'ضعف في التصميم أو التنفيذ أو الإعداد أو الإجراء قد يُساء استخدامه.'},why:{en:'A weakness matters when its context and potential impact are understood.',ar:'تتضح أهمية الضعف عند فهم سياقه وأثره المحتمل.'}},
-    {en:'Risk',ar:'مخاطر',pron:'رِسك',meaning:{en:'A context-based view of how likely harm is and how serious its consequences could be.',ar:'تقدير مرتبط بالسياق لاحتمال الضرر وشدة عواقبه.'},why:{en:'It supports proportionate decisions instead of reacting to every issue the same way.',ar:'يدعم قرارات متناسبة بدل التعامل مع كل مشكلة بالطريقة نفسها.'}},
+    {en:'Risk',ar:'المخاطر',pron:'رِسك',meaning:{en:'A context-based view of how likely harm is and how serious its consequences could be.',ar:'تقدير مرتبط بالسياق لاحتمال الضرر وشدة عواقبه.'},why:{en:'It supports proportionate decisions instead of reacting to every issue the same way.',ar:'يدعم قرارات متناسبة بدل التعامل مع كل مشكلة بالطريقة نفسها.'}},
     {en:'Security control',ar:'ضابط أمني',pron:'سِكيورِتي كنترول',meaning:{en:'A measure that changes the likelihood, impact, or detectability of a risk.',ar:'إجراء يغير احتمال الخطر أو أثره أو إمكانية اكتشافه.'},why:{en:'Controls can be technical, procedural, physical, or human-centered.',ar:'قد تكون الضوابط تقنية أو إجرائية أو مادية أو متعلقة بالناس.'}},
     {en:'Authentication',ar:'المصادقة',pron:'أوثِنْتيكيشن',meaning:{en:'Checking a claim about who a user or system is.',ar:'التحقق من هوية مستخدم أو نظام.'},why:{en:'A successful sign-in is only one step; permissions still need to be checked.',ar:'نجاح الدخول خطوة واحدة فقط؛ ويظل التحقق من الصلاحيات ضروريًا.'}},
     {en:'Authorization',ar:'التفويض / تحديد الصلاحيات',pron:'أوثُرايزيشن',meaning:{en:'Deciding which actions an authenticated identity is allowed to perform.',ar:'تحديد الإجراءات المسموح بها لهوية تم التحقق منها.'},why:{en:'Correct access rules help prevent one person from viewing or changing another person’s data.',ar:'تمنع قواعد الوصول الصحيحة شخصًا من عرض بيانات غيره أو تغييرها.'}},
@@ -319,7 +319,12 @@
     host.replaceChildren();
     const finished = scenarioIndex >= scenarios.length;
     const count = finished ? scenarios.length : scenarioIndex + 1;
-    text(byId('lab-current'), `SCENARIO ${String(count).padStart(2,'0')} / 04`);
+    const formattedCount = String(count).padStart(2, '0');
+    const formattedTotal = String(scenarios.length).padStart(2, '0');
+    const scenarioStatus = lang() === 'ar'
+      ? `السيناريو ${formattedCount} من ${formattedTotal}`
+      : `SCENARIO ${formattedCount} / ${formattedTotal}`;
+    text(byId('lab-current'), scenarioStatus);
     text(byId('lab-score'), `${score} ${score === 1 ? copy[lang()].decision : copy[lang()].thoughtful}`);
     const fill = byId('lab-progress-fill');
     if (fill) fill.style.width = `${Math.round((finished ? 4 : scenarioIndex) / 4 * 100)}%`;

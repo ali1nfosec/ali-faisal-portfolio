@@ -1,11 +1,12 @@
 (() => {
   const key = 'ali-site-language';
-  const saved = localStorage.getItem(key);
+  let saved = null;
+  try { saved = window.localStorage.getItem(key); } catch { /* Storage may be disabled; keep the session usable. */ }
   window.siteLang = saved === 'ar' ? 'ar' : 'en';
 
   function applyLanguage(lang) {
     window.siteLang = lang === 'ar' ? 'ar' : 'en';
-    localStorage.setItem(key, window.siteLang);
+    try { window.localStorage.setItem(key, window.siteLang); } catch { /* Language still applies in memory. */ }
     document.documentElement.lang = window.siteLang;
     document.documentElement.dir = window.siteLang === 'ar' ? 'rtl' : 'ltr';
     document.body.dir = document.documentElement.dir;

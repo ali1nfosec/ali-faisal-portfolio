@@ -28,6 +28,37 @@ test.beforeEach(async ({ page }) => {
   await page.reload();
 });
 
+test('core controls and atlas progress remain usable when localStorage access throws', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  const pageErrors = [];
+  page.on('pageerror', (error) => pageErrors.push(error.message));
+  await page.addInitScript(() => {
+    Object.defineProperty(window, 'localStorage', {
+      configurable: true,
+      get() { throw new DOMException('Storage disabled', 'SecurityError'); }
+    });
+  });
+  await page.reload();
+  await expect(page.locator('main')).toBeVisible();
+  await expect(page.locator('#module-01')).toBeAttached();
+
+  await page.locator('[data-lang-toggle]').click();
+  await expect(page.locator('html')).toHaveAttribute('lang', 'ar');
+  await expect(page.locator('body')).toHaveAttribute('dir', 'rtl');
+
+  const menu = page.locator('.nav-links');
+  await page.locator('[data-menu-toggle]').click();
+  await expect(menu).toHaveClass(/open/);
+  await page.locator('[data-menu-toggle]').click();
+  await expect(menu).not.toHaveClass(/open/);
+
+  await page.locator('[data-complete="01"]').click();
+  await expect(page.locator('#progress-count')).toContainText('1 / 12');
+  await page.locator('.scenario-option').first().click();
+  await expect(page.locator('.scenario-feedback')).toBeVisible();
+  expect(pageErrors).toEqual([]);
+});
+
 test('each scenario can be answered, changed, translated, and scored exactly once in English and Arabic', async ({ page }) => {
   for (const language of ['en', 'ar']) {
     await setLanguage(page, language);
@@ -282,12 +313,12 @@ test('mobile path selection is stable and respects reduced motion while bringing
 
 test('all public pages expose distinct primary SEO metadata and the published sitemap endpoints', async ({ page }) => {
   const pages = [
-    ['index.html', 'https://ali1nfosec.github.io/ali-faisal-portfolio/'],
-    ['learning.html', 'https://ali1nfosec.github.io/ali-faisal-portfolio/learning.html'],
-    ['academy.html', 'https://ali1nfosec.github.io/ali-faisal-portfolio/academy.html'],
-    ['glossary.html', 'https://ali1nfosec.github.io/ali-faisal-portfolio/glossary.html'],
-    ['cv.html', 'https://ali1nfosec.github.io/ali-faisal-portfolio/cv.html'],
-    ['roadmap.html', 'https://ali1nfosec.github.io/ali-faisal-portfolio/roadmap.html']
+    ['index.html', 'https://ali-faisal-portfolio.netlify.app/'],
+    ['learning.html', 'https://ali-faisal-portfolio.netlify.app/learning.html'],
+    ['academy.html', 'https://ali-faisal-portfolio.netlify.app/academy.html'],
+    ['glossary.html', 'https://ali-faisal-portfolio.netlify.app/glossary.html'],
+    ['cv.html', 'https://ali-faisal-portfolio.netlify.app/cv.html'],
+    ['roadmap.html', 'https://ali-faisal-portfolio.netlify.app/roadmap.html']
   ];
   const titles = new Set();
   const descriptions = new Set();
@@ -306,6 +337,7 @@ test('all public pages expose distinct primary SEO metadata and the published si
         ogDescription: getMeta('meta[property="og:description"]'),
         ogUrl: getMeta('meta[property="og:url"]'),
         ogImage: getMeta('meta[property="og:image"]'),
+        twitterImage: getMeta('meta[name="twitter:image"]'),
         twitterCard: getMeta('meta[name="twitter:card"]'),
         schemas: scripts.map((script) => JSON.parse(script.textContent))
       };
@@ -324,11 +356,15 @@ test('all public pages expose distinct primary SEO metadata and the published si
     expect(metadata.ogTitle).toBe(metadata.title);
     expect(metadata.ogDescription).toBe(metadata.description);
     expect(metadata.ogUrl).toBe(canonical);
-    expect(metadata.ogImage).toMatch(/^https:\/\/ali1nfosec\.github\.io\/ali-faisal-portfolio\/assets\//);
+    expect(metadata.ogImage).toMatch(/^https:\/\/ali-faisal-portfolio\.netlify\.app\/assets\//);
+    expect(metadata.twitterImage).toBe(metadata.ogImage);
     expect(metadata.twitterCard).toBe('summary_large_image');
     expect(metadata.schemas).toHaveLength(1);
     expect(metadata.schemas[0]['@context']).toBe('https://schema.org');
     expect(metadata.schemas[0]['@graph'].some((item) => item.url === canonical)).toBe(true);
+    const schemaUrls = metadata.schemas[0]['@graph'].flatMap((item) => [item['@id'], item.url].filter(Boolean));
+    expect(schemaUrls.length).toBeGreaterThan(0);
+    expect(schemaUrls.every((url) => url.startsWith('https://ali-faisal-portfolio.netlify.app'))).toBe(true);
   }
 
   const [robotsResponse, sitemapResponse] = await Promise.all([
@@ -337,7 +373,7 @@ test('all public pages expose distinct primary SEO metadata and the published si
   ]);
   expect(robotsResponse.status()).toBe(200);
   expect(sitemapResponse.status()).toBe(200);
-  expect(await robotsResponse.text()).toContain('https://ali1nfosec.github.io/ali-faisal-portfolio/sitemap.xml');
+  expect(await robotsResponse.text()).toContain('https://ali-faisal-portfolio.netlify.app/sitemap.xml');
   const sitemap = await sitemapResponse.text();
   for (const [, canonical] of pages) expect(sitemap).toContain(`<loc>${canonical}</loc>`);
 });

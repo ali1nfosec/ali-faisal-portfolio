@@ -6,10 +6,12 @@
 
 ## ابدأ من هنا
 
-- [الموقع الأساسي — GitHub Pages](https://ali1nfosec.github.io/ali-faisal-portfolio/)
-- [أطلس الأمن الرقمي](https://ali1nfosec.github.io/ali-faisal-portfolio/academy.html)
-- [السيرة الذاتية المنشورة](https://ali1nfosec.github.io/ali-faisal-portfolio/cv.html) · [PDF](https://ali1nfosec.github.io/ali-faisal-portfolio/CV.pdf) · [النسخة النصية](CV.md)
-- [خارطة المبتدئين](ROADMAP.md)
+- [الموقع الرسمي](https://ali-faisal-portfolio.netlify.app/)
+- [المستودع البرمجي — مصدر الكود](https://github.com/ali1nfosec/ali-faisal-portfolio)
+- [أطلس الأمن الرقمي](https://ali-faisal-portfolio.netlify.app/academy.html)
+- [Learning](https://ali-faisal-portfolio.netlify.app/learning.html) · [Glossary](https://ali-faisal-portfolio.netlify.app/glossary.html)
+- [السيرة الذاتية المنشورة](https://ali-faisal-portfolio.netlify.app/cv.html) · [PDF](https://ali-faisal-portfolio.netlify.app/CV.pdf) · [النسخة النصية](CV.md)
+- [خارطة المبتدئين](https://ali-faisal-portfolio.netlify.app/roadmap.html)
 - [القاموس العربي الإنجليزي](docs/glossary.md)
 - [مصادر التعلم الرسمية](docs/sources.md)
 - [حالة التعلم](docs/learning-status.md)
@@ -22,7 +24,7 @@
 
 ## مبادرة تعلم للمبتدئين
 
-تشرح [خارطة المبتدئين](ROADMAP.md) كيف يبدأ الطالب من فهم الحاسوب والويب، ثم البرمجة والبيانات، ثم تحليل الأنظمة، ثم أساسيات الأمن، ثم مختبرات أمن الويب المصرح بها. كتبتها لتقليل الحيرة التي واجهتها في البداية، مع أمثلة من الجامعات والشركات والخدمات اليومية.
+تشرح [خارطة المبتدئين](https://ali-faisal-portfolio.netlify.app/roadmap.html) كيف يبدأ الطالب من فهم الحاسوب والويب، ثم البرمجة والبيانات، ثم تحليل الأنظمة، ثم أساسيات الأمن، ثم مختبرات أمن الويب المصرح بها. كتبتها لتقليل الحيرة التي واجهتها في البداية، مع أمثلة من الجامعات والشركات والخدمات اليومية.
 
 ## الخصوصية والنطاق
 

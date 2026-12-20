@@ -20,7 +20,7 @@ for (const page of requiredPages) {
   }
 }
 
-const siteOrigin = 'https://ali1nfosec.github.io/ali-faisal-portfolio';
+const siteOrigin = 'https://ali-faisal-portfolio.netlify.app';
 const canonicalPages = {
   'index.html': `${siteOrigin}/`,
   'learning.html': `${siteOrigin}/learning.html`,
@@ -37,6 +37,16 @@ function readMeta(html, attribute, value, page) {
     .filter((tag) => tag.includes(`${attribute}="${value}"`));
   if (tags.length !== 1) throw new Error(`${page} should have one ${attribute}=${value} meta tag.`);
   return readAttribute(tags[0], 'content');
+}
+function collectSchemaUrls(value, urls = []) {
+  if (Array.isArray(value)) value.forEach((item) => collectSchemaUrls(item, urls));
+  else if (value && typeof value === 'object') {
+    for (const [key, child] of Object.entries(value)) {
+      if ((key === '@id' || key === 'url') && typeof child === 'string') urls.push(child);
+      collectSchemaUrls(child, urls);
+    }
+  }
+  return urls;
 }
 const seenTitles = new Set();
 const seenDescriptions = new Set();
@@ -55,12 +65,15 @@ for (const [page, canonical] of Object.entries(canonicalPages)) {
   if (readMeta(html, 'property', 'og:description', page) !== description) throw new Error(`Open Graph description mismatch on ${page}.`);
   if (readMeta(html, 'property', 'og:url', page) !== canonical) throw new Error(`Open Graph URL mismatch on ${page}.`);
   if (!readMeta(html, 'property', 'og:image', page).startsWith(`${siteOrigin}/assets/`)) throw new Error(`Open Graph image missing or not hosted on the primary site for ${page}.`);
+  if (!readMeta(html, 'name', 'twitter:image', page).startsWith(`${siteOrigin}/assets/`)) throw new Error(`Twitter image missing or not hosted on the primary site for ${page}.`);
   if (readMeta(html, 'name', 'twitter:card', page) !== 'summary_large_image') throw new Error(`Twitter card missing on ${page}.`);
   if (/name="robots"[^>]*content="[^"]*noindex/i.test(html)) throw new Error(`Public page ${page} is unexpectedly noindex.`);
   const schemaTag = html.match(/<script\s+type="application\/ld\+json">([\s\S]*?)<\/script>/);
   if (!schemaTag) throw new Error(`Structured data missing on ${page}.`);
   const schema = JSON.parse(schemaTag[1]);
   if (schema['@context'] !== 'https://schema.org' || !schema['@graph']?.some((item) => item.url === canonical)) throw new Error(`Structured data URL missing on ${page}.`);
+  const schemaUrls = collectSchemaUrls(schema);
+  if (!schemaUrls.length || schemaUrls.some((url) => !url.startsWith(siteOrigin))) throw new Error(`Structured data contains a missing or non-primary URL on ${page}.`);
 }
 const sitemap = readFileSync(join(root, 'sitemap.xml'), 'utf8');
 const sitemapUrls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
@@ -153,9 +166,16 @@ for (const ref of localRefs) {
 
 for (const file of ['README.md', 'profile-readme.md']) {
   const markdown = readFileSync(join(root, file), 'utf8');
-  if (!markdown.includes('https://ali1nfosec.github.io/ali-faisal-portfolio/')) throw new Error(`${file} must link to the primary GitHub Pages project path.`);
-  if (markdown.includes('https://ali-faisal-portfolio.netlify.app/')) throw new Error(`${file} must not advertise the legacy Netlify host as a competing primary.`);
-  if (/https:\/\/ali1nfosec\.github\.io\/(?:[\s)"'<>]|$)/.test(markdown)) throw new Error(`${file} contains the incorrect short GitHub Pages URL.`);
+  if (!markdown.includes('https://ali-faisal-portfolio.netlify.app/')) throw new Error(`${file} must link to the official Netlify site.`);
+  if (markdown.includes('https://ali1nfosec.github.io/ali-faisal-portfolio/')) throw new Error(`${file} must not promote GitHub Pages as the public site.`);
+  if (!markdown.includes('https://github.com/ali1nfosec/ali-faisal-portfolio')) throw new Error(`${file} must retain the source repository link.`);
+  if (/https:\/\/ali1nfosec\.github\.io\/(?:[\s)"'<>]|$)/.test(markdown)) throw new Error(`${file} contains an incorrect short GitHub Pages URL.`);
+  for (const path of ['academy.html', 'learning.html', 'glossary.html', 'cv.html', 'CV.pdf', 'roadmap.html']) {
+    if (!markdown.includes(`${siteOrigin}/${path}`)) throw new Error(`${file} must link to the official ${path} page or file.`);
+  }
 }
+const cvMarkdown = readFileSync(join(root, 'CV.md'), 'utf8');
+if (!cvMarkdown.includes('https://ali-faisal-portfolio.netlify.app/')) throw new Error('CV.md must link to the official Netlify site.');
+if (cvMarkdown.includes('https://ali1nfosec.github.io/ali-faisal-portfolio/')) throw new Error('CV.md must not link to GitHub Pages as the portfolio.');
 
 console.log('Learning portfolio pages, routes, local links, and public-scope checks passed.');
