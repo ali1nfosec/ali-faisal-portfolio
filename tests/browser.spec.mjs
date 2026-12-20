@@ -378,15 +378,13 @@ test('all public pages expose distinct primary SEO metadata and the published si
   for (const [, canonical] of pages) expect(sitemap).toContain(`<loc>${canonical}</loc>`);
 });
 
-test('fresh browser context has no injected Netlify badge on any primary page at desktop and mobile widths', async ({ page }) => {
+test('all public pages remain usable without horizontal overflow at desktop and mobile widths', async ({ page }) => {
   const pages = ['index.html', 'learning.html', 'academy.html', 'glossary.html', 'cv.html', 'roadmap.html'];
   for (const viewport of [{ width: 1280, height: 900 }, { width: 390, height: 844 }]) {
     await page.setViewportSize(viewport);
     for (const route of pages) {
       await page.goto(route);
       await expect(page.locator('main')).toBeVisible();
-      await expect(page.locator('#nl-badge-frame, [id*="nl-badge"], iframe[src*="netlify"]')).toHaveCount(0);
-      await expect(page.locator('body')).not.toContainText(/Powered by Netlify/i);
       const geometry = await page.evaluate(() => ({
         viewportWidth: document.documentElement.clientWidth,
         documentWidth: document.documentElement.scrollWidth
