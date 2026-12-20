@@ -225,10 +225,10 @@ test('homepage copy and accessible labels follow the selected language', async (
   await expect(page.locator('.signal-card')).toHaveAttribute('aria-label', 'حالة التعلم');
 });
 
-test('homepage About copy stays bilingual, split into two readable paragraphs, and fits mobile', async ({ page }) => {
+test('homepage hero bio stays bilingual, split into two paragraphs, and fits mobile', async ({ page }) => {
   await page.goto('index.html');
   await setLanguage(page, 'en');
-  const paragraphs = page.locator('.about-bio .about-paragraph');
+  const paragraphs = page.locator('.hero-bio .hero-bio-paragraph');
   const english = await paragraphs.evaluateAll(nodes => nodes.map(node => node.getAttribute('data-en')));
   const arabic = await paragraphs.evaluateAll(nodes => nodes.map(node => node.getAttribute('data-ar')));
   expect(english).toHaveLength(2);
@@ -245,7 +245,7 @@ test('homepage About copy stays bilingual, split into two readable paragraphs, a
     const widths = await page.evaluate(() => ({
       viewport: document.documentElement.clientWidth,
       document: document.documentElement.scrollWidth,
-      section: document.querySelector('.about-bio').getBoundingClientRect().width
+      section: document.querySelector('.hero-bio').getBoundingClientRect().width
     }));
     expect(widths.document).toBeLessThanOrEqual(widths.viewport + 1);
     expect(widths.section).toBeLessThanOrEqual(widths.viewport + 1);
