@@ -1,0 +1,7 @@
+# Dissect: Public Suffix List data
+
+Dissect bundles a snapshot of the [Public Suffix List (PSL)](https://publicsuffix.org/list/public_suffix_list.dat) as local JavaScript data in `dissect-psl-data.js`. The snapshot version is `2026-12-21_16-46-42_UTC` (upstream commit `d05b01ec35110f1268d564f005a2b9d9eb48b9b0`). Upstream distributes the list under the Mozilla Public License, version 2.0; the source file and license information are retained in the generated file's header. See [MPL 2.0](https://mozilla.org/MPL/2.0/).
+
+The browser applies exact, wildcard, exception, and prevailing-wildcard PSL rules to compute a registrable domain (`eTLD+1`) from the URL API's canonical hostname. Both the ICANN and PRIVATE sections are included. IPv4 and IPv6 literals and single-label names do not receive a registrable-domain label. This is a structural calculation, not a DNS, ownership, reputation, destination, or safety check.
+
+No request is made to the PSL host, the supplied URL, or a third-party service while using Dissect. The bundled rules are ordinary same-site static code delivered with the page. To refresh them, download only from the official URL above, preserve the upstream version/commit and MPL notice, regenerate the compact rule string in `dissect-psl-data.js`, and run the Dissect PSL tests. The PSL maintainers ask clients that periodically download updates to use that official URL no more than once per day; this repository uses a checked-in snapshot rather than runtime updates.

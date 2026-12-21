@@ -369,7 +369,10 @@ test('all public pages expose distinct primary SEO metadata and the published si
     ['academy.html', 'https://ali-faisal-portfolio.netlify.app/academy.html'],
     ['glossary.html', 'https://ali-faisal-portfolio.netlify.app/glossary.html'],
     ['cv.html', 'https://ali-faisal-portfolio.netlify.app/cv.html'],
-    ['roadmap.html', 'https://ali-faisal-portfolio.netlify.app/roadmap.html']
+    ['roadmap.html', 'https://ali-faisal-portfolio.netlify.app/roadmap.html'],
+    ['path-lab.html', 'https://ali-faisal-portfolio.netlify.app/path-lab.html'],
+    ['dissect.html', 'https://ali-faisal-portfolio.netlify.app/dissect.html'],
+    ['logic-trap.html', 'https://ali-faisal-portfolio.netlify.app/logic-trap.html']
   ];
   const titles = new Set();
   const descriptions = new Set();
@@ -430,7 +433,7 @@ test('all public pages expose distinct primary SEO metadata and the published si
 });
 
 test('all public pages remain usable without horizontal overflow at desktop and mobile widths', async ({ page }) => {
-  const pages = ['index.html', 'learning.html', 'academy.html', 'glossary.html', 'cv.html', 'roadmap.html'];
+  const pages = ['index.html', 'learning.html', 'academy.html', 'glossary.html', 'cv.html', 'roadmap.html', 'path-lab.html', 'dissect.html', 'logic-trap.html'];
   for (const viewport of [{ width: 1280, height: 900 }, { width: 390, height: 844 }]) {
     await page.setViewportSize(viewport);
     for (const route of pages) {
@@ -443,4 +446,88 @@ test('all public pages remain usable without horizontal overflow at desktop and 
       expect(geometry.documentWidth).toBeLessThanOrEqual(geometry.viewportWidth + 1);
     }
   }
+});
+
+
+test('Dissect parses locally, explains URL anatomy, redacts reports, and stays usable in Arabic on mobile', async ({ page }) => {
+  const pageErrors = [];
+  await page.goto('dissect.html');
+  const localOrigin = new URL(page.url()).origin;
+  const externalRequests = [];
+  page.on('pageerror', error => pageErrors.push(error.message));
+  page.on('request', request => {
+    if (new URL(request.url()).origin !== localOrigin) externalRequests.push(request.url());
+  });
+
+  await page.locator('#dx-message').fill('https://portal.example.co.uk/login?next=%2Fhome&token=sample-secret https://signin.example.test/a');
+  await expect(page.locator('#dx-results')).toBeVisible();
+  await expect(page.locator('.dx-url-card')).toHaveCount(2);
+  await page.locator('.dx-anatomy').first().locator('summary').click();
+  await expect(page.locator('.dx-url-card').first().locator('.dx-parts')).toContainText('example.co.uk');
+  await expect(page.locator('#dx-url-results')).toContainText('[sensitive value hidden]');
+  await expect(page.locator('#dx-url-results')).not.toContainText('sample-secret');
+  await expect(page.locator('#dx-url-results a')).toHaveCount(0);
+
+  await page.locator('#dx-reveal-sensitive').check();
+  await expect(page.locator('#dx-url-results')).toContainText('sample-secret');
+  await page.locator('.dx-report-details summary').click();
+  await page.evaluate(() => {
+    window.__copiedReport = '';
+    Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: async text => { window.__copiedReport = text; } } });
+  });
+  await page.locator('#dx-copy-json').click();
+  await expect(page.locator('#dx-copy-status')).toContainText('Report copied');
+  const copied = await page.evaluate(() => window.__copiedReport);
+  expect(copied).toContain('"schema_version": "1.0"');
+  expect(copied).not.toContain('sample-secret');
+
+  await setLanguage(page, 'ar');
+  await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
+  await expect(page.locator('.dx-anatomy summary').first()).toHaveText('اعرض أجزاء الرابط واحدًا واحدًا');
+  await page.locator('#dx-trap-answer').selectOption('example.test');
+  await page.locator('#dx-trap-check').click();
+  await expect(page.locator('#dx-trap-feedback')).toContainText('صحيح');
+
+  await page.locator('#dx-clear').click();
+  await expect(page.locator('#dx-results')).toBeHidden();
+  await expect(page.locator('#dx-reveal-sensitive')).not.toBeChecked();
+  await page.locator('#dx-message').fill('https://example.test:99999/');
+  await expect(page.locator('#dx-grade')).toContainText('غير مكتمل أو غير صالح');
+  await page.setViewportSize({ width: 390, height: 844 });
+  const geometry = await page.evaluate(() => ({ viewport: document.documentElement.clientWidth, document: document.documentElement.scrollWidth }));
+  expect(geometry.document).toBeLessThanOrEqual(geometry.viewport + 1);
+  expect(externalRequests).toEqual([]);
+  expect(pageErrors).toEqual([]);
+});
+
+test('Logic Trap simulates weak and protected rules, request races, Inspect, and Arabic mobile layout', async ({ page }) => {
+  const pageErrors = [];
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('logic-trap.html');
+  page.on('pageerror', error => pageErrors.push(error.message));
+  await expect(page.locator('#store-result')).toContainText('Accepted by the weak model');
+  await page.locator('#store-quantity').fill('-1');
+  await expect(page.locator('#store-result')).toContainText('Accepted by the weak model');
+  await page.locator('input[name="mode"][value="secure"]').check();
+  await expect(page.locator('#store-result')).toContainText('quantity must be a whole number greater than zero');
+
+  await page.locator('#booking-reset').click();
+  await page.locator('#booking-skip').click();
+  await expect(page.locator('#booking-result')).toContainText('blocked');
+  await page.locator('#request-count').selectOption('3');
+  await page.locator('#run-requests').click();
+  await expect(page.locator('#atomic-result')).toContainText('One conditional atomic update');
+  await expect(page.locator('#idempotency-result')).toContainText('share key LT-7');
+  await page.locator('#inspect-scenario').selectOption('race');
+  await expect(page.locator('#inspect-flow li')).toHaveCount(4);
+  await page.locator('#check-challenge').click();
+  await expect(page.locator('#challenge-feedback')).toContainText('Choose an answer for all three');
+
+  await setLanguage(page, 'ar');
+  await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
+  await expect(page.locator('#mode-caption')).toContainText('يعيد النموذج');
+  await expect(page.locator('#inspect-flow li')).toHaveCount(4);
+  const geometry = await page.evaluate(() => ({ viewport: document.documentElement.clientWidth, document: document.documentElement.scrollWidth }));
+  expect(geometry.document).toBeLessThanOrEqual(geometry.viewport + 1);
+  expect(pageErrors).toEqual([]);
 });

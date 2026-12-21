@@ -254,3 +254,12 @@ hr.rule { border: 0; border-top: 1px solid var(--line); margin: 28px 0; }
   .atlas-feature-card, .atlas-library-inner { grid-template-columns: 1fr; align-items: start; }
   .atlas-feature-link { justify-self: start; }
 }
+
+
+/* Path Lab homepage entry */
+.path-home-links { display: flex; flex-wrap: wrap; align-items: stretch; gap: 10px; }
+.path-home-card { display: flex; flex: 1 1 260px; flex-direction: column; gap: 8px; padding: 18px 20px; border: 1px solid #d7e1f1; border-radius: 16px; background: #fff; box-shadow: 0 8px 26px rgba(16,24,47,.04); }
+.path-home-card strong { color: var(--ink); font-size: 18px; }
+.path-home-card > span:last-child { color: var(--blue-dark); font-size: 13px; font-weight: 800; }
+.path-home-card:hover { border-color: var(--blue); transform: translateY(-1px); }
+.path-home-links > .outline-button { display: inline-flex; align-items: center; justify-content: center; }
