@@ -1,8 +1,7 @@
 name: Deploy to Netlify
 
 on:
-  push:
-    branches: [main]
+  # Keep production deploys manual while Netlify production credits are exhausted.
   workflow_dispatch:
 
 permissions:

@@ -2,7 +2,7 @@ import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, extname } from 'node:path';
 
 const root = new URL('..', import.meta.url).pathname;
-const requiredPages = ['index.html', 'learning.html', 'academy.html', 'cv.html', 'glossary.html', 'roadmap.html'];
+const requiredPages = ['index.html', 'learning.html', 'academy.html', 'cv.html', 'glossary.html', 'roadmap.html', 'path-lab.html', 'dissect.html', 'logic-trap.html'];
 const forbiddenNames = ['a' + 'thar', 'digital-' + 'trust-lab', 'trust.js'];
 const forbiddenText = ['Try ' + 'Athar', 'Try Digital ' + 'Trust Lab', 'Athar Volunteer Operations ' + 'System', 'Digital ' + 'Trust Lab'];
 
@@ -27,7 +27,10 @@ const canonicalPages = {
   'academy.html': `${siteOrigin}/academy.html`,
   'glossary.html': `${siteOrigin}/glossary.html`,
   'cv.html': `${siteOrigin}/cv.html`,
-  'roadmap.html': `${siteOrigin}/roadmap.html`
+  'roadmap.html': `${siteOrigin}/roadmap.html`,
+  'path-lab.html': `${siteOrigin}/path-lab.html`,
+  'dissect.html': `${siteOrigin}/dissect.html`,
+  'logic-trap.html': `${siteOrigin}/logic-trap.html`
 };
 function readAttribute(tag, name) {
   return tag.match(new RegExp(`\\b${name}="([^"]*)"`))?.[1] || '';
@@ -77,7 +80,7 @@ for (const [page, canonical] of Object.entries(canonicalPages)) {
 }
 const sitemap = readFileSync(join(root, 'sitemap.xml'), 'utf8');
 const sitemapUrls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
-if (sitemapUrls.length !== requiredPages.length || new Set(sitemapUrls).size !== requiredPages.length) throw new Error('Sitemap must contain exactly the six public page URLs.');
+if (sitemapUrls.length !== requiredPages.length || new Set(sitemapUrls).size !== requiredPages.length) throw new Error(`Sitemap must contain exactly ${requiredPages.length} required public page URLs.`);
 if (Object.values(canonicalPages).some((url) => !sitemapUrls.includes(url))) throw new Error('Sitemap is missing a canonical public URL.');
 if (sitemapUrls.some((url) => !url.startsWith(siteOrigin))) throw new Error('Sitemap contains a non-primary or unpublished URL.');
 const robots = readFileSync(join(root, 'robots.txt'), 'utf8');
