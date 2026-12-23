@@ -6,12 +6,13 @@
 
 ## ابدأ من هنا
 
-- [الموقع الرسمي](https://ali-faisal-portfolio.netlify.app/)
+- [الموقع الرسمي — Vercel](https://ali-faisal-portfolio.vercel.app/)
+- [نسخة Netlify السابقة — محفوظة دون تعديل](https://ali-faisal-portfolio.netlify.app/)
 - [المستودع البرمجي — مصدر الكود](https://github.com/ali1nfosec/ali-faisal-portfolio)
-- [أطلس الأمن الرقمي](https://ali-faisal-portfolio.netlify.app/academy.html)
-- [Learning](https://ali-faisal-portfolio.netlify.app/learning.html) · [Glossary](https://ali-faisal-portfolio.netlify.app/glossary.html)
-- [السيرة الذاتية المنشورة](https://ali-faisal-portfolio.netlify.app/cv.html) · [PDF](https://ali-faisal-portfolio.netlify.app/CV.pdf) · [النسخة النصية](CV.md)
-- [خارطة المبتدئين](https://ali-faisal-portfolio.netlify.app/roadmap.html)
+- [أطلس الأمن الرقمي](https://ali-faisal-portfolio.vercel.app/academy.html)
+- [Learning](https://ali-faisal-portfolio.vercel.app/learning.html) · [Glossary](https://ali-faisal-portfolio.vercel.app/glossary.html)
+- [السيرة الذاتية المنشورة](https://ali-faisal-portfolio.vercel.app/cv.html) · [PDF](https://ali-faisal-portfolio.vercel.app/CV.pdf) · [النسخة النصية](CV.md)
+- [خارطة المبتدئين](https://ali-faisal-portfolio.vercel.app/roadmap.html)
 - [القاموس العربي الإنجليزي](docs/glossary.md)
 - [مصادر التعلم الرسمية](docs/sources.md)
 - [حالة التعلم](docs/learning-status.md)
@@ -24,15 +25,15 @@
 
 ## مبادرة تعلم للمبتدئين
 
-تشرح [خارطة المبتدئين](https://ali-faisal-portfolio.netlify.app/roadmap.html) كيف يبدأ الطالب من فهم الحاسوب والويب، ثم البرمجة والبيانات، ثم تحليل الأنظمة، ثم أساسيات الأمن، ثم مختبرات أمن الويب المصرح بها. كتبتها لتقليل الحيرة التي واجهتها في البداية، مع أمثلة من الجامعات والشركات والخدمات اليومية.
+تشرح [خارطة المبتدئين](https://ali-faisal-portfolio.vercel.app/roadmap.html) كيف يبدأ الطالب من فهم الحاسوب والويب، ثم البرمجة والبيانات، ثم تحليل الأنظمة، ثم أساسيات الأمن، ثم مختبرات أمن الويب المصرح بها. كتبتها لتقليل الحيرة التي واجهتها في البداية، مع أمثلة من الجامعات والشركات والخدمات اليومية.
 
 ## الخصوصية والنطاق
 
-تم نقل النماذج السابقة إلى مستودعات خاصة. لم تعد جزءًا من هذا العرض العام، وأحتفظ بها كتاريخ تعلم خاص دون روابط أو صور أو وصف تسويقي هنا.
+يعرض Path Lab أداتين تعليميتين تعملان في المتصفح. لا تختبران خدمة حقيقية ولا تتصلان بخادم أو نطاق خارجي.
 
 ## التحقق
 
-كل موضوع في المكتبة مرتبط بمثال عملي وسؤال مراجعة ومصدر رسمي. لا أضع سجلات مختبرات أو تقارير أو أرقامًا لم أوثقها. أي اختبار أمني أقوم به يجب أن يكون داخل نطاق مصرح به.
+يضم أطلس الأمن الرقمي 12 درسًا منشورًا وأربعة سيناريوهات قرار خيالية. تميّز الصفحات بين المحتوى المنشور والخطط المستقبلية. لا أذكر أعداد مختبرات غير موثقة، ويقتصر أي اختبار أمني على نطاق مصرح به.
 
 ## تشغيل الموقع محليًا
 

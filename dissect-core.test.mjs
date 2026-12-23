@@ -29,7 +29,7 @@ test('uses URL parsing and identifies userinfo, redirect and sensitive query key
   assert.deepEqual(Array.from(result.sensitive), ['token']);
   const redacted = core.redactUrl('https://person:private@portal.example.test/path?next=%2Faccount&token=secret-value');
   assert.doesNotMatch(redacted, /person|private|secret-value|account/);
-  assert.match(redacted, /query values hidden/);
+  assert.equal(redacted, '[URL omitted: hostname, path, query names and values, and fragment redacted]');
 });
 
 test('flags IP literals, known shorteners, percent encoding and brand-like host labels', () => {

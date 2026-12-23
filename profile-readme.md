@@ -21,11 +21,12 @@ My public profile is a learning portfolio, not a list of professional claims. I 
 ## Learning resources
 
 - [Academic and technical learning portfolio](https://github.com/ali1nfosec/ali-faisal-portfolio)
-- [Official portfolio — Netlify](https://ali-faisal-portfolio.netlify.app/)
-- [Digital Security Atlas](https://ali-faisal-portfolio.netlify.app/academy.html)
-- [Learning](https://ali-faisal-portfolio.netlify.app/learning.html) · [Glossary](https://ali-faisal-portfolio.netlify.app/glossary.html)
-- [CV webpage](https://ali-faisal-portfolio.netlify.app/cv.html) · [CV PDF](https://ali-faisal-portfolio.netlify.app/CV.pdf) · [text version](https://github.com/ali1nfosec/ali-faisal-portfolio/blob/main/CV.md)
-- [Beginner learning roadmap](https://ali-faisal-portfolio.netlify.app/roadmap.html)
+- [Official portfolio — Vercel](https://ali-faisal-portfolio.vercel.app/)
+- [Previous Netlify deployment — retained legacy copy](https://ali-faisal-portfolio.netlify.app/)
+- [Digital Security Atlas](https://ali-faisal-portfolio.vercel.app/academy.html)
+- [Learning](https://ali-faisal-portfolio.vercel.app/learning.html) · [Glossary](https://ali-faisal-portfolio.vercel.app/glossary.html)
+- [CV webpage](https://ali-faisal-portfolio.vercel.app/cv.html) · [CV PDF](https://ali-faisal-portfolio.vercel.app/CV.pdf) · [text version](https://github.com/ali1nfosec/ali-faisal-portfolio/blob/main/CV.md)
+- [Beginner learning roadmap](https://ali-faisal-portfolio.vercel.app/roadmap.html)
 - [Web security notes](https://github.com/ali1nfosec/ali-faisal-portfolio/blob/main/docs/web-security-notes.md)
 - [Technical glossary](https://github.com/ali1nfosec/ali-faisal-portfolio/blob/main/docs/glossary.md)
 

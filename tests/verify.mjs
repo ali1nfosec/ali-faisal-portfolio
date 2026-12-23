@@ -20,7 +20,7 @@ for (const page of requiredPages) {
   }
 }
 
-const siteOrigin = 'https://ali-faisal-portfolio.netlify.app';
+const siteOrigin = 'https://ali-faisal-portfolio.vercel.app';
 const canonicalPages = {
   'index.html': `${siteOrigin}/`,
   'learning.html': `${siteOrigin}/learning.html`,
@@ -85,7 +85,12 @@ if (Object.values(canonicalPages).some((url) => !sitemapUrls.includes(url))) thr
 if (sitemapUrls.some((url) => !url.startsWith(siteOrigin))) throw new Error('Sitemap contains a non-primary or unpublished URL.');
 const robots = readFileSync(join(root, 'robots.txt'), 'utf8');
 if (!/^User-agent:\s*\*/m.test(robots) || !/^Allow:\s*\//m.test(robots) || !robots.includes(`${siteOrigin}/sitemap.xml`)) throw new Error('robots.txt must allow public crawling and identify the primary sitemap.');
-if (!readFileSync(join(root, 'build-static.sh'), 'utf8').includes('cp -- robots.txt sitemap.xml dist/')) throw new Error('Static build does not publish robots.txt and sitemap.xml.');
+if (!readFileSync(join(root, 'build-static.sh'), 'utf8').includes('cp -- robots.txt sitemap.xml favicon.ico dist/')) throw new Error('Static build does not publish robots.txt, sitemap.xml, and favicon.ico.');
+if (!statSync(join(root, 'favicon.ico')).isFile()) throw new Error('Favicon file missing.');
+const vercelConfig = JSON.parse(readFileSync(join(root, 'vercel.json'), 'utf8'));
+const expectedRewrites = ['/path-lab:/path-lab.html', '/dissect:/dissect.html', '/logic-trap:/logic-trap.html'];
+const actualRewrites = (vercelConfig.rewrites || []).map((item) => `${item.source}:${item.destination}`);
+if (expectedRewrites.some((route) => !actualRewrites.includes(route))) throw new Error('Vercel extensionless project routes are missing.');
 const buildScript = readFileSync(join(root, 'build-static.sh'), 'utf8');
 if (/netlify\/_redirects|dist\/_redirects/.test(buildScript)) throw new Error('Static build must not publish a redirect from Netlify to another host.');
 if (existsSync(join(root, 'netlify', '_redirects'))) throw new Error('Netlify redirect rules must be absent so the site is served directly.');
@@ -169,8 +174,9 @@ for (const ref of localRefs) {
 
 for (const file of ['README.md', 'profile-readme.md']) {
   const markdown = readFileSync(join(root, file), 'utf8');
-  if (!markdown.includes('https://ali-faisal-portfolio.netlify.app/')) throw new Error(`${file} must link to the official Netlify site.`);
-  if (markdown.includes('https://ali1nfosec.github.io/ali-faisal-portfolio/')) throw new Error(`${file} must not promote GitHub Pages as the public site.`);
+  if (!markdown.includes('https://ali-faisal-portfolio.vercel.app/')) throw new Error(`${file} must link to the primary Vercel site.`);
+  if (!markdown.includes('https://ali-faisal-portfolio.netlify.app/')) throw new Error(`${file} must retain the previous Netlify URL as a legacy link.`);
+  if (markdown.includes('https://ali1nfosec.github.io/ali-faisal-portfolio/')) throw new Error(`${file} must not use GitHub Pages as the canonical public site.`);
   if (!markdown.includes('https://github.com/ali1nfosec/ali-faisal-portfolio')) throw new Error(`${file} must retain the source repository link.`);
   if (/https:\/\/ali1nfosec\.github\.io\/(?:[\s)"'<>]|$)/.test(markdown)) throw new Error(`${file} contains an incorrect short GitHub Pages URL.`);
   for (const path of ['academy.html', 'learning.html', 'glossary.html', 'cv.html', 'CV.pdf', 'roadmap.html']) {
@@ -178,7 +184,14 @@ for (const file of ['README.md', 'profile-readme.md']) {
   }
 }
 const cvMarkdown = readFileSync(join(root, 'CV.md'), 'utf8');
-if (!cvMarkdown.includes('https://ali-faisal-portfolio.netlify.app/')) throw new Error('CV.md must link to the official Netlify site.');
+if (!cvMarkdown.includes('https://ali-faisal-portfolio.vercel.app/')) throw new Error('CV.md must link to the primary Vercel site.');
+if (!cvMarkdown.includes('https://ali-faisal-portfolio.netlify.app/')) throw new Error('CV.md must retain the legacy Netlify URL.');
 if (cvMarkdown.includes('https://ali1nfosec.github.io/ali-faisal-portfolio/')) throw new Error('CV.md must not link to GitHub Pages as the portfolio.');
 
-console.log('Learning portfolio pages, routes, local links, and public-scope checks passed.');
+const dissectSource = readFileSync(join(root, 'dissect.js'), 'utf8');
+for (const marker of ['redirect_parameter_count', 'sensitive_parameter_count', 'dx-reveal-query-values', 'exceededLinkLimit']) {
+  if (!dissectSource.includes(marker) && marker !== 'dx-reveal-query-values') throw new Error(`Dissect privacy/limit control missing: ${marker}`);
+}
+if (!readFileSync(join(root, 'dissect.html'), 'utf8').includes('dx-reveal-query-values')) throw new Error('Dissect query-value reveal control missing.');
+if (!readFileSync(join(root, 'logic-trap.html'), 'utf8').includes('no server, database, real requests, or actual concurrency')) throw new Error('Logic Trap simulation scope disclosure missing.');
+console.log('Learning portfolio pages, routes, local links, privacy, and public-scope checks passed.');

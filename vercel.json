@@ -1,0 +1,16 @@
+{
+  "rewrites": [
+    {
+      "source": "/path-lab",
+      "destination": "/path-lab.html"
+    },
+    {
+      "source": "/dissect",
+      "destination": "/dissect.html"
+    },
+    {
+      "source": "/logic-trap",
+      "destination": "/logic-trap.html"
+    }
+  ]
+}

@@ -4,7 +4,8 @@
 
 Email: ali.infosec01@gmail.com  
 GitHub: https://github.com/ali1nfosec  
-Learning portfolio: https://ali-faisal-portfolio.netlify.app/
+Learning portfolio: https://ali-faisal-portfolio.vercel.app/<br>
+Previous Netlify deployment (retained unchanged): https://ali-faisal-portfolio.netlify.app/
 
 ## Profile
 
@@ -34,6 +35,14 @@ Web fundamentals, HTTP, HTML, CSS, JavaScript, DOM, forms, APIs, JSON, cookies, 
 Information Systems Engineering foundations, requirements, stakeholder analysis, functional and non-functional requirements, Use Cases, DFD, SDLC, databases, ERD, keys, normalization, SQL, CRUD, reporting, accessibility, privacy, and decision support.
 
 Cybersecurity foundations, CIA Triad, least privilege, threat modeling, vulnerability and risk, logging, monitoring, incident response, backup and recovery, and secure development thinking.
+
+## Areas of focus
+
+Web application security, Information Systems analysis, data and processes, user-centered services, privacy and risk, responsible AI, and digital transformation. These are learning interests and foundations, not claims of professional expertise.
+
+## Interests
+
+Cybersecurity, Linux, networking, databases, AI, and digital transformation.
 
 ## Current learning direction
 

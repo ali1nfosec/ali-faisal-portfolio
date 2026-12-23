@@ -3,33 +3,33 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Dissect | Path Lab — a local, cautious URL and message review with link anatomy, registrable-domain context, and private-by-default reports.">
+  <meta name="description" content="A local URL and message clue review with a bundled Public Suffix List snapshot and private-by-default reports; not a safety verdict.">
   <title data-en="Dissect | Path Lab — Ali Faisal" data-ar="تشريح | Path Lab — علي فيصل">Dissect | Path Lab — Ali Faisal</title>
-  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml"><link rel="icon" href="favicon.ico" sizes="any">
   <link rel="stylesheet" href="styles.css?v=20261220-3">
   <link rel="stylesheet" href="dissect.css">
   <script src="site.js?v=20261220-1" defer></script>
   <script src="dissect-psl-data.js" defer></script>
   <script src="dissect.js" defer></script>
-  <link rel="canonical" href="https://ali-faisal-portfolio.netlify.app/dissect.html">
+  <link rel="canonical" href="https://ali-faisal-portfolio.vercel.app/dissect.html">
   <meta name="author" content="Ali Faisal">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Dissect | Path Lab — Ali Faisal">
-  <meta property="og:description" content="Dissect | Path Lab — a local, cautious URL and message review with link anatomy, registrable-domain context, and private-by-default reports.">
-  <meta property="og:url" content="https://ali-faisal-portfolio.netlify.app/dissect.html">
+  <meta property="og:description" content="A local URL and message clue review with a bundled Public Suffix List snapshot and private-by-default reports; not a safety verdict.">
+  <meta property="og:url" content="https://ali-faisal-portfolio.vercel.app/dissect.html">
   <meta property="og:site_name" content="Ali Faisal — Learning Portfolio">
-  <meta property="og:image" content="https://ali-faisal-portfolio.netlify.app/assets/atlas/web-request.png">
+  <meta property="og:image" content="https://ali-faisal-portfolio.vercel.app/assets/atlas/web-request.png">
   <meta property="og:locale" content="en_US">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Dissect | Path Lab — Ali Faisal">
-  <meta name="twitter:description" content="Dissect | Path Lab — a local, cautious URL and message review with link anatomy, registrable-domain context, and private-by-default reports.">
-  <meta name="twitter:image" content="https://ali-faisal-portfolio.netlify.app/assets/atlas/web-request.png">
+  <meta name="twitter:description" content="A local URL and message clue review with a bundled Public Suffix List snapshot and private-by-default reports; not a safety verdict.">
+  <meta name="twitter:image" content="https://ali-faisal-portfolio.vercel.app/assets/atlas/web-request.png">
   <script type="application/ld+json">{
     "@context":"https://schema.org",
     "@graph":[
-      {"@type":"Person","@id":"https://ali-faisal-portfolio.netlify.app/#person","name":"Ali Faisal","url":"https://ali-faisal-portfolio.netlify.app/"},
-      {"@type":"WebSite","@id":"https://ali-faisal-portfolio.netlify.app/#website","url":"https://ali-faisal-portfolio.netlify.app/","name":"Ali Faisal — Learning Portfolio","inLanguage":["en","ar"]},
-      {"@type":"WebPage","@id":"https://ali-faisal-portfolio.netlify.app/dissect.html#webpage","url":"https://ali-faisal-portfolio.netlify.app/dissect.html","name":"Dissect | Path Lab — Ali Faisal","description":"Dissect | Path Lab — a local, cautious URL and message review with link anatomy, registrable-domain context, and private-by-default reports.","inLanguage":["en","ar"],"isPartOf":{"@id":"https://ali-faisal-portfolio.netlify.app/#website"}}
+      {"@type":"Person","@id":"https://ali-faisal-portfolio.vercel.app/#person","name":"Ali Faisal","url":"https://ali-faisal-portfolio.vercel.app/"},
+      {"@type":"WebSite","@id":"https://ali-faisal-portfolio.vercel.app/#website","url":"https://ali-faisal-portfolio.vercel.app/","name":"Ali Faisal — Learning Portfolio","inLanguage":["en","ar"]},
+      {"@type":"WebPage","@id":"https://ali-faisal-portfolio.vercel.app/dissect.html#webpage","url":"https://ali-faisal-portfolio.vercel.app/dissect.html","name":"Dissect | Path Lab — Ali Faisal","description":"A local URL and message clue review with a bundled Public Suffix List snapshot and private-by-default reports; not a safety verdict.","inLanguage":["en","ar"],"isPartOf":{"@id":"https://ali-faisal-portfolio.vercel.app/#website"}}
     ]
   }</script>
 </head>
@@ -63,7 +63,7 @@
       <div class="dx-section-title"><div><p class="dx-overline" data-dx="step1">01 / INPUT</p><h2 id="input-heading" data-dx="inputHeading">Paste a message or one or more links</h2></div><span class="dx-local-tag" data-dx="privateTag">LOCAL ONLY</span></div>
       <label for="dx-message" data-dx="messageLabel">Message or URL(s)</label>
       <textarea id="dx-message" dir="auto" maxlength="12000" placeholder="https://account.example.test/sign-in?next=%2Fhome&#10;Or paste the message text here…" data-dx-placeholder="inputPlaceholder" autocomplete="off" spellcheck="false"></textarea>
-      <div class="dx-form-meta"><span data-dx="extractHint">Links are extracted locally (up to 10). They are never clickable here.</span><span id="dx-char-count">0 / 12,000</span></div>
+      <div class="dx-form-meta"><span data-dx="extractHint">Links are extracted locally. If more than 10 are found, only the first 10 are reviewed.</span><span id="dx-char-count">0 / 12,000</span></div>
       <p class="dx-small-note" data-dx="autoHint">Local review runs shortly after you pause typing.</p>
       <label class="dx-check"><input type="checkbox" id="dx-message-analysis"><span data-dx="analyzeMessage">Also check message wording (English/Arabic)</span></label>
       <div class="dx-actions"><button class="dx-primary" id="dx-analyze" type="button" data-dx="analyzeButton">Review locally</button><button class="dx-secondary" id="dx-clear" type="button" data-dx="clearButton">Clear</button><button class="dx-example" id="dx-example" type="button" data-dx="exampleButton">Load reserved example</button></div>
@@ -73,14 +73,14 @@
     <section class="dx-results" id="dx-results" aria-labelledby="results-heading" hidden>
       <div class="dx-section-title"><div><p class="dx-overline" data-dx="step2">02 / OBSERVATIONS</p><h2 id="results-heading" data-dx="resultsHeading">What this limited review noticed</h2></div></div>
       <div id="dx-grade" class="dx-grade" role="status" aria-live="polite"></div>
-      <p class="dx-caveat" data-dx="gradeCaveat">This is a heuristic, not a verdict. Few visible signals do not prove a link or message is safe; concerns do not prove malicious intent.</p>
-      <label class="dx-check dx-sensitive-choice"><input type="checkbox" id="dx-reveal-sensitive"><span data-dx="revealQueryValues">Show values for sensitive-looking query keys for this session</span></label>
-      <p class="dx-sensitive-warning" data-dx="queryValuesWarning">Query values can contain tokens, personal information or private data. They stay in this page and are hidden again when you clear the review.</p>
+      <p class="dx-caveat" data-dx="gradeCaveat">These are uncalibrated heuristic indicators, not a probability or verdict. Few signals do not prove safety; concerns do not prove malicious intent.</p>
+      <label class="dx-check dx-sensitive-choice"><input type="checkbox" id="dx-reveal-query-values"><span data-dx="revealQueryValues">Temporarily reveal all query values on this page</span></label>
+      <p class="dx-sensitive-warning" data-dx="queryValuesWarning">Query values may contain tokens, personal or private data. All values are hidden by default; revealing them is temporary and limited to this page.</p>
       <div id="dx-url-results" class="dx-url-results"></div>
       <section id="dx-message-results" class="dx-observation" hidden></section>
       <details class="dx-report-details">
         <summary data-dx="reportSummary">Private-by-default reports</summary>
-        <p data-dx="reportExplain">Reports omit full input, URL paths and query values by default. Choose the explicit option below only if you intend to include the original text and URLs.</p>
+        <p data-dx="reportExplain">Reports hide the full input, hostname, path, query-key names and values, and fragment by default. Use the explicit option below only if you intend to include the original text and URLs.</p>
         <label class="dx-check dx-sensitive-choice"><input type="checkbox" id="dx-include-full"><span data-dx="includeFull">I explicitly want full input included in copied reports</span></label>
         <p class="dx-sensitive-warning" data-dx="fullWarning">Full text may contain passwords, tokens, personal details or private links. Review before sharing.</p>
         <div class="dx-actions"><button class="dx-secondary" id="dx-copy-text" type="button" data-dx="copyText">Copy text report</button><button class="dx-secondary" id="dx-copy-json" type="button" data-dx="copyJson">Copy JSON report</button></div>
@@ -99,20 +99,20 @@
       <article class="dx-card dx-appcheck">
         <p class="dx-overline" data-dx="appKicker">APP CHECK / PERMISSION FIT</p>
         <h2 data-dx="appTitle">Do permissions fit the app’s stated job?</h2>
-        <p data-dx="appIntro">A lightweight relevance prompt, not an app scanner. Enter a short purpose and the permission names shown by your device or store; nothing is uploaded.</p>
+        <p data-dx="appIntro">A small word-matching prompt, not an app scanner. Enter the stated purpose and permission names; no app package, code, or behavior is inspected.</p>
         <label for="dx-app-purpose" data-dx="purposeLabel">Stated app purpose</label>
         <input id="dx-app-purpose" type="text" maxlength="240" data-dx-placeholder="purposePlaceholder" placeholder="e.g. offline photo editor" autocomplete="off">
         <label for="dx-app-permissions" data-dx="permissionsLabel">Requested permissions</label>
         <textarea id="dx-app-permissions" rows="3" maxlength="1000" data-dx-placeholder="permissionsPlaceholder" placeholder="e.g. camera, microphone, location" autocomplete="off"></textarea>
         <button class="dx-secondary" id="dx-app-review" type="button" data-dx="appReview">Check relevance</button>
         <p id="dx-app-output" class="dx-app-output" role="status" aria-live="polite" data-dx="appDefault">Add details to get a cautious relevance prompt.</p>
-        <p class="dx-small-note" data-dx="appLimit">This cannot inspect code, verify actual behavior, or determine whether an app is malware. Permission names and purpose are not proof.</p>
+        <p class="dx-small-note" data-dx="appLimit">This compares only the words you provide. It cannot inspect an app package or behavior, or determine whether an app is malware; word matches are not proof.</p>
       </article>
     </section>
 
     <aside class="dx-method" aria-label="Method limitations">
       <strong data-dx="limitsTitle">What this page can—and cannot—say</strong>
-      <p data-dx="limitsBody">It parses URL structure with the browser URL API and applies small local heuristics. It does not use a Public Suffix List, so it does not claim an eTLD+1 or reliable registrable-domain boundary. Lookalike hints are not proof of impersonation, ownership, safety or harm. There is no DNS, reputation, certificate, redirect-chain, content, attachment or malware check.</p>
+      <p data-dx="limitsBody">It parses URL structure with the browser URL API and a bundled local Public Suffix List snapshot to identify registrable-domain context; the snapshot may become outdated. Similarity hints are not proof of impersonation, ownership, safety or harm. There is no DNS, reputation, certificate, redirect-chain, content, attachment or malware check.</p>
     </aside>
   </section>
 </main>

@@ -364,15 +364,15 @@ test('mobile path selection is stable and respects reduced motion while bringing
 
 test('all public pages expose distinct primary SEO metadata and the published sitemap endpoints', async ({ page }) => {
   const pages = [
-    ['index.html', 'https://ali-faisal-portfolio.netlify.app/'],
-    ['learning.html', 'https://ali-faisal-portfolio.netlify.app/learning.html'],
-    ['academy.html', 'https://ali-faisal-portfolio.netlify.app/academy.html'],
-    ['glossary.html', 'https://ali-faisal-portfolio.netlify.app/glossary.html'],
-    ['cv.html', 'https://ali-faisal-portfolio.netlify.app/cv.html'],
-    ['roadmap.html', 'https://ali-faisal-portfolio.netlify.app/roadmap.html'],
-    ['path-lab.html', 'https://ali-faisal-portfolio.netlify.app/path-lab.html'],
-    ['dissect.html', 'https://ali-faisal-portfolio.netlify.app/dissect.html'],
-    ['logic-trap.html', 'https://ali-faisal-portfolio.netlify.app/logic-trap.html']
+    ['index.html', 'https://ali-faisal-portfolio.vercel.app/'],
+    ['learning.html', 'https://ali-faisal-portfolio.vercel.app/learning.html'],
+    ['academy.html', 'https://ali-faisal-portfolio.vercel.app/academy.html'],
+    ['glossary.html', 'https://ali-faisal-portfolio.vercel.app/glossary.html'],
+    ['cv.html', 'https://ali-faisal-portfolio.vercel.app/cv.html'],
+    ['roadmap.html', 'https://ali-faisal-portfolio.vercel.app/roadmap.html'],
+    ['path-lab.html', 'https://ali-faisal-portfolio.vercel.app/path-lab.html'],
+    ['dissect.html', 'https://ali-faisal-portfolio.vercel.app/dissect.html'],
+    ['logic-trap.html', 'https://ali-faisal-portfolio.vercel.app/logic-trap.html']
   ];
   const titles = new Set();
   const descriptions = new Set();
@@ -410,7 +410,7 @@ test('all public pages expose distinct primary SEO metadata and the published si
     expect(metadata.ogTitle).toBe(metadata.title);
     expect(metadata.ogDescription).toBe(metadata.description);
     expect(metadata.ogUrl).toBe(canonical);
-    expect(metadata.ogImage).toMatch(/^https:\/\/ali-faisal-portfolio\.netlify\.app\/assets\//);
+    expect(metadata.ogImage).toMatch(/^https:\/\/ali-faisal-portfolio\.vercel\.app\/assets\//);
     expect(metadata.twitterImage).toBe(metadata.ogImage);
     expect(metadata.twitterCard).toBe('summary_large_image');
     expect(metadata.schemas).toHaveLength(1);
@@ -418,7 +418,7 @@ test('all public pages expose distinct primary SEO metadata and the published si
     expect(metadata.schemas[0]['@graph'].some((item) => item.url === canonical)).toBe(true);
     const schemaUrls = metadata.schemas[0]['@graph'].flatMap((item) => [item['@id'], item.url].filter(Boolean));
     expect(schemaUrls.length).toBeGreaterThan(0);
-    expect(schemaUrls.every((url) => url.startsWith('https://ali-faisal-portfolio.netlify.app'))).toBe(true);
+    expect(schemaUrls.every((url) => url.startsWith('https://ali-faisal-portfolio.vercel.app'))).toBe(true);
   }
 
   const [robotsResponse, sitemapResponse] = await Promise.all([
@@ -427,13 +427,20 @@ test('all public pages expose distinct primary SEO metadata and the published si
   ]);
   expect(robotsResponse.status()).toBe(200);
   expect(sitemapResponse.status()).toBe(200);
-  expect(await robotsResponse.text()).toContain('https://ali-faisal-portfolio.netlify.app/sitemap.xml');
+  expect(await robotsResponse.text()).toContain('https://ali-faisal-portfolio.vercel.app/sitemap.xml');
   const sitemap = await sitemapResponse.text();
   for (const [, canonical] of pages) expect(sitemap).toContain(`<loc>${canonical}</loc>`);
 });
 
 test('all public pages remain usable without horizontal overflow at desktop and mobile widths', async ({ page }) => {
   const pages = ['index.html', 'learning.html', 'academy.html', 'glossary.html', 'cv.html', 'roadmap.html', 'path-lab.html', 'dissect.html', 'logic-trap.html'];
+  const pageErrors = [];
+  const failedResponses = [];
+  const localOrigin = new URL(process.env.BASE_URL || 'http://127.0.0.1:4173/').origin;
+  page.on('pageerror', error => pageErrors.push(error.message));
+  page.on('response', response => {
+    if (new URL(response.url()).origin === localOrigin && response.status() >= 400) failedResponses.push(`${response.status()} ${response.url()}`);
+  });
   for (const viewport of [{ width: 1280, height: 900 }, { width: 390, height: 844 }]) {
     await page.setViewportSize(viewport);
     for (const route of pages) {
@@ -446,6 +453,8 @@ test('all public pages remain usable without horizontal overflow at desktop and 
       expect(geometry.documentWidth).toBeLessThanOrEqual(geometry.viewportWidth + 1);
     }
   }
+  expect(pageErrors).toEqual([]);
+  expect(failedResponses).toEqual([]);
 });
 
 
@@ -459,17 +468,20 @@ test('Dissect parses locally, explains URL anatomy, redacts reports, and stays u
     if (new URL(request.url()).origin !== localOrigin) externalRequests.push(request.url());
   });
 
-  await page.locator('#dx-message').fill('https://portal.example.co.uk/login?next=%2Fhome&token=sample-secret https://signin.example.test/a');
+  await page.locator('#dx-message').fill('https://portal.example.co.uk/login?next=%2Fhome&token=sample-secret&campaign=private-campaign#fragment-value https://signin.example.test/a');
   await expect(page.locator('#dx-results')).toBeVisible();
   await expect(page.locator('.dx-url-card')).toHaveCount(2);
   await page.locator('.dx-anatomy').first().locator('summary').click();
   await expect(page.locator('.dx-url-card').first().locator('.dx-parts')).toContainText('example.co.uk');
-  await expect(page.locator('#dx-url-results')).toContainText('[sensitive value hidden]');
+  await expect(page.locator('#dx-url-results')).toContainText('[query value hidden]');
   await expect(page.locator('#dx-url-results')).not.toContainText('sample-secret');
   await expect(page.locator('#dx-url-results a')).toHaveCount(0);
 
-  await page.locator('#dx-reveal-sensitive').check();
+  await page.locator('#dx-reveal-query-values').check();
   await expect(page.locator('#dx-url-results')).toContainText('sample-secret');
+  await expect(page.locator('#dx-url-results')).toContainText('private-campaign');
+  await page.locator('#dx-reveal-query-values').uncheck();
+  await expect(page.locator('#dx-url-results')).not.toContainText('sample-secret');
   await page.locator('.dx-report-details summary').click();
   await page.evaluate(() => {
     window.__copiedReport = '';
@@ -478,8 +490,15 @@ test('Dissect parses locally, explains URL anatomy, redacts reports, and stays u
   await page.locator('#dx-copy-json').click();
   await expect(page.locator('#dx-copy-status')).toContainText('Report copied');
   const copied = await page.evaluate(() => window.__copiedReport);
-  expect(copied).toContain('"schema_version": "1.0"');
+  expect(copied).toContain('"schema_version": "1.1"');
   expect(copied).not.toContain('sample-secret');
+  for (const privatePart of ['portal.example.co.uk', '/login', 'next', 'token', 'private-campaign', 'fragment-value']) expect(copied).not.toContain(privatePart);
+  await page.locator('#dx-include-full').check();
+  await page.locator('#dx-copy-json').click();
+  const fullCopied = await page.evaluate(() => window.__copiedReport);
+  expect(fullCopied).toContain('sample-secret');
+  expect(fullCopied).toContain('portal.example.co.uk');
+  expect(fullCopied).toContain('#fragment-value');
 
   await setLanguage(page, 'ar');
   await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
@@ -488,11 +507,36 @@ test('Dissect parses locally, explains URL anatomy, redacts reports, and stays u
   await page.locator('#dx-trap-check').click();
   await expect(page.locator('#dx-trap-feedback')).toContainText('صحيح');
 
+  await page.locator('#dx-app-purpose').fill('photo editor');
+  await page.locator('#dx-app-permissions').fill('camera');
+  await page.locator('#dx-app-review').click();
+  await page.locator('#dx-trap-answer').selectOption('example.test');
+  await page.locator('#dx-trap-check').click();
   await page.locator('#dx-clear').click();
   await expect(page.locator('#dx-results')).toBeHidden();
-  await expect(page.locator('#dx-reveal-sensitive')).not.toBeChecked();
+  await expect(page.locator('#dx-url-results')).toBeEmpty();
+  await expect(page.locator('#dx-message-results')).toBeEmpty();
+  await expect(page.locator('#dx-grade')).toBeEmpty();
+  await expect(page.locator('#dx-message')).toHaveValue('');
+  await expect(page.locator('#dx-reveal-query-values')).not.toBeChecked();
+  await expect(page.locator('#dx-include-full')).not.toBeChecked();
+  await expect(page.locator('#dx-app-purpose')).toHaveValue('');
+  await expect(page.locator('#dx-app-permissions')).toHaveValue('');
+  await expect(page.locator('#dx-trap-answer')).toHaveValue('');
+  await expect(page.locator('#dx-trap-feedback')).toBeEmpty();
+  await expect(page.locator('#dx-app-output')).toContainText('أدخل التفاصيل');
+  await expect(page.locator('#dx-status')).toBeEmpty();
+  await expect(page.locator('#dx-copy-status')).toBeEmpty();
+  await expect(page.locator('#dx-char-count')).toHaveText('0 / 12,000');
   await page.locator('#dx-message').fill('https://example.test:99999/');
   await expect(page.locator('#dx-grade')).toContainText('غير مكتمل أو غير صالح');
+  const tenLinks = Array.from({length: 10}, (_, index) => `https://host${index}.example.test/`).join(' ');
+  await page.locator('#dx-message').fill(tenLinks);
+  await expect(page.locator('#dx-status')).toBeEmpty();
+  const elevenLinks = Array.from({length: 11}, (_, index) => `https://host${index}.example.test/`).join(' ');
+  await page.locator('#dx-message').fill(elevenLinks);
+  await expect(page.locator('#dx-status')).toContainText('أكثر من 10');
+  await expect(page.locator('.dx-url-card')).toHaveCount(10);
   await page.setViewportSize({ width: 390, height: 844 });
   const geometry = await page.evaluate(() => ({ viewport: document.documentElement.clientWidth, document: document.documentElement.scrollWidth }));
   expect(geometry.document).toBeLessThanOrEqual(geometry.viewport + 1);
@@ -505,28 +549,32 @@ test('Logic Trap simulates weak and protected rules, request races, Inspect, and
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('logic-trap.html');
   page.on('pageerror', error => pageErrors.push(error.message));
-  await expect(page.locator('#store-result')).toContainText('Accepted by the weak model');
+  await expect(page.locator('#store-result')).toContainText('Fictional weak-rule example');
   await page.locator('#store-quantity').fill('-1');
-  await expect(page.locator('#store-result')).toContainText('Accepted by the weak model');
+  await expect(page.locator('#store-result')).toContainText('Fictional weak-rule example');
   await page.locator('input[name="mode"][value="secure"]').check();
   await expect(page.locator('#store-result')).toContainText('quantity must be a whole number greater than zero');
 
   await page.locator('#booking-reset').click();
   await page.locator('#booking-skip').click();
-  await expect(page.locator('#booking-result')).toContainText('blocked');
+  await expect(page.locator('#booking-result')).toContainText('blocks');
   await page.locator('#request-count').selectOption('3');
   await page.locator('#run-requests').click();
-  await expect(page.locator('#atomic-result')).toContainText('One conditional atomic update');
+  await expect(page.locator('#atomic-result')).toContainText('Defensive-rule example');
   await expect(page.locator('#idempotency-result')).toContainText('share key LT-7');
   await page.locator('#inspect-scenario').selectOption('race');
   await expect(page.locator('#inspect-flow li')).toHaveCount(4);
+  await expect(page.locator('#inspect-flow')).toContainText('A real service may combine');
+  await expect(page.locator('.lt-hero-note')).toContainText('no real system is tested or defended');
   await page.locator('#check-challenge').click();
   await expect(page.locator('#challenge-feedback')).toContainText('Choose an answer for all three');
 
   await setLanguage(page, 'ar');
   await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
-  await expect(page.locator('#mode-caption')).toContainText('يعيد النموذج');
+  await expect(page.locator('#mode-caption')).toContainText('قواعد مقترحة');
   await expect(page.locator('#inspect-flow li')).toHaveCount(4);
+  await expect(page.locator('#inspect-flow')).toContainText('قاعدة تصميم للنظر فيها');
+  await expect(page.locator('.lt-hero-note')).toContainText('ولا يجري اختبار نظام حقيقي أو الدفاع عنه');
   const geometry = await page.evaluate(() => ({ viewport: document.documentElement.clientWidth, document: document.documentElement.scrollWidth }));
   expect(geometry.document).toBeLessThanOrEqual(geometry.viewport + 1);
   expect(pageErrors).toEqual([]);

@@ -4,12 +4,17 @@
 
 **مراجعة هذه النسخة: 13 ديسمبر 2026.** قد تحدث الجهات صفحاتها أو تنقل الروابط أو تغير واجهات المنتجات أو تسحب إرشاداتها. راجع المصدر الحالي قبل الاعتماد عليه. رابط القراءة لا يعني اعتماد كل ما في الصفحة.
 
+**NIST SP 800-61 Rev. 3 status checked: 23 December 2026.** This specific publication record was verified against NIST; this date does not imply that every external link below was rechecked.
+
+**تم التحقق من حالة NIST SP 800-61 Rev. 3 في 23 ديسمبر 2026.** روجعت صفحة هذا المنشور لدى NIST تحديدًا؛ ولا يعني ذلك إعادة فحص جميع الروابط الخارجية أدناه.
+
 ## Security, privacy, and risk
 
 - [NIST Cybersecurity Framework (CSF) 2.0](https://www.nist.gov/cyberframework) — high-level cybersecurity risk outcomes and guidance; it does not prescribe one implementation.
 - [NIST CSF 2.0 — official PDF](https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.29.pdf) — includes Govern, Identify, Protect, Detect, Respond, and Recover functions.
 - [NIST Privacy Framework](https://www.nist.gov/privacy-framework) and [Privacy Framework 1.1 PDF](https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf) — privacy risk management, including problems individuals may experience from data processing.
 - [NIST SP 800-30 Rev. 1](https://csrc.nist.gov/pubs/sp/800/30/r1/final) — guidance on risk assessments; not a substitute for a context-specific assessment.
+- [NIST SP 800-61 Rev. 3](https://csrc.nist.gov/pubs/sp/800/61/r3/final) — final incident-response publication, issued April 2025; supersedes Rev. 2. Verified on 23 December 2026.
 - [NIST glossary: Information Security](https://csrc.nist.gov/glossary/term/information_security), [Confidentiality](https://csrc.nist.gov/glossary/term/confidentiality), and [Cybersecurity Risk](https://csrc.nist.gov/glossary/term/cybersecurity_risk) — terminology references whose scope should be stated.
 
 ## Everyday security, accounts, and incident response

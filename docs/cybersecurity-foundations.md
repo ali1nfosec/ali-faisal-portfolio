@@ -38,5 +38,5 @@
 ## مراجع رسمية
 
 - [NIST Cybersecurity Framework 2.0](https://www.nist.gov/cyberframework)
-- [NIST Computer Security Incident Handling Guide](https://csrc.nist.gov/publications/detail/sp/800-61/rev-2/final)
+- [NIST SP 800-61 Rev. 3: Incident Response Recommendations and Considerations for Cybersecurity Risk Management](https://csrc.nist.gov/pubs/sp/800/61/r3/final) — final edition published April 2025; supersedes Rev. 2. Organizational guidance, not a personal account-recovery procedure.
 - [OWASP Security Principles](https://owasp.org/www-project-developer-guide/draft/foundations/security-principles)
