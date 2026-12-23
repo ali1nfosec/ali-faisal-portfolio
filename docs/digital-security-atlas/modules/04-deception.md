@@ -5,9 +5,9 @@
 
 ## Core idea
 
-Phishing is deceptive communication intended to prompt an unsafe action or collect information. It may use urgency, impersonation, familiar branding, or an unexpected request. A sender name and HTTPS padlock do not prove that a message or site is legitimate. Use a separate trusted route: open the official app yourself, type a known address, or contact the organization using details you already trust.
+Social engineering uses trust, urgency, or routine to influence someone into an unsafe action or disclosure. Phishing is one form and can arrive in a message or a call. A displayed sender or caller name does not establish identity. HTTPS protects the connection to the domain you opened; it does not prove that the domain belongs to the organization you intended to reach. Verify an important request through a separate trusted route, such as an official app or contact details you already know.
 
-التصيد رسالة خادعة تدفع إلى إجراء غير آمن أو طلب معلومات. قد تستغل الاستعجال أو انتحال جهة أو شعارًا مألوفًا أو طلبًا مفاجئًا. اسم المرسل ورمز HTTPS لا يثبتان أن الرسالة أو الموقع رسميان. تحقق بقناة منفصلة تعرفها: افتح التطبيق الرسمي بنفسك أو اكتب عنوانًا معروفًا أو اتصل بالجهة عبر بيانات موثوقة لديك.
+تستغل الهندسة الاجتماعية الثقة أو الاستعجال أو العادات للتأثير في شخص ودفعه إلى إجراء غير آمن أو كشف معلومات. والتصيد أحد أشكالها، وقد يأتي في رسالة أو مكالمة. لا يثبت اسم المرسل أو المتصل الظاهر هويته. يحمي HTTPS الاتصال بالنطاق الذي فتحته، لكنه لا يثبت أن النطاق تابع للجهة التي تقصدها. تحقّق من الطلب المهم عبر قناة موثوقة مستقلة، مثل التطبيق الرسمي أو بيانات اتصال تعرفها مسبقًا.
 
 ## Guided practice
 
@@ -27,9 +27,9 @@ Which would you trust more: a familiar logo or a confirmation in an official app
 
 ### How it works / كيف تعمل الفكرة
 
-**العربية:** يعرض الهاتف اسمًا أو رقمًا يختاره المتصل؛ ظهور اسم مألوف لا يثبت من أين جاءت المكالمة. وإذا ألحّ المتصل على إبقائك معه، فلن تتاح لك لحظة هادئة لمقارنة طلبه بما تعرفه. إنهاء المكالمة يقطع هذا الضغط، ثم يمكنك التحقق عبر رقم تعرفه مسبقًا.
+**العربية:** قد يظهر الهاتف اسمًا أو رقمًا يختاره المتصل؛ لذلك لا يكفي الاسم المألوف لإثبات الهوية. وإذا استعجلك المتصل أو طلب إبقاءك على الخط، فأنه المكالمة بدل اتخاذ القرار تحت الضغط. بعد ذلك تحقّق عبر رقم موثوق لديك مسبقًا.
 
-**English:** Your phone displays a name or number supplied by the caller, so a familiar label does not prove who is calling. If the caller keeps you talking, it is harder to pause and check the request on your own. Ending the call breaks that pressure; you can then verify it through a number you already trust.
+**English:** A caller can make a familiar name or number appear on your screen, so the display alone cannot establish who is calling. If the caller rushes you or keeps you on the line, end the call rather than deciding under pressure. Then verify through a number you already trust.
 
 ### Fictional example / مثال افتراضي
 

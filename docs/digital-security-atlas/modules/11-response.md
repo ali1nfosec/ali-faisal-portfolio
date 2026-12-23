@@ -27,9 +27,9 @@ Which steps depend on the provider or local incident team? What could accidental
 
 ### How it works / كيف تعمل الفكرة
 
-**العربية:** تنبيه الدخول غير المألوف علامة تستحق المتابعة، لكنه لا يحدد وحده إن كان الحساب أو الجهاز مخترقًا. تدوين وقت التنبيه وما تغيّر يحفظ وصفًا دقيقًا يمكن أن يساعد صاحب الحساب أو فريق الدعم على فهم التسلسل، من دون إعادة إرسال بيانات خاصة. بعد ذلك، استخدم قناة الاسترداد الرسمية التي تفتحها بنفسك؛ أما حساب المدرسة أو العمل فيتبع مسار الفريق المسؤول.
+**العربية:** تنبيه بتغيير كلمة المرور لم تطلبه يستحق المراجعة، لكنه لا يحدد سبب التغيير ولا يثبت اختراق الهاتف. دوّن وقت التنبيه وما يذكره، من دون تداول تفاصيل خاصة. افتح التطبيق المعروف أو اكتب عنوان الخدمة الرسمي بنفسك بدل استخدام رابط التنبيه. وإذا كان الحساب للمدرسة أو العمل، فاتبع إجراء الفريق المسؤول.
 
-**English:** An unfamiliar sign-in alert is a clue to check, but it does not by itself tell you whether the account or device is compromised. Noting when it appeared and what changed preserves a useful account of events for the owner or support team without spreading private details. Then use a recovery route you open yourself; school and work accounts should follow their responsible team’s process.
+**English:** An alert about a password change you did not request is worth checking, but it does not explain the change or prove that your phone is compromised. Note when it arrived and what it describes without sharing private details. Open the familiar app or enter the provider’s official address yourself instead of using the alert link. For school or work accounts, follow the responsible team’s process.
 
 ### Fictional example / مثال افتراضي
 
@@ -39,15 +39,15 @@ Which steps depend on the provider or local incident team? What could accidental
 
 ### Try it / تطبيق آمن
 
-**العربية:** على ورقة، سجّل اسم الحساب ووقت التنبيه والتغيير الذي لم تطلبه، من دون كتابة كلمة المرور أو رموز التحقق. عند توفر الاتصال، ابدأ من التطبيق أو عنوان الدعم الرسمي المعروف؛ وإذا كان الحساب للمدرسة أو العمل فأبلغ الفريق المسؤول.
+**العربية:** على ورقة، دوّن وقت التنبيه والتغيير الذي يصفه، من دون كتابة كلمة المرور أو رموز التحقق أو تفاصيل خاصة لا تلزم. افتح التطبيق أو قناة الدعم الرسمية بنفسك؛ وإذا كان الحساب للمدرسة أو العمل فأبلغ الفريق المسؤول.
 
-**English:** On paper, note the account, the alert’s time, and the change you did not request; leave out passwords and verification codes. When you have a connection, start from the familiar app or official support address; for a school or work account, notify the responsible team.
+**English:** On paper, note when the alert arrived and what change it describes, without recording passwords, verification codes, or unnecessary private details. Open the official app or support route yourself; for a school or work account, notify the responsible team.
 
 ### Common mix-up / التباس شائع
 
-**العربية:** كل إشعار دخول غريب يثبت أن الهاتف مخترق. قد يدل على محاولة دخول أو تغيير في الحساب، لذا تحقّق من الحساب عبر قناته الرسمية قبل أن تستنتج سببًا.
+**العربية:** من الالتباس اعتبار كل تنبيه دخول غير مألوف دليلًا على اختراق الهاتف. التنبيه سبب للتحقق من الحساب عبر قناته الرسمية، لكنه وحده لا يحدد ما حدث أو سببه.
 
-**English:** Every unfamiliar sign-in alert proves the phone is infected. It may point to an account access attempt or change, so check through the official account route before deciding what caused it.
+**English:** A common mix-up is treating every unfamiliar sign-in alert as proof that a phone is compromised. The alert is a reason to check the account through its official route; by itself, it does not establish what happened or why.
 
 ### Quick check / سؤال سريع
 
@@ -63,9 +63,9 @@ A. Open the alert’s link and enter your password
 B. Note the alert time and open the official app yourself
 C. Delete the alert and reset the phone immediately
 
-**Answer / الإجابة:** B. تدوين الوقت يحفظ تفصيلًا يفيد عند مراجعة ما جرى، وفتح التطبيق بنفسك يوصلك إلى مسار الحساب المعروف من دون الاعتماد على رابط داخل تنبيه مريب. المبدأ هو حفظ المعلومة المفيدة والتحقق عبر قناة تسيطر عليها.
+**Answer / الإجابة:** B. يسجل الوقت تفصيلًا قد يساعد على مراجعة ما جرى، ويفتح التطبيق الرسمي مسارًا معروفًا بدل رابط التنبيه. لا يثبت الوقت وحده سبب التغيير؛ والخطوة التالية هي التحقق عبر القناة الرسمية.
 
-**Feedback:** Noting the time preserves a detail that can help make sense of events, and opening the app yourself takes you to a known account route without relying on a link in a suspicious alert. The principle is to retain useful information and verify through a channel you control.
+**Feedback:** The time may help when reviewing what happened, and opening the official app takes you through a known route rather than the alert link. The time alone does not explain the change; verify through the official channel.
 
 ### Selected reference / المرجع المختار
 

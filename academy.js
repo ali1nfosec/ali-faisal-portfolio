@@ -17,9 +17,9 @@
         investigate: { title: 'Researching threats and evidence', ids: ['01','02','03','04','07','10','11'], why: 'Begin with assets and risk, then consider accounts, deception, and privacy before evaluating information and responding to what it reveals.' }
       },
       lessons: 'lessons', lessonOne: 'lesson', noLessons: 'No lesson matched. Try a broader term or search in Arabic or English.',
-      markRead: 'Mark read', marked: 'Completed', progress: 'lessons marked', clearConfirm: 'Clear all locally saved lesson progress on this device?',
+      markRead: 'Click to mark complete (saved locally in this browser)', marked: 'Completed (saved locally in this browser)', progress: 'lessons marked', clearConfirm: 'Clear all lesson progress saved locally in this browser?',
       step: 'STEP', securityQuestion: 'SECURITY QUESTION', thoughtful: 'thoughtful decisions', decision: 'decision', choose: 'Choose the option that best protects people and respects permission.',
-      feedbackGood: 'Good reasoning', feedbackCaution: 'Reconsider the risk', next: 'Next scenario →', finish: 'Restart the scenarios', finishedTitle: 'Four decisions considered.', finishedText: 'The goal is not a perfect score. It is to explain your assumptions, reduce harm, and know when to pause or ask for help.', correct: 'This is the most responsible next step in the scenario.', tryAgain: 'This option creates avoidable risk. Review the scope, the people affected, and whether a trusted channel exists.',
+      feedbackGood: 'Reasoning feedback · answers are not saved and disappear when you leave or reload this page', feedbackCaution: 'Reasoning feedback · answers are not saved and disappear when you leave or reload this page', next: 'Next scenario →', finish: 'Restart the scenarios', finishedTitle: 'Four decisions considered.', finishedText: 'The goal is not a perfect score. It is to explain your assumptions, reduce harm, and know when to pause or ask for help. Scenario answers are not saved and are lost when you leave or reload this page.', correct: 'This is the most responsible next step in the scenario.', tryAgain: 'This option creates avoidable risk. Review the scope, the people affected, and whether a trusted channel exists.',
       meanings: 'Meaning', why: 'Why it matters', noTerms: 'No term matched. Try a shorter query.'
     },
     ar: {
@@ -37,9 +37,9 @@
         investigate: { title: 'البحث في التهديدات والأدلة', ids: ['01','02','03','04','07','10','11'], why: 'ابدأ بتحديد الأصول والمخاطر، ثم راجع الحسابات وأساليب الخداع والخصوصية قبل تقييم المعلومات والاستجابة لما تكشفه.' }
       },
       lessons: 'دروس', lessonOne: 'درس', noLessons: 'لم نعثر على درس يطابق بحثك. جرّب كلمة أوسع أو ابحث بالعربية أو الإنجليزية.',
-      markRead: 'علّم كمكتمل', marked: 'مكتمل', progress: 'درسًا مكتملًا', clearConfirm: 'هل تريد مسح تقدمك المحفوظ على هذا الجهاز؟',
+      markRead: 'اضغط على الزر بنفسك لتعليم الدرس كمكتمل (يُحفظ محليًا في هذا المتصفح)', marked: 'مكتمل (محفوظ محليًا في هذا المتصفح)', progress: 'درسًا مكتملًا', clearConfirm: 'هل تريد مسح التقدم المحفوظ للدروس محليًا في هذا المتصفح؟',
       step: 'الخطوة', securityQuestion: 'سؤال أمني', thoughtful: 'قرارات مدروسة', decision: 'قرار', choose: 'اختر التصرف الذي يحمي الناس ويحترم حدود الإذن.',
-      feedbackGood: 'تفكير مسؤول', feedbackCaution: 'راجع المخاطر', next: 'السيناريو التالي ←', finish: 'أعد السيناريوهات', finishedTitle: 'أربعة قرارات تستحق التفكير.', finishedText: 'لا يهم أن تحقق درجة كاملة. اشرح افتراضاتك، وقلّل الضرر، واعرف متى تتوقف أو تطلب المساعدة.', correct: 'هذا هو التصرف الأكثر مسؤولية في هذا الموقف.', tryAgain: 'هذا الخيار يخلق مخاطر يمكن تجنبها. راجع النطاق والأشخاص المتأثرين وإمكانية التحقق بقناة موثوقة.',
+      feedbackGood: 'تغذية راجعة للتفكير · لا تُحفظ الإجابات وتختفي عند مغادرة الصفحة أو إعادة تحميلها', feedbackCaution: 'تغذية راجعة للتفكير · لا تُحفظ الإجابات وتختفي عند مغادرة الصفحة أو إعادة تحميلها', next: 'السيناريو التالي ←', finish: 'أعد السيناريوهات', finishedTitle: 'أربعة قرارات تستحق التفكير.', finishedText: 'لا يهم أن تحقق درجة كاملة. اشرح افتراضاتك، وقلّل الضرر، واعرف متى تتوقف أو تطلب المساعدة. لا تُحفظ إجابات السيناريوهات وتُفقد عند مغادرة هذه الصفحة أو إعادة تحميلها.', correct: 'هذا هو التصرف الأكثر مسؤولية في هذا الموقف.', tryAgain: 'هذا الخيار يخلق مخاطر يمكن تجنبها. راجع النطاق والأشخاص المتأثرين وإمكانية التحقق بقناة موثوقة.',
       meanings: 'المعنى', why: 'لماذا يهم', noTerms: 'لم نعثر على مصطلح. جرّب كلمة أقصر.'
     }
   };

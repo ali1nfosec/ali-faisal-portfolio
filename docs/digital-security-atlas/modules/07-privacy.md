@@ -11,7 +11,7 @@ Privacy concerns appropriate collection, use, sharing, retention, and access to 
 
 ## Guided practice
 
-Review the sharing audience and one optional app permission on a device you own. For a fictional public-service form, remove one information field that is not necessary to the stated purpose.
+Choose a photo you may share. If your device offers file details, review them and inspect the visible scene. Do not upload or share the photo for the exercise. If you do not need photos to store locations, turn off the camera’s location permission if that option is available.
 
 ## Reflection
 
@@ -25,27 +25,27 @@ Could information be public yet harmful when combined with other details? What i
 
 ### How it works / كيف تعمل الفكرة
 
-**العربية:** قد يحمل ملف الصورة الأصلي وقت التقاطها أو إحداثيات موقعها، بحسب الجهاز والإعدادات؛ وهذه بيانات تصف الملف لا ما يظهر داخله. إذا وصلت الصورة إلى شخص آخر، فقد تساعده هذه التفاصيل على ربطها بمكان أو وقت حتى لو لم يظهر العنوان في المشهد. حذف البيانات الوصفية لا يزيل العلامات الظاهرة في الصورة، لذا افحص الملف والمشهد كلًّا على حدة.
+**العربية:** قد يتضمن ملف الصورة الأصلي، بحسب الجهاز والإعدادات، وقت التقاطها أو إحداثيات موقعها. تصف هذه التفاصيل الملف لا العناصر الظاهرة فيه، وقد تساعد المتلقي على ربطه بمكان أو وقت. حذف البيانات الوصفية لا يزيل العلامات المرئية؛ افحص الملف والمشهد كلًّا على حدة.
 
-**English:** Depending on the device and its settings, an original photo file may contain the time it was taken or its location coordinates; these describe the file, not just what appears in the image. If someone else receives it, those details may link the photo to a place or time even when no address is visible. Removing metadata does not remove clues shown in the image, so check the file and the scene separately.
+**English:** Depending on the device and its settings, an original photo may include its capture time or location coordinates. These details describe the file rather than the visible scene and may help a recipient link it to a place or time. Removing metadata does not remove visible clues, so assess the file and the scene separately.
 
 ### Fictional example / مثال افتراضي
 
-**العربية:** مثال افتراضي: تلتقط طالبة صورة لواجبها في المنزل وترسل الملف الأصلي إلى مجموعة مدرسية عامة. قد تكشف بيانات الموقع المرفقة بالملف مكان التصوير، حتى إن لم يظهر عنوان المنزل في الصورة.
+**العربية:** مثال افتراضي: تلتقط طالبة صورة لواجبها في المنزل وترسل الملف الأصلي إلى مجموعة مدرسية عامة. إذا احتوى الملف على بيانات موقع، فقد تكشف مكان التصوير؛ وقد تكشف الخلفية قرائن أخرى. لذلك لا تكفي مراجعة بيانات الملف وحدها.
 
-**English:** Fictional example: A student takes a photo of her homework at home and sends the original file to a public school group. Location metadata attached to the file could reveal where it was taken, even if the home address is not visible in the image.
+**English:** Fictional example: A student takes a photo of her homework at home and sends the original file to a public school group. If the file contains location data, it could reveal where it was taken; the background may provide other clues. Checking file details alone is not enough.
 
 ### Try it / تطبيق آمن
 
-**العربية:** اختر صورة واحدة قبل مشاركتها، وافتح معلوماتها أو تفاصيلها إن كان هاتفك يعرضها، ثم افحص ما يظهر في المشهد أيضًا. إذا لم تكن هناك حاجة لحفظ موقع الصور، أوقف إذن الموقع للكاميرا من إعدادات الهاتف.
+**العربية:** اختر صورة تفكر في مشاركتها وافحص معلوماتها إن كان هاتفك يعرضها، ثم ابحث عن قرائن مكان في المشهد. لا ترفع الصورة أو تشاركها لهذا التمرين. إذا لم تكن بحاجة إلى حفظ موقع الصور، فأوقف إذن الكاميرا بالوصول إلى الموقع إن كان هذا الخيار متاحًا.
 
-**English:** Choose one photo before sharing it. Open its info or details if your phone offers that view, and check what is visible in the image too. If you do not need photos to store locations, turn off the camera’s location permission in your phone settings.
+**English:** Choose a photo you may share and check its details if your phone offers that view, then look for location clues in the scene. Do not upload or share the photo for this exercise. If you do not need photos to store locations, turn off the camera’s location permission if available.
 
 ### Common mix-up / التباس شائع
 
-**العربية:** من الشائع الاعتقاد أن الصورة لا تكشف موقعًا ما دام العنوان غير ظاهر. قد تحمل بيانات الملف موقع التصوير أو وقته، وقد تكشف تفاصيل المشهد نفسها المكان أيضًا.
+**العربية:** غياب العنوان الظاهر لا يحسم ما تكشفه الصورة. قد يتضمن بعض الملفات بيانات وقت أو موقع، وقد تكشف تفاصيل المشهد المكان أيضًا؛ ويتوقف ذلك على الملف والجهاز والإعدادات.
 
-**English:** A common assumption is that a photo reveals no location if the address is not visible. The file may contain the place or time it was taken, and details in the scene can also identify a location.
+**English:** The absence of a visible address does not settle what a photo reveals. Some files may include time or location data, and details in the scene may also identify a place; what is present depends on the file, device, and settings.
 
 ### Quick check / سؤال سريع
 

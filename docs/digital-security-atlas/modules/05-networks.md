@@ -5,9 +5,9 @@
 
 ## Core idea
 
-DNS returns records associated with names. IP provides addressing and packet delivery, not guaranteed application success. TCP offers a reliable ordered byte stream; UDP sends datagrams without TCP’s built-in delivery guarantees. These are different layers and trade-offs. A home router commonly connects local devices to an internet provider; its interfaces, supported features, and update process vary by model.
+DNS returns records associated with names, and a resolver may answer from a valid cache or query a name server. IP addressing and packet delivery help data reach a destination, but do not guarantee application success. TCP provides a reliable, ordered byte stream; UDP sends datagrams without TCP’s built-in delivery guarantees, though an application or higher-level protocol can add its own mechanisms. TLS can protect a connection and authenticate a server for a domain when certificate validation succeeds; HTTPS is HTTP used over TLS. Neither transport success nor encryption establishes that the application’s response or content is correct. A home router commonly connects local devices to an internet provider; features and update processes vary by model.
 
-يعيد DNS سجلات مرتبطة بالأسماء. ويوفر IP عنونة ونقلًا للرزم، لكنه لا يضمن نجاح التطبيق. يقدم TCP تدفق بايتات مرتبًا وموثوقًا، بينما يرسل UDP رزمًا دون ضمانات TCP نفسها. هذه طبقات ومفاضلات مختلفة. ويربط راوتر المنزل الأجهزة بمزود الإنترنت عادةً؛ وتختلف واجهاته وخصائصه وتحديثاته حسب الطراز.
+يعيد DNS سجلات مرتبطة بالأسماء، وقد يجيب المحلّل من ذاكرة مؤقتة ما زال سجلها صالحًا أو يستعلم من خادم أسماء. تساعد عنونة IP ونقل الرزم البيانات على بلوغ وجهة، لكنهما لا يضمنان نجاح التطبيق. يقدم TCP تدفق بايتات مرتبًا وموثوقًا؛ ويرسل UDP مخططات بيانات من دون ضمانات التسليم المدمجة في TCP، مع إمكان إضافة آليات في التطبيق أو بروتوكول أعلى. يستطيع TLS حماية الاتصال ومصادقة الخادم للنطاق عند نجاح التحقق من الشهادة؛ ويستخدم HTTPS بروتوكول HTTP فوق TLS. لا يثبت نجاح النقل أو التشفير أن استجابة التطبيق أو محتواه صحيح. ويربط راوتر المنزل عادةً الأجهزة بمزود الإنترنت؛ وتختلف خصائصه وتحديثاته حسب الطراز.
 
 ## Guided practice
 
@@ -27,27 +27,27 @@ What does “reliable delivery” mean at the transport layer, and what does it 
 
 ### How it works / كيف تعمل الفكرة
 
-**العربية:** قد يجد محلّل DNS سجل الاسم في ذاكرته المؤقتة، فلا يحتاج إلى طلبه مجددًا من خادم أسماء بعيد. يحتفظ بالسجل للمدة المحددة في بياناته؛ وبعد انتهائها قد يستعلم عنه من جديد. هذا يسرّع العثور على العنوان ويخفف الطلبات، لكنه لا يخزّن صفحة الموقع نفسها.
+**العربية:** قد يجيب محلّل DNS من الذاكرة المؤقتة ما دام السجل المرتبط بالاسم صالحًا؛ وإلا فقد يحتاج إلى الاستعلام من خادم أسماء. قد يختصر التخزين المؤقت استعلامًا، لكنه لا يحفظ صفحة الموقع ولا يضمن توافر الخدمة.
 
-**English:** A DNS resolver may find a name record in its cache, so it does not need to ask a remote name server again. It keeps the record for the period specified in its data; after that, it may look it up again. This speeds up address lookup and reduces queries, but it does not store the website itself.
+**English:** A DNS resolver may answer from cache while the relevant record remains valid; otherwise, it may need to query a name server. Caching can avoid a lookup, but does not store the website page or guarantee that the service is available.
 
 ### Fictional example / مثال افتراضي
 
-**العربية:** مثال افتراضي: يفتح طالب بوابة المدرسة على هاتفه، ثم يعود إليها بعد دقائق. إذا بقي سجل عنوانها في ذاكرة محلّل DNS، فقد يُعثر على العنوان من الذاكرة بدل إجراء الاستعلام من جديد.
+**العربية:** مثال افتراضي: يفتح طالب بوابة المدرسة على هاتفه، ثم يعود إليها بعد دقائق. إذا كان المحلّل الذي يستخدمه ما يزال يحتفظ بسجل عنوان صالح، فقد يجيب من الذاكرة بدل طلب السجل من خادم أسماء. هذا لا يعني أن صفحة البوابة محفوظة على الهاتف أو أن الاتصال بالخدمة غير مطلوب.
 
-**English:** Fictional example: A student opens the school portal on a phone, then returns to it a few minutes later. If the DNS resolver still has the address record cached, it may retrieve the address from memory instead of making the lookup again.
+**English:** Fictional example: A student opens the school portal on a phone, then returns a few minutes later. If the resolver in use still has a valid address record, it may answer from cache instead of asking a name server. This does not mean the portal page is stored on the phone or that a connection to the service is unnecessary.
 
 ### Try it / تطبيق آمن
 
-**العربية:** تدرّب ذهنيًا على مسار فتح موقع: اسم النطاق ← محلّل DNS (قد يجيب من الذاكرة المؤقتة) ← عنوان IP ← طلب التطبيق. حدّد أين يمكن للذاكرة أن تختصر استعلامًا، وأين يبدأ طلب صفحة الموقع.
+**العربية:** تتبّع ذهنيًا زيارة موقع: اسم النطاق ← محلّل DNS (وقد يجيب من الذاكرة المؤقتة) ← عنوان IP ← اتصال التطبيق بالخدمة وطلبه. حدّد ما يجيب عن سؤال «أين الخدمة؟» وما ينقل طلب التطبيق. لا تستنتج من هذا المسار أن سجلًا بعينه مخزّن فعليًا في جهازك.
 
-**English:** Mentally trace a website visit: domain name ← DNS resolver (which may answer from its cache) ← IP address ← application request. Identify where the cache can avoid a lookup and where the request for the webpage begins.
+**English:** Mentally trace a website visit: domain name → DNS resolver (which may answer from cache) → IP address → the application’s connection and request. Identify which step answers “where is the service?” and which carries the application’s request. This model does not establish that a particular record is actually cached on your device.
 
 ### Common mix-up / التباس شائع
 
-**العربية:** قد يُظن أن ذاكرة DNS تحفظ الموقع لفتحه دون اتصال. هي تحفظ سجلات أسماء وعناوين مؤقتًا؛ أما جلب محتوى الموقع فيأتي عبر اتصال التطبيق بالخادم.
+**العربية:** قد تختصر ذاكرة DNS البحث عن سجل الاسم، لكنها لا تحفظ صفحة الموقع. كذلك تعني موثوقية TCP ترتيب تدفق البيانات وتسليمها وفق آليته، ولا تثبت توافر الخدمة أو فهم التطبيق للطلب أو صحة النتيجة. أما UDP فلا يتضمن ضمانات تسليم TCP نفسها، وقد تضيف الطبقات الأعلى آليات أخرى.
 
-**English:** A common misconception is that the DNS cache saves a website for offline use. It temporarily stores name records, while the application fetches the site's content through a connection to the server.
+**English:** DNS caching can avoid another lookup for a name record, but it does not store the webpage. TCP’s reliability concerns delivery and ordering of its byte stream; it does not prove that a service is available, that an application understood a request, or that the result is correct. UDP lacks TCP’s built-in delivery guarantees, though higher layers may add mechanisms of their own.
 
 ### Quick check / سؤال سريع
 
@@ -63,9 +63,9 @@ A. The resolver answers with the saved record without a new query to a remote na
 B. The router sends the entire webpage from its cache.
 C. DNS creates a new IP address every time the site opens.
 
-**Answer / الإجابة:** A. الإجابة الأولى هي الأنسب: يستطيع المحلّل استخدام سجل DNS المخزّن ما دام صالحًا، فيقل زمن الاستعلام والطلبات إلى خوادم الأسماء. بعد ذلك يظل التطبيق بحاجة إلى الاتصال بعنوان IP لجلب محتوى البوابة.
+**Answer / الإجابة:** A. يستطيع المحلّل استخدام السجل المخزّن ما دام صالحًا، بدل طلبه مجددًا من خادم أسماء. بعد ذلك يظل على التطبيق الاتصال بالخدمة عبر عنوان الشبكة لجلب المحتوى؛ فذاكرة DNS لا تخزّن الصفحة.
 
-**Feedback:** The first answer is best: while the cached DNS record is valid, the resolver can use it, reducing lookup time and queries to name servers. The application still needs to connect to the IP address to fetch the portal's content.
+**Feedback:** The resolver can use the cached record while it remains valid instead of asking a name server again. The application still needs to connect to the service at its network address to fetch the content; DNS caching does not store the page.
 
 ### Selected reference / المرجع المختار
 

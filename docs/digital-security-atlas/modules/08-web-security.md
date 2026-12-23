@@ -15,7 +15,7 @@ For a fictional appointment app, identify where the server should enforce owners
 
 ## Reflection
 
-What is the difference between an observation, a confirmed weakness in an authorized environment, and a demonstrated impact?
+How do you separate what you observed, what an authorized validation established, the impact supported by evidence, and remediation proposed or verified?
 
 ## References
 

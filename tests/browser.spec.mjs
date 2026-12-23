@@ -80,7 +80,7 @@ test('each scenario can be answered, changed, translated, and scored exactly onc
       await expect(page.locator('.scenario-title')).toContainText(scenarioTitles[otherLanguage][scenario]);
       await expect(page.locator('.scenario-option').nth(wrong)).toHaveAttribute('aria-pressed', 'true');
       await expect(page.locator('.scenario-feedback')).toBeVisible();
-      await expect(page.locator('.scenario-feedback strong')).toHaveText(otherLanguage === 'ar' ? 'راجع المخاطر' : 'Reconsider the risk');
+      await expect(page.locator('.scenario-feedback strong')).toHaveText(otherLanguage === 'ar' ? 'تغذية راجعة للتفكير · لا تُحفظ الإجابات وتختفي عند مغادرة الصفحة أو إعادة تحميلها' : 'Reasoning feedback · answers are not saved and disappear when you leave or reload this page');
       await expect(page.locator('.scenario-feedback span')).toContainText(otherLanguage === 'ar' ? 'هذا الخيار يخلق مخاطر يمكن تجنبها.' : 'This option creates avoidable risk.');
       await expect(page.locator('.scenario-next')).toBeVisible();
 
@@ -95,7 +95,7 @@ test('each scenario can be answered, changed, translated, and scored exactly onc
       await expect(page.locator('#lab-score')).toContainText(String(scenario + 1));
       await setLanguage(page, language);
       await expect(page.locator('.scenario-feedback')).toBeVisible();
-      await expect(page.locator('.scenario-feedback strong')).toHaveText(language === 'ar' ? 'تفكير مسؤول' : 'Good reasoning');
+      await expect(page.locator('.scenario-feedback strong')).toHaveText(language === 'ar' ? 'تغذية راجعة للتفكير · لا تُحفظ الإجابات وتختفي عند مغادرة الصفحة أو إعادة تحميلها' : 'Reasoning feedback · answers are not saved and disappear when you leave or reload this page');
       await expect(page.locator('.scenario-feedback span')).toContainText(language === 'ar' ? 'هذا هو التصرف الأكثر مسؤولية' : 'This is the most responsible next step');
       await expect(page.locator('.scenario-next')).toBeVisible();
       await expect(page.locator('.scenario-option').nth(correct)).toHaveAttribute('aria-pressed', 'true');

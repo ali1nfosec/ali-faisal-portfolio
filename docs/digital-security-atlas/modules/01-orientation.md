@@ -25,21 +25,21 @@ What would be lost if the service were unavailable for a day? Which people or pr
 
 ### How it works / كيف تعمل الفكرة
 
-**العربية:** أمن المعلومات يهتم بحماية المعلومة سواء كانت في هاتف أو على ورق، بينما يركز الأمن السيبراني على الأنظمة والنشاط في البيئة الرقمية؛ ويتداخل المجالان عمليًا. إذا اطّلع شخص غير مخوّل على سجل، أو غُيّرت بياناته، أو تعذّر الوصول إليه عند الحاجة، فقد تضررت الحماية بطرق مختلفة. لذلك تُفهم الحماية عبر السرية والسلامة والتوافر، لا عبر منع الاطلاع وحده.
+**العربية:** قد تكون المعلومة على هاتف أو ورق، بينما يركز الأمن السيبراني على الأنظمة والنشاط الرقمي؛ ويتداخل المجالان. لفهم الحماية، اسأل: هل اطّلع على السجل شخص غير مخوّل؟ هل تغيّرت بياناته؟ وهل يستطيع المخوّلون الوصول إليه عند الحاجة؟ تشير هذه الأسئلة إلى السرية وسلامة المعلومات والتوافر.
 
-**English:** Information security protects information whether it is on a phone or on paper, while cybersecurity focuses on systems and activity in digital settings; in practice, the two overlap. If an unauthorized person sees a record, its details are changed, or it cannot be reached when needed, protection has failed in different ways. That is why security is understood through confidentiality, integrity, and availability—not secrecy alone.
+**English:** Information may be on a phone or on paper, while cybersecurity focuses on systems and activity in digital settings; the fields overlap. To make protection concrete, ask whether an unauthorized person saw the record, whether its details changed, and whether authorized people can reach it when needed. These questions point to confidentiality, integrity, and availability.
 
 ### Fictional example / مثال افتراضي
 
-**العربية:** مثال افتراضي: متجر صغير يسجل طلبات الزبائن في دفتر وهاتف يستخدمه أكثر من موظف. حصر الاطلاع بالمعنيين يحمي الخصوصية، ومراجعة الطلب قبل تسجيله تقلل أخطاء البيانات، ووضوح طريقة العثور على السجل يساعد على توافره وقت الحاجة.
+**العربية:** مثال افتراضي: يسجل متجر صغير طلبات الزبائن في دفتر وهاتف مشترك. قصر الاطلاع على من يحتاج إلى السجلات يساعد على حماية الخصوصية، ومراجعة تفاصيل الطلب قبل تسجيله تساعد على تقليل أخطاء البيانات، ومعرفة العاملين أين يجدون السجل تساعد على الوصول إليه عند الحاجة. هذا يوضح أسئلة الحماية، ولا يثبت كفاية هذه الإجراءات.
 
-**English:** Fictional example: A small shop records customer orders in a notebook and on a phone shared by several staff members. Limiting access to the people who need it protects privacy, checking each order before recording it reduces data errors, and a clear way to find the record helps keep it available when needed.
+**English:** Fictional example: A small shop records customer orders in a notebook and on a shared phone. Restricting access to people who need the records can help protect privacy; checking an order before recording it can reduce data errors; and making the record easy for staff to find can help keep it available. The example illustrates questions to ask; it does not establish that these steps are sufficient.
 
 ### Try it / تطبيق آمن
 
-**العربية:** من دون فتح رابط أو تثبيت شيء، اختر معلومة اعتيادية تعرفها عن موعد أو طلب، ثم فكّر: من يحتاج إلى رؤيتها؟ ما التغيير الذي يجعلها غير صحيحة؟ وكيف تتصرف إن لم تستطع الوصول إليها؟ هذه الأسئلة الثلاثة تربط السرية والسلامة والتوافر بموقف ملموس.
+**العربية:** من دون فتح رابط أو تثبيت شيء، فكّر في تفصيل غير حساس تعرفه عن موعد أو طلب. اسأل من يحتاج إلى الاطلاع عليه، وما التغيير الذي يجعله غير صحيح، وكيف تتصرف إذا تعذر الوصول إليه. لا تكتب التفصيل نفسه؛ ركّز على صلته بالسرية وسلامة المعلومات والتوافر.
 
-**English:** Without opening a link or installing anything, think of an everyday appointment or order detail you know. Ask yourself: who needs to see it, what change would make it wrong, and what would you do if you could not access it? These questions connect confidentiality, integrity, and availability to a concrete situation.
+**English:** Without opening a link or installing anything, think of a non-sensitive appointment or order detail you already know. Ask who needs to see it, what change would make it inaccurate, and what you would do if you could not access it. Do not write down the detail; focus on how it relates to confidentiality, integrity, and availability.
 
 ### Common mix-up / التباس شائع
 

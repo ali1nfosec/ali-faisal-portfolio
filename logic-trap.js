@@ -1,35 +1,35 @@
 const copy = {
   en: {
-    modeWeak: 'This fictional weak-rule example accepts browser-supplied values as an illustration of a design flaw.',
-    modeSecure: 'This defensive example applies proposed rules to fictional local values; no server check runs.',
-    storeWeakTitle: 'Weak-rule example', storeSecureTitle: 'Defensive-rule example',
+    modeWeak: 'This fictional weak-rule scenario illustrates a design flaw by treating browser-supplied values as trusted; it changes no real system.',
+    modeSecure: 'This local simulation illustrates how proposed defensive rules could treat fictional values; no server-side check or real system rule runs.',
+    storeWeakTitle: 'Illustrative weak-rule scenario', storeSecureTitle: 'Illustrative defensive-rule scenario',
     accepted: 'Example outcome: accepted', rejected: 'Example outcome: rejected',
-    weakStore: (qty, price, subtotal, discount, total, claim, coupon) => `Fictional weak-rule example locally accepts quantity ${qty} and the client-supplied unit price ${money(price)}. Example subtotal ${money(subtotal)}; example coupon discount ${money(discount)}; locally simulated total ${money(total)}. ${claim} ${coupon}`,
-    secureStoreInvalidQty: 'Illustrative defensive-rule example rejects this fictional value locally: quantity must be a whole number greater than zero.',
-    secureStoreOver: (qty, stock) => `Illustrative defensive-rule example rejects ${qty} units against fictional browser-local inventory of ${stock}.`,
-    secureStore: (qty, price, subtotal, discount, total, claim, coupon) => `Fictional defensive-rule example locally accepts ${qty} × ${money(price)}. Example subtotal ${money(subtotal)}; example coupon discount ${money(discount)}; locally simulated total ${money(total)}. ${claim} ${coupon}`,
+    weakStore: (qty, price, subtotal, discount, total, claim, coupon) => `Fictional weak-rule example (local simulation): it accepts quantity ${qty} and the client-supplied unit price ${money(price)}. Example subtotal ${money(subtotal)}; example coupon discount ${money(discount)}; simulated total ${money(total)}. ${claim} ${coupon}`,
+    secureStoreInvalidQty: 'The local illustration marks this fictional value as rejected: quantity must be a whole number greater than zero.',
+    secureStoreOver: (qty, stock) => `The local illustration marks ${qty} units as rejected against fictional browser-local inventory of ${stock}.`,
+    secureStore: (qty, price, subtotal, discount, total, claim, coupon) => `In this local illustration, ${qty} × ${money(price)} passes the fictional defensive rules. Example subtotal ${money(subtotal)}; example coupon discount ${money(discount)}; simulated total ${money(total)}. ${claim} ${coupon}`,
     clientClaims: 'The fictional client claims customer pricing.', serverGuest: 'In this local example, the fictional account is a guest, so the customer-only price is not used.', serverRegular: 'In this local example, the fictional account is a guest; the regular example price applies.',
-    noCoupon: 'No coupon discount appears in this example.', weakCoupon: 'The fictional weak-rule example applies SAVE10 without checking its conditions.', couponEligible: 'Example rule conditions pass (at least 2 units and a $40 example subtotal).', couponNotEligible: 'Example rule rejects SAVE10: it requires at least 2 units and a $40 example subtotal.',
+    noCoupon: 'No coupon discount appears in this example.', weakCoupon: 'The fictional weak-rule example gives a SAVE10 discount without checking its conditions.', couponEligible: 'Example rule conditions pass (at least 2 units and a $40 example subtotal).', couponNotEligible: 'The fictional example treats SAVE10 as ineligible: it requires at least 2 units and a $40 example subtotal.',
     bookingAt: (step) => `Current step: ${['Not started', 'Details complete', 'Time selected', 'Confirmed'][step]}.`,
     stepNames: ['Details', 'Choose time', 'Confirm'],
     stepAccepted: (step) => `The local example accepts step ${step}; its fictional booking value is now “${['', 'Details complete', 'Time selected', 'Confirmed'][step]}”.`,
-    stepBlocked: (step, current) => `The defensive-rule example blocks step ${step}: its fictional booking value is ${current}. Only the next step (${current + 1}) is allowed by this model.`,
+    stepBlocked: (step, current) => `The local simulation blocks step ${step}: its fictional booking value is ${current}. This example allows only the next step (${current + 1}).`,
     stepJump: (step) => `Fictional weak-rule example accepts step ${step} locally without checking earlier steps.`,
     stepRepeated: (step) => `The fictional weak-rule example locally moved its simulated state back to step ${step}.`,
     stepRewind: (step) => `Fictional weak-rule example accepts a local rewind to step ${step}; it does not enforce a one-way workflow.`,
     bookingReset: 'The fictional booking example was reset to the beginning.',
     concurrencyWeak: (n) => `Weak-rule thought experiment: if ${n} requests read one stale unit before updates, the model illustrates up to ${n} claims and coupon uses. No concurrent requests run here.`,
-    concurrencyProtected: (n) => `Defensive-rule illustration: a real conditional stock update could allow one claim and reject ${Math.max(0,n-1)} others. This page performs no transaction; its coupon outcome is example data.`,
+    concurrencyProtected: (n) => `Defensive-rule concept: a real conditional stock update could allow one claim and reject ${Math.max(0,n-1)} others. This page only illustrates that outcome with fictional values; no transaction runs here.`,
     atomicWeak: (n) => `Weak-rule thought experiment: up to ${n} hypothetical requests pass the same stale one-unit check; this illustrates how a real design could over-claim stock.`,
-    atomicSecure: (n) => `Defensive-rule example: one conditional atomic update could reserve the only unit and reject ${Math.max(0,n-1)} others in a real service. No database update runs here.`,
+    atomicSecure: (n) => `Defensive-rule example (conceptual only): a real conditional atomic update could reserve the only unit and reject ${Math.max(0,n-1)} others. This page illustrates the hypothetical outcome; no database update runs here.`,
     idemWeak: (n) => `${n} deliveries treated as separate operations in the weak model; no stable retry key is enforced.`,
-    idemSecure: (n) => `Illustration: ${n} hypothetical deliveries share key LT-7; a real idempotency store could apply one operation and return its saved result for ${Math.max(0,n-1)} retries. No requests are sent here.`,
+    idemSecure: (n) => `Idempotency concept: ${n} hypothetical deliveries share key LT-7; a real idempotency store could process one operation and return its saved result for ${Math.max(0,n-1)} retries. This page sends no requests and stores no results.`,
     timelineEmpty: 'Run the simulation to create a request timeline.',
-    timelineAtomicPass: (i) => `Example · request ${i}: a conditional stock update could reserve one unit in a real implementation.`,
-    timelineAtomicFail: (i) => `Example · request ${i}: a real conditional update could reject this claim if no unit remained.`,
+    timelineAtomicPass: (i) => `Illustration · request ${i}: a conditional stock update could reserve one unit in a real implementation; nothing is updated here.`,
+    timelineAtomicFail: (i) => `Illustration · request ${i}: a real conditional update could reject this claim if no unit remained; no request runs here.`,
     timelineAtomicRace: (i) => `Thought experiment · request ${i}: if it read stale stock = 1 before a write, a duplicate claim could be possible.`,
-    timelineIdemFirst: 'Example · key LT-7: a real idempotency store could save one operation result and apply its side effect once.',
-    timelineIdemReplay: (i) => `Example · retry ${i} (key LT-7): a real idempotency store could return a saved response without repeating the side effect.`,
+    timelineIdemFirst: 'Illustration · key LT-7: a real idempotency store could save one operation result and apply its side effect once; this page stores nothing.',
+    timelineIdemReplay: (i) => `Illustration · retry ${i} (key LT-7): a real idempotency store could return a saved response without repeating the side effect; this page stores nothing.`,
     timelineIdemWeak: (i) => `Weak · request ${i}: no retry key; treated as another operation and coupon use.`,
     inspect: {
       store: [['Client input', (v) => `Fictional local values: quantity ${v.qty}; claimed unit price ${money(v.clientPrice)}; coupon “${v.coupon || '—'}”.`], ['Trusted-state assumption', 'The weak example assumes the submitted price, quantity, stock, customer status, and coupon eligibility are trustworthy.'], ['Flaw', 'A caller can change request data; client-calculated totals do not prove inventory, identity, or discount eligibility.'], ['Design rule for a real service', 'A real service should recompute price and total from trusted records, check stock and identity, and verify coupon conditions on its server.']],
@@ -42,56 +42,56 @@ const copy = {
     challenge: {
       store: {
         ui: ['Not sufficient. Hiding a field can improve usability, but it does not validate a request sent directly to the server.', 'Keep it as a usability measure only; apply the server-side validation rule as well.'],
-        server: ['Best fit. The server can verify quantity, inventory, identity, authoritative price, and coupon conditions before calculating the total.', 'Rule applied: validate positive integer quantity and stock; derive price from trusted state; check identity and coupon eligibility; calculate the total server-side.'],
-        trust: ['Unsafe. A displayed total is controlled by the client and is not evidence of the amount owed.', 'Rule applied instead: calculate the payable amount from trusted server-side price and eligibility records.']
+        server: ['Best fit. The server can verify quantity, inventory, identity, authoritative price, and coupon conditions before calculating the total.', 'Suggested design rule: validate positive integer quantity and stock; derive price from trusted state; check identity and coupon eligibility; calculate the total server-side.'],
+        trust: ['Unsafe. A displayed total is controlled by the client and is not evidence of the amount owed.', 'Suggested design rule instead: calculate the payable amount from trusted server-side price and eligibility records.']
       },
       booking: {
-        ui: ['Not sufficient alone. A disabled button is a client-side convenience that can be bypassed.', 'Rule applied instead: validate the booking’s current state and allow only its next transition.'],
-        server: ['Best fit. A server-side state machine can reject skipped or repeated transitions regardless of the interface.', 'Rule applied: load current booking state and accept only the allowed next transition.'],
-        trust: ['Unsafe. A client-supplied step number does not establish that required earlier steps occurred.', 'Rule applied instead: derive workflow progress from trusted booking state.']
+        ui: ['Not sufficient alone. A disabled button is a client-side convenience that can be bypassed.', 'Suggested design rule instead: validate the booking’s current state and allow only its next transition.'],
+        server: ['Best fit. A server-side state machine can reject skipped or repeated transitions regardless of the interface.', 'Suggested design rule: load current booking state and accept only the allowed next transition.'],
+        trust: ['Unsafe. A client-supplied step number does not establish that required earlier steps occurred.', 'Suggested design rule instead: derive workflow progress from trusted booking state.']
       },
       race: {
-        delay: ['Not a guarantee. Timing changes do not make a shared stock check atomic.', 'Rule applied instead: update stock conditionally and atomically; use a stable retry key for repeated delivery.'],
-        'atomic-idem': ['Best fit. Atomicity arbitrates distinct requests for one unit; idempotency prevents the same operation’s retry from applying twice.', 'Rules applied: conditional atomic stock update plus a stable idempotency key for retries.'],
-        'idem-only': ['Incomplete. Idempotency deduplicates the same key, but distinct keys still represent separate requests and can race for stock.', 'Rule applied instead: combine idempotency for retries with a conditional atomic stock update.']
+        delay: ['Not a guarantee. Timing changes do not make a shared stock check atomic.', 'Suggested design rule instead: update stock conditionally and atomically; use a stable retry key for repeated delivery.'],
+        'atomic-idem': ['Best fit. Atomicity arbitrates distinct requests for one unit; idempotency prevents the same operation’s retry from applying twice.', 'Suggested design concepts: conditional atomic stock update plus a stable idempotency key for retries.'],
+        'idem-only': ['Incomplete. Idempotency deduplicates the same key, but distinct keys still represent separate requests and can race for stock.', 'Suggested design rule instead: combine idempotency for retries with a conditional atomic stock update.']
       }
     },
     challengeResult: (correct, total) => `${correct} of ${total} strongest control choices. Each rationale and applicable rule is shown below.`,
-    selected: 'Your choice', applied: 'Illustrative rule',
+    selected: 'Your choice', applied: 'Suggested design rule',
     noAnswers: 'No answers selected.',
     bookingState: ['Not started', 'Details complete', 'Time selected', 'Confirmed']
   },
   ar: {
-    modeWeak: 'يعرض هذا المثال الخيالي قاعدة ضعيفة تقبل قيم المتصفح لتوضيح خلل في التصميم.',
-    modeSecure: 'يطبق هذا المثال الدفاعي قواعد مقترحة على قيم محلية خيالية؛ ولا يجري تحقق على خادم.',
-    storeWeakTitle: 'مثال على قاعدة ضعيفة', storeSecureTitle: 'مثال على قاعدة دفاعية',
+    modeWeak: 'يوضح هذا السيناريو الخيالي خللًا في التصميم إذ يعامل قيم المتصفح كأنها موثوقة؛ ولا يغيّر أي نظام حقيقي.',
+    modeSecure: 'توضح هذه المحاكاة المحلية قواعد مقترحة للدفاع عن نظام حقيقي عند تطبيقها، من خلال قيم خيالية فقط؛ ولا يجري تحقق على خادم أو تطبيق فعلي للقواعد.',
+    storeWeakTitle: 'سيناريو توضيحي لقاعدة ضعيفة', storeSecureTitle: 'سيناريو توضيحي لقاعدة دفاعية',
     accepted: 'نتيجة المثال: مقبول', rejected: 'نتيجة المثال: مرفوض',
-    weakStore: (qty, price, subtotal, discount, total, claim, coupon) => `يقبل المثال الخيالي المحلي للقاعدة الضعيفة الكمية ${qty} وسعر الوحدة المرسل من العميل ${money(price)}. الإجمالي الفرعي في المثال ${money(subtotal)}؛ وخصم القسيمة ${money(discount)}؛ والإجمالي المحاكى محليًا ${money(total)}. ${claim} ${coupon}`,
-    secureStoreInvalidQty: 'يرفض المثال التوضيحي للقاعدة الدفاعية هذه القيمة الخيالية محليًا: يجب أن تكون الكمية عددًا صحيحًا أكبر من صفر.',
-    secureStoreOver: (qty, stock) => `يرفض مثال القاعدة الدفاعية التوضيحي ${qty} وحدات مقارنة بمخزون خيالي محلي في المتصفح مقداره ${stock}.`,
-    secureStore: (qty, price, subtotal, discount, total, claim, coupon) => `يقبل المثال الخيالي المحلي للقاعدة الدفاعية ${qty} × ${money(price)}. الإجمالي الفرعي في المثال ${money(subtotal)}؛ والخصم ${money(discount)}؛ والإجمالي المحاكى محليًا ${money(total)}. ${claim} ${coupon}`,
+    weakStore: (qty, price, subtotal, discount, total, claim, coupon) => `مثال خيالي على قاعدة ضعيفة (محاكاة محلية): يقبل الكمية ${qty} وسعر الوحدة المرسل من العميل ${money(price)}. الإجمالي الفرعي في المثال ${money(subtotal)}؛ وخصم القسيمة ${money(discount)}؛ والإجمالي المحاكى ${money(total)}. ${claim} ${coupon}`,
+    secureStoreInvalidQty: 'تُظهر المحاكاة المحلية رفض هذه القيمة الخيالية: يجب أن تكون الكمية عددًا صحيحًا أكبر من صفر.',
+    secureStoreOver: (qty, stock) => `تُظهر المحاكاة المحلية رفض ${qty} وحدات مقارنة بمخزون خيالي في المتصفح مقداره ${stock}.`,
+    secureStore: (qty, price, subtotal, discount, total, claim, coupon) => `في هذه المحاكاة المحلية، تجتاز ${qty} × ${money(price)} القواعد الدفاعية الخيالية. الإجمالي الفرعي في المثال ${money(subtotal)}؛ والخصم ${money(discount)}؛ والإجمالي المحاكى ${money(total)}. ${claim} ${coupon}`,
     clientClaims: 'يدّعي العميل الخيالي أهلية سعر العميل.', serverGuest: 'في هذا المثال المحلي، الحساب الخيالي زائر؛ لذلك لا يستخدم سعر العميل فقط.', serverRegular: 'في هذا المثال المحلي، الحساب الخيالي زائر؛ لذلك يستخدم السعر العادي.',
-    noCoupon: 'لا يظهر خصم قسيمة في هذا المثال.', weakCoupon: 'يطبق المثال الخيالي للقاعدة الضعيفة SAVE10 دون التحقق من شروطها.', couponEligible: 'تتحقق شروط القاعدة المثالّية (وحدتان على الأقل وإجمالي مثال قدره 40$).', couponNotEligible: 'ترفض القاعدة المثالّية SAVE10؛ فهي تتطلب وحدتين على الأقل وإجمالي مثال قدره 40$.',
+    noCoupon: 'لا يظهر خصم قسيمة في هذا المثال.', weakCoupon: 'يعرض المثال الخيالي للقاعدة الضعيفة خصم SAVE10 دون التحقق من شروطه.', couponEligible: 'تتحقق شروط القاعدة المثالّية (وحدتان على الأقل وإجمالي مثال قدره 40$).', couponNotEligible: 'تعدّ المحاكاة SAVE10 غير مستحقة؛ فهي تتطلب وحدتين على الأقل وإجماليًا خياليًا قدره 40$.',
     bookingAt: (step) => `الخطوة الحالية: ${['لم يبدأ', 'اكتملت التفاصيل', 'اختير الموعد', 'تم التأكيد'][step]}.`,
     stepNames: ['التفاصيل', 'اختيار الوقت', 'التأكيد'],
     stepAccepted: (step) => `يقبل المثال المحلي الخطوة ${step}؛ وأصبحت قيمة الحجز الخيالي «${['', 'اكتملت التفاصيل', 'اختير الموعد', 'تم التأكيد'][step]}».`,
-    stepBlocked: (step, current) => `يرفض مثال القاعدة الدفاعية الخطوة ${step}: قيمة الحجز الخيالي ${current}. يسمح هذا النموذج بالخطوة التالية فقط (${current + 1}).`,
+    stepBlocked: (step, current) => `تحجب المحاكاة المحلية الخطوة ${step}: قيمة الحجز الخيالي ${current}. لا يسمح هذا المثال إلا بالخطوة التالية (${current + 1}).`,
     stepJump: (step) => `يقبل المثال الخيالي للقاعدة الضعيفة محليًا الخطوة ${step} دون فحص الخطوات السابقة.`,
     stepRepeated: (step) => `أعاد المثال الخيالي للقاعدة الضعيفة حالته المحلية إلى الخطوة ${step}.`,
     stepRewind: (step) => `يقبل المثال الخيالي للقاعدة الضعيفة محليًا الرجوع إلى الخطوة ${step}؛ ولا يفرض سيرًا أحادي الاتجاه.`,
     bookingReset: 'أعيد مثال الحجز الخيالي إلى البداية.',
     concurrencyWeak: (n) => `فكرة توضيحية لقاعدة ضعيفة: إذا قرأت ${n} طلبات خيالية وحدة قديمة قبل تحديثها، فقد يوضح النموذج حتى ${n} مطالبات واستخدامات للقسيمة. لا تعمل طلبات متزامنة هنا.`,
-    concurrencyProtected: (n) => `مثال على قاعدة دفاعية: قد يسمح تحديث مخزون مشروط حقيقي بمطالبة واحدة ويرفض ${Math.max(0,n-1)} غيرها. لا تنفذ الصفحة معاملة؛ ونتيجة القسيمة بيانات توضيحية.`,
+    concurrencyProtected: (n) => `مفهوم دفاعي: قد يسمح تحديث مخزون مشروط حقيقي بمطالبة واحدة ويرفض ${Math.max(0,n-1)} غيرها. توضح الصفحة هذه النتيجة بقيم خيالية فقط؛ ولا تعمل فيها أي معاملة.`,
     atomicWeak: (n) => `فكرة توضيحية لقاعدة ضعيفة: قد تجتاز ${n} طلبات خيالية فحصًا واحدًا لمخزون قديم؛ وهذا يوضح كيف قد يتجاوز تصميم حقيقي المخزون.` ,
-    atomicSecure: (n) => `مثال على قاعدة دفاعية: قد يحجز تحديث ذري مشروط حقيقي القطعة ويرفض ${Math.max(0,n-1)} طلبات. لا يجري هنا تحديث لقاعدة بيانات.`,
+    atomicSecure: (n) => `مثال على قاعدة دفاعية (توضيح مفاهيمي فقط): قد يحجز تحديث ذري مشروط حقيقي القطعة ويرفض ${Math.max(0,n-1)} طلبات. توضح الصفحة النتيجة افتراضيًا؛ ولا يجري فيها تحديث لقاعدة بيانات.`,
     idemWeak: (n) => `تُعامل الإرسالات ${n} كعمليات مستقلة في النموذج الضعيف؛ ولا يفرض مفتاح ثابت لإعادة المحاولة.`,
-    idemSecure: (n) => `توضيح: تشترك ${n} إرسالات خيالية في LT-7؛ وقد يعيد مخزن منع تكرار حقيقي نتيجة محفوظة للمحاولات ${Math.max(0,n-1)}. لا تُرسل الصفحة طلبات.`,
+    idemSecure: (n) => `مفهوم منع التكرار: تشترك ${n} إرسالات خيالية في LT-7؛ وقد يعيد مخزن حقيقي النتيجة المحفوظة للمحاولات ${Math.max(0,n-1)}. لا ترسل الصفحة طلبات ولا تحفظ نتائج.`,
     timelineEmpty: 'شغّل المحاكاة لإنشاء خط زمني للطلبات.',
-    timelineAtomicPass: (i) => `مثال · الطلب ${i}: قد يحجز تحديث مشروط حقيقي قطعة واحدة في تنفيذ فعلي.`,
-    timelineAtomicFail: (i) => `مثال · الطلب ${i}: قد يرفض تحديث مشروط حقيقي المطالبة إذا نفد المخزون.`,
+    timelineAtomicPass: (i) => `توضيح · الطلب ${i}: قد يحجز تحديث مشروط حقيقي قطعة واحدة في تنفيذ فعلي؛ ولا يجري أي تحديث هنا.`,
+    timelineAtomicFail: (i) => `توضيح · الطلب ${i}: قد يرفض تحديث مشروط حقيقي المطالبة إذا نفد المخزون؛ ولا ينفذ الطلب هنا.`,
     timelineAtomicRace: (i) => `فكرة توضيحية · الطلب ${i}: إذا قرأ مخزونًا قديمًا = 1 قبل الكتابة، فقد تحدث مطالبة مكررة.`,
-    timelineIdemFirst: 'مثال · المفتاح LT-7: قد يحفظ مخزن حقيقي نتيجة عملية ويطبق أثرها مرة واحدة.',
-    timelineIdemReplay: (i) => `مثال · المحاولة ${i} (LT-7): قد يعيد مخزن حقيقي الرد المحفوظ دون تكرار الأثر.`,
+    timelineIdemFirst: 'توضيح · المفتاح LT-7: قد يحفظ مخزن حقيقي نتيجة عملية ويطبق أثرها مرة واحدة؛ ولا تحفظ الصفحة شيئًا.',
+    timelineIdemReplay: (i) => `توضيح · المحاولة ${i} (LT-7): قد يعيد مخزن حقيقي الرد المحفوظ دون تكرار الأثر؛ ولا تحفظ الصفحة شيئًا.`,
     timelineIdemWeak: (i) => `ضعيف · الطلب ${i}: لا يوجد مفتاح لإعادة المحاولة؛ عومل كعملية واستخدام قسيمة جديدين.`,
     inspect: {
       store: [['مدخل العميل', (v) => `قيم محلية خيالية: الكمية ${v.qty}؛ سعر الوحدة المزعوم ${money(v.clientPrice)}؛ القسيمة «${v.coupon || '—'}».`], ['افتراض الحالة الموثوقة', 'يفترض المثال الضعيف أن السعر والكمية والمخزون وحالة العميل وأهلية القسيمة المرسلة موثوقة.'], ['موضع الخلل', 'يمكن تغيير بيانات الطلب؛ ولا يثبت الإجمالي الذي يحسبه العميل المخزون أو الهوية أو استحقاق الخصم.'], ['قاعدة تصميم لخدمة حقيقية', 'ينبغي لخدمة حقيقية إعادة حساب السعر والإجمالي من سجلات موثوقة والتحقق من المخزون والهوية وشروط القسيمة على خادمها.']],
@@ -104,22 +104,22 @@ const copy = {
     challenge: {
       store: {
         ui: ['غير كافٍ. إخفاء حقل قد يحسن الاستخدام، لكنه لا يتحقق من طلب يرسل مباشرة إلى الخادم.', 'أبقِه لتسهيل الاستخدام فقط، وطبّق قاعدة التحقق على الخادم أيضًا.'],
-        server: ['الاختيار الأنسب. يستطيع الخادم التحقق من الكمية والمخزون والهوية والسعر الموثوق وشروط القسيمة قبل حساب الإجمالي.', 'القاعدة المطبقة: تحقق من كمية صحيحة موجبة ومخزون كافٍ؛ اشتق السعر من الحالة الموثوقة؛ وافحص الهوية وأهلية القسيمة؛ واحسب الإجمالي على الخادم.'],
-        trust: ['غير آمن. يتحكم العميل بالإجمالي المعروض، ولا يثبت المبلغ المستحق.', 'القاعدة المطبقة بدلًا منه: احسب المبلغ من سجلات السعر والاستحقاق الموثوقة على الخادم.']
+        server: ['الاختيار الأنسب. يستطيع الخادم التحقق من الكمية والمخزون والهوية والسعر الموثوق وشروط القسيمة قبل حساب الإجمالي.', 'مقترح تصميمي: تحقّق من كمية صحيحة موجبة ومخزون كافٍ؛ واشتق السعر من الحالة الموثوقة؛ وافحص الهوية وأهلية القسيمة؛ واحسب الإجمالي على الخادم.'],
+        trust: ['غير آمن. يتحكم العميل بالإجمالي المعروض، ولا يثبت المبلغ المستحق.', 'القاعدة المقترحة بدلًا منه: احسب المبلغ من سجلات السعر والاستحقاق الموثوقة على الخادم.']
       },
       booking: {
-        ui: ['غير كافٍ وحده. تعطيل الزر تسهيل في الواجهة ويمكن تجاوزه.', 'القاعدة المطبقة بدلًا منه: تحقق من حالة الحجز الحالية واسمح بالانتقال التالي فقط.'],
-        server: ['الاختيار الأنسب. تستطيع آلة حالات على الخادم رفض التخطي أو التكرار بصرف النظر عن الواجهة.', 'القاعدة المطبقة: حمّل حالة الحجز الحالية واقبل الانتقال التالي المسموح فقط.'],
-        trust: ['غير آمن. رقم الخطوة الذي يرسله العميل لا يثبت حدوث الخطوات السابقة المطلوبة.', 'القاعدة المطبقة بدلًا منه: اشتق تقدم سير العمل من حالة الحجز الموثوقة.']
+        ui: ['غير كافٍ وحده. تعطيل الزر تسهيل في الواجهة ويمكن تجاوزه.', 'القاعدة المقترحة بدلًا منه: تحقق من حالة الحجز الحالية واسمح بالانتقال التالي فقط.'],
+        server: ['الاختيار الأنسب. تستطيع آلة حالات على الخادم رفض التخطي أو التكرار بصرف النظر عن الواجهة.', 'مقترح تصميمي: حمّل حالة الحجز الحالية واقبل الانتقال التالي المسموح فقط.'],
+        trust: ['غير آمن. رقم الخطوة الذي يرسله العميل لا يثبت حدوث الخطوات السابقة المطلوبة.', 'القاعدة المقترحة بدلًا منه: اشتق تقدم سير العمل من حالة الحجز الموثوقة.']
       },
       race: {
-        delay: ['ليس ضمانًا. تغيير التوقيت لا يجعل فحص المخزون المشترك ذريًا.', 'القاعدة المطبقة بدلًا منه: حدّث المخزون ذريًا وبشرط؛ واستخدم مفتاح إعادة ثابتًا للطلبات المعادة.'],
-        'atomic-idem': ['الاختيار الأنسب. الذرّية تفصل بين الطلبات المختلفة على قطعة واحدة؛ ومنع التكرار يمنع تطبيق أثر المحاولة نفسها مرتين.', 'القواعد المطبقة: تحديث ذري مشروط للمخزون بالإضافة إلى مفتاح ثابت لمنع تكرار المحاولة.'],
-        'idem-only': ['غير مكتمل. يمنع مفتاح التكرار نفسه، لكن المفاتيح المختلفة طلبات مستقلة قد تتسابق على المخزون.', 'القاعدة المطبقة بدلًا منه: اجمع منع التكرار للمحاولات مع تحديث ذري مشروط للمخزون.']
+        delay: ['ليس ضمانًا. تغيير التوقيت لا يجعل فحص المخزون المشترك ذريًا.', 'القاعدة المقترحة بدلًا منه: حدّث المخزون ذريًا وبشرط؛ واستخدم مفتاحًا ثابتًا لمنع تكرار الطلبات المعادة.'],
+        'atomic-idem': ['الاختيار الأنسب. الذرّية تفصل بين الطلبات المختلفة على قطعة واحدة؛ ومنع التكرار يمنع تطبيق أثر المحاولة نفسها مرتين.', 'مقترحان تصميميان: تحديث ذري مشروط للمخزون ومفتاح ثابت لمنع تكرار المحاولة.'],
+        'idem-only': ['غير مكتمل. يمنع مفتاح التكرار نفسه، لكن المفاتيح المختلفة طلبات مستقلة قد تتسابق على المخزون.', 'القاعدة المقترحة بدلًا منه: اجمع منع التكرار للمحاولات مع تحديث ذري مشروط للمخزون.']
       }
     },
     challengeResult: (correct, total) => `اخترت ${correct} من ${total} من أقوى الضوابط. ستجد شرح كل اختيار والقاعدة المناسبة أدناه.`,
-    selected: 'اختيارك', applied: 'قاعدة توضيحية', noAnswers: 'لم تختر إجابات.',
+    selected: 'اختيارك', applied: 'قاعدة تصميم مقترحة', noAnswers: 'لم تختر إجابات.',
     bookingState: ['لم يبدأ', 'اكتملت التفاصيل', 'اختير الموعد', 'تم التأكيد']
   }
 };
@@ -296,7 +296,7 @@ function checkChallenge() {
     applied.push(rule);
   });
   output.replaceChildren(feedback);
-  const ruleHeading = document.createElement('strong'); ruleHeading.textContent = language() === 'ar' ? 'القواعد التي جرى اختيارها' : 'Selected rules';
+  const ruleHeading = document.createElement('strong'); ruleHeading.textContent = language() === 'ar' ? 'مفاهيم التصميم المقترحة' : 'Suggested design concepts';
   const list = document.createElement('ul');
   applied.forEach((rule) => { const li = document.createElement('li'); li.textContent = rule; list.append(li); });
   rules.replaceChildren(ruleHeading, list); rules.hidden = false;

@@ -16,11 +16,11 @@ Design a fictional community service such as a school-club registration page, a 
 3. An asset / threat / assumption / impact / safeguard table.
 4. Privacy, authentication, authorization, and recovery choices.
 5. A safe scenario test plan for local toy code or an established authorized lab.
-6. A short report stating sources, evidence, what is proposed, what was actually checked, and what remains unknown.
+6. A short report stating sources and evidence, and separating direct observations, checks actually performed, evidence-supported potential impacts, proposed remediation, and open questions.
 
 ## Review questions
 
-Can a reader understand the system without you present? Are personal data and secrets absent? Is every test in an authorized environment? Do you distinguish a potential weakness from a confirmed finding? Can you explain a practical mitigation? Are your source links current and attributed?
+Can a reader understand the system without you present? Are personal data and secrets absent? Is every test in an authorized environment? Do you separate an observation from a validated finding, an evidence-supported impact, and proposed remediation? Can you explain a practical safeguard? Are your sources attributed?
 
 ## Portfolio framing
 
@@ -32,9 +32,9 @@ Use the full template in [`../PROJECT-WORKBOOK.md`](../PROJECT-WORKBOOK.md).
 
 ### How it works / كيف تعمل الفكرة
 
-**العربية:** ابدأ برسم الخدمة وتدفق البيانات قبل اختيار الضوابط: فهذا يوضح أين تدخل البيانات، وأين تُخزَّن، ومن يتعامل معها. عندما تعبر البيانات حدًّا بين المستخدم والخدمة أو بين الخدمة ومن يراجعها، تتغير الثقة والصلاحيات؛ عندها يصبح تحديد ما قد يسوء واختيار معالجة مناسبة أدق من قائمة تهديدات عامة.
+**العربية:** ارسم الخدمة وتدفق البيانات قبل اختيار الضوابط. يوضح الرسم أين تدخل البيانات وأين تحفظ ومن يستطيع التعامل معها. بعد ذلك صِل كل خطر محتمل بجزء محدد من التصميم وبافتراضاته وأثره وضابط مقترح. لا تعرض التصميم الورقي أو الضابط المقترح كأنه تنفيذ أو اختبار ناجح.
 
-**English:** Map the service and its data flows before choosing safeguards; this shows where information enters, where it is stored, and who handles it. When data crosses a boundary between a user and the service, or between the service and a reviewer, trust and permissions change, so threats and responses can be tied to the actual design rather than a generic list.
+**English:** Map the service and its data flows before choosing safeguards. The diagram shows where information enters, where it is stored, and who can handle it. Then connect each potential risk to a specific part of the design, its assumptions, its possible impact, and a proposed safeguard. Do not present a paper design or proposed safeguard as an implemented or successful test.
 
 ### Fictional example / مثال افتراضي
 

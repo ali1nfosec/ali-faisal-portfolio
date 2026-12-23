@@ -185,7 +185,7 @@ for (const file of ['README.md', 'profile-readme.md']) {
 }
 const cvMarkdown = readFileSync(join(root, 'CV.md'), 'utf8');
 if (!cvMarkdown.includes('https://ali-faisal-portfolio.vercel.app/')) throw new Error('CV.md must link to the primary Vercel site.');
-if (!cvMarkdown.includes('https://ali-faisal-portfolio.netlify.app/')) throw new Error('CV.md must retain the legacy Netlify URL.');
+if (!cvMarkdown.includes('[Add email]')) throw new Error('CV.md must retain the approved email placeholder when no email is authorized.');
 if (cvMarkdown.includes('https://ali1nfosec.github.io/ali-faisal-portfolio/')) throw new Error('CV.md must not link to GitHub Pages as the portfolio.');
 
 const dissectSource = readFileSync(join(root, 'dissect.js'), 'utf8');

@@ -30,10 +30,10 @@ Before any assessment of a real service, obtain explicit authorization from the 
 
 1. **Scope:** Identify the authorized asset and policy version.
 2. **Observation:** State exactly what you saw; separate it from assumptions.
-3. **Potential impact:** Explain who could be affected, without claiming untested impact.
-4. **Evidence:** Provide only what is needed; redact personal data, secrets, tokens, and unrelated records.
-5. **Reproduction context:** Keep it safe, bounded, and within the program’s rules.
-6. **Recommendation:** Describe a plausible fix or a question the owner should assess.
+3. **Verification:** Describe the bounded, authorized check and what it did or did not establish.
+4. **Impact:** Distinguish demonstrated harm from potential consequences; do not claim untested impact.
+5. **Evidence and reproduction context:** Provide only the minimum necessary, redact personal data and secrets, and stay within program rules.
+6. **Remediation:** Describe a proposed change to address the cause and, if authorized, a safe way to verify the fix. Do not present a recommendation as implemented.
 7. **Disclosure:** Use the named private channel and follow its coordination timeline; do not publish first.
 
 ## Incident caution

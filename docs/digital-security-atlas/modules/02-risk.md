@@ -25,15 +25,15 @@ Could a privacy problem happen without a cyberattack? What evidence would change
 
 ### How it works / كيف تعمل الفكرة
 
-**العربية:** تتضح المخاطر حين نصل بين أصل ذي قيمة، وواقعة تهديد محتملة، ونقطة ضعف قد تتيح أثرًا ضارًا. مثلًا، قد تتيح كلمة مرور مشتركة لشخص غير مخوّل الاطلاع على سجلات الطلاب؛ عندها تتأثر السرية، ويعتمد تقدير الخطر على احتمال ذلك والأثر على المدرسة والطلاب. ضعف كلمة المرور وحده لا يحدد الخطر، كما أن تقدير تعطل الخدمة يختلف عن تقدير كشف البيانات.
+**العربية:** يصبح تقدير الخطر أوضح عندما نصل بين أصل وحدث محتمل ونقطة ضعف قد تسهّل وقوعه، ثم نسأل عن العواقب. في المثال الافتراضي، سجلات الطلاب هي الأصل، وتخمين كلمة مرور الحساب المشترك هو التهديد المحتمل، والحساب المشترك نقطة الضعف. إذا أدى ذلك إلى تغيير العناوين، تأثرت سلامة المعلومات. وجود الحساب لا يثبت أن التخمين حدث؛ ويتطلب تقدير الخطر معلومات عن الاحتمال والأثر.
 
-**English:** Risk becomes clearer when we connect a valued asset to a possible threat event and a weakness that could enable harm. For example, a shared password could let an unauthorized person view student records, affecting confidentiality; the risk assessment depends on how likely that event is and what its impact would be. The weak password alone does not determine the risk, and a service outage would involve a different impact from exposed records.
+**English:** Risk is easier to reason about when we connect an asset to a possible event, consider the weakness that could make it easier, and ask about the consequences. In the fictional example, student records are the asset, guessing the shared account’s password is the possible threat, and the shared account is the vulnerability. If that led to changed addresses, integrity would be affected. The shared account does not show that a guess occurred; assessing risk requires information about likelihood and impact.
 
 ### Fictional example / مثال افتراضي
 
-**العربية:** مثال افتراضي: تستخدم مدرسة بوابة تسجيل تحفظ أرقام أولياء الأمور، ويستطيع عدد من الموظفين الدخول بالحساب نفسه. إذا خُمّنَت كلمة مروره، فقد تُكشف بيانات الاتصال؛ هنا الأصل هو السجلات، والتهديد هو التخمين، ونقطة الضعف هي الحساب المشترك.
+**العربية:** مثال افتراضي: تستخدم مدرسة بوابة تسجيل تحفظ عناوين الطلاب، ويستخدم عدة موظفين الحساب نفسه. قد يحاول شخص تخمين كلمة المرور ثم يغيّر عنوانًا في السجلات. هنا السجلات هي الأصل، والتخمين هو التهديد المحتمل، والحساب المشترك نقطة الضعف، وتغيير العنوان أثر يمس سلامة المعلومات. هذا سيناريو للتفكير، لا وصف لحادثة وقعت.
 
-**English:** Fictional example: A school portal stores parents’ phone numbers, and several staff members use the same account. If someone guesses its password, contact details could be exposed; the records are the asset, password guessing is the threat, and the shared account is a vulnerability.
+**English:** Fictional example: A school registration portal stores students’ addresses, and several staff members share one account. Someone might guess its password and change an address in the records. The records are the asset, password guessing is the possible threat, and the shared account is a vulnerability; an altered address would affect integrity. This is a scenario to reason about, not a report of an incident.
 
 ### Try it / تطبيق آمن
 

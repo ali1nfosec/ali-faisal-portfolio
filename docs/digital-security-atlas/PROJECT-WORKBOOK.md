@@ -23,7 +23,7 @@ Sketch the person, device/browser, network, web service, identity/session mechan
 
 | Asset | Threat or failure | Weakness or assumption | Possible impact | Safeguard | What remains uncertain? |
 |---|---|---|---|---|---|
-| Example: appointment reminder | A message is mistaken for an official request | Sender identity is not independently verified | A person reveals account information | Official app or known contact route; avoid requesting secrets by message | What notification channel does the service actually use? |
+| Fictional example: appointment reminder | A message is mistaken for an official request | Sender identity is not independently verified | A person reveals account information | Official app or known contact route; avoid requesting secrets by message | What notification channel does the service actually use? |
 
 Risk is context-specific. Avoid invented percentages or unsupported severity numbers. Explain your reasoning in words.
 
@@ -48,9 +48,10 @@ Suggested structure:
 2. **Scope and environment:** What was simulated, owned, or explicitly authorized?
 3. **Method:** What safe conceptual or practical work did you perform?
 4. **Observation:** What did you actually observe?
-5. **Interpretation:** What does it suggest, and what does it not prove?
-6. **Design response:** What change could reduce the risk?
-7. **Limitations:** What did you not test or verify?
-8. **Sources:** Link the primary references and include their access date.
+5. **Verification:** What bounded check confirmed or refuted the observation, and what was outside its scope?
+6. **Impact:** What consequence is demonstrated, and what remains only potential?
+7. **Remediation or design response:** What change could address the cause, and how could an authorized person check the fix?
+8. **Limitations:** What did you not test or verify?
+9. **Sources:** Link the primary references and include their access date.
 
 Do not describe a proposed improvement as implemented, or an unverified possibility as a confirmed vulnerability. A small artifact that shows careful scope, reasoning, and honest limitations is better evidence of learning than inflated claims.

@@ -1,57 +1,41 @@
-# Ali Faisal
+# ALI FAISAL
 
-**Prospective Information Systems Engineering student | Web application security learner**
+Web Application Security, Threat Intelligence & Security Research Explorer
 
-Email: ali.infosec01@gmail.com  
-GitHub: https://github.com/ali1nfosec  
-Learning portfolio: https://ali-faisal-portfolio.vercel.app/<br>
-Previous Netlify deployment (retained unchanged): https://ali-faisal-portfolio.netlify.app/
+GitHub: "github.com/ali1nfosec" (https://github.com/ali1nfosec) | Portfolio: https://ali-faisal-portfolio.vercel.app/ | Email: [Add email]
 
-## Profile
+## PROFILE
 
-Yemeni secondary-school graduate from 2025 preparing for undergraduate study. I am building a foundation in Information Systems Engineering and web application security through structured self-learning, authorized training labs, and written explanations. I am interested in how people, processes, data, and technology fit together in useful and safer systems.
+Self-directed security explorer focused on how systems behave under the hood rather than solely on paper, where real weaknesses often emerge in the gray areas between system design, developer assumptions, and unexpected user behavior. Combines practical foundations in information security, networking, web application vulnerabilities, and threat intelligence with Linux workflows and clear technical documentation.
 
-## Education
+## CORE FOUNDATIONS
 
-**Yemeni Secondary School Graduate — 2025**
+Information Security: CIA triad, risk awareness, attack surface reduction, distinguishing technical flaws from real-world risk.
 
-Preparing for a bachelor's degree in Information Systems Engineering.
+Penetration Testing (Foundations): Reconnaissance, authentication and session management flows, business logic analysis, vulnerability chaining.
 
-## Training and learning evidence
+Web Application Vulnerabilities: Mechanics and impact of common web flaws (such as business logic flaws, broken access control, XSS, CSRF, and injection), focusing on inspecting HTTP/HTTPS requests and responses to trace root causes before impact.
 
-**HTB Academy — Web Penetration Tester Job-Role Path**  
-Completed according to my learning record. The path is a training path, not the HTB CWES certification. I have not claimed the professional certification because its practical examination and reporting requirements are separate.
+Networking: OSI and TCP/IP models, IP addressing and subnetting, DNS, HTTP/HTTPS, ports and services, routing, firewalls, traffic inspection.
 
-**PortSwigger Web Security Academy**  
-Used as an introductory practical learning platform for web application security. Specific lab counts are not listed because I have not prepared a verified activity record.
+Intelligence & Counterintelligence: Intelligence cycle, raw data vs. actionable intelligence, OSINT, source reliability assessment, IoCs, TTPs, OPSEC.
 
-**Networking, Linux, and Kali Linux foundations**  
-Introductory study covering IP addressing, DNS, TCP/UDP, ports, client-server communication, Linux files and permissions, processes, services, and basic command-line work.
+Workflow & OS: Linux, structured analytical thinking, reproducible notes and guides.
 
-## Technical foundations
+## PROJECTS & PRACTICAL WORK
 
-Web fundamentals, HTTP, HTML, CSS, JavaScript, DOM, forms, APIs, JSON, cookies, sessions, authentication, authorization, access control, XSS, SQL injection, CSRF, SSRF, file upload risks, API security, vulnerability reporting, Git and GitHub.
+Interactive Path & Phishing Analyzer — Built to examine URL structures, redirects, and social-engineering cues with clear risk reasoning.
 
-Information Systems Engineering foundations, requirements, stakeholder analysis, functional and non-functional requirements, Use Cases, DFD, SDLC, databases, ERD, keys, normalization, SQL, CRUD, reporting, accessibility, privacy, and decision support.
+Business Logic Flaw Simulator — Designed to model multi-step state and workflow assumptions where isolated checks fall short.
 
-Cybersecurity foundations, CIA Triad, least privilege, threat modeling, vulnerability and risk, logging, monitoring, incident response, backup and recovery, and secure development thinking.
+Security Notes & Dissection Guides — Structured breakdowns (Arabic/English) covering system behavior, scoping, and inspection workflows.
 
-## Areas of focus
+## EDUCATION & CONTINUOUS LEARNING
 
-Web application security, Information Systems analysis, data and processes, user-centered services, privacy and risk, responsible AI, and digital transformation. These are learning interests and foundations, not claims of professional expertise.
+High School Diploma (2025).
 
-## Interests
+Self-Directed Cybersecurity & Intelligence Track — Ongoing structured coursework, labs, and documented repositories (full credentials maintained on portfolio and GitHub).
 
-Cybersecurity, Linux, networking, databases, AI, and digital transformation.
+## LANGUAGES
 
-## Current learning direction
-
-I am continuing to study systems analysis, databases, networking, Linux, web security, responsible AI, and how technical decisions affect non-technical users. I label these areas as learning foundations rather than professional expertise.
-
-## Languages
-
-Arabic: native. English: technical reading and learning use.
-
-## Statement of accuracy
-
-This CV distinguishes completed training from ongoing study. It does not claim professional employment, production-system ownership, a security certification that has not been awarded, or unauthorized testing experience.
+Arabic (Native) | English (Technical reading & comprehension; developing).

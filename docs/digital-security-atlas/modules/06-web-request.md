@@ -25,15 +25,15 @@ If a button is hidden in the browser, does that prove the server blocks the acti
 
 ### How it works / كيف تعمل الفكرة
 
-**العربية:** عندما يطلب المتصفح بيانات صفحة، يرسل طلب HTTP إلى خدمة الويب يحدد المورد أو الإجراء المطلوب. تتحقق الخدمة من الطلب والصلاحية، ثم قد تستعلم من قاعدة البيانات؛ فالقاعدة لا تتلقى عادةً طلب المتصفح مباشرة. تستخدم الخدمة النتيجة لصنع استجابة HTTP، ويعرض المتصفح ما تحتويه.
+**العربية:** يرسل المتصفح طلب HTTP إلى خدمة الويب. تعالج الخدمة الطلب وفق قواعد التطبيق، وقد تتحقق من الصلاحية ثم تستعلم من قاعدة بيانات أو خدمة أخرى. لا يتصل المتصفح عادةً بقاعدة البيانات مباشرة. تعيد الخدمة استجابة HTTP يفسرها المتصفح ويعرضها؛ وتختلف البنية والتفاصيل بين التطبيقات.
 
-**English:** When a browser needs page data, it sends an HTTP request to a web service that identifies the requested resource or action. The service checks the request and permission, then may query a database; the database does not usually receive the browser’s request directly. The service uses the result to build an HTTP response, which the browser displays.
+**English:** A browser sends an HTTP request to a web service. The service processes it under the application’s rules, may check permission, and may query a database or another service. The browser does not usually connect directly to the database. The service returns an HTTP response for the browser to interpret and display; architectures vary.
 
 ### Fictional example / مثال افتراضي
 
-**العربية:** مثال افتراضي: يفتح طالب فهرس مكتبة المدرسة على هاتفه ويطلب معرفة ما إذا كان كتاب متاحًا. تستعلم الخدمة عن حالة الكتاب في قاعدة البيانات، ثم ترسل النتيجة إلى المتصفح ليعرضها.
+**العربية:** مثال افتراضي: يختار طالب كتابًا في فهرس مكتبة المدرسة. يرسل المتصفح طلبًا إلى خدمة المكتبة؛ وقد تراجع الخدمة حالة الكتاب في قاعدة بيانات عند الحاجة، ثم تعيد النتيجة إلى المتصفح. لا يصف المثال بنية كل فهرس.
 
-**English:** Fictional example: A student opens the school library catalogue on a phone and asks whether a book is available. The service checks the book’s status in the database, then sends the result to the browser to display.
+**English:** Fictional example: A student selects a book in a school library catalogue. The browser sends a request to the library service; if needed, the service checks the book’s status in a database and returns the result to the browser. The example does not describe every catalogue’s architecture.
 
 ### Try it / تطبيق آمن
 
@@ -43,9 +43,9 @@ If a button is hidden in the browser, does that prove the server blocks the acti
 
 ### Common mix-up / التباس شائع
 
-**العربية:** قد يبدو أن المتصفح يتصل بقاعدة البيانات مباشرة، لكن غالبًا ترسل الخدمة الوسيطة الاستعلام وتفسر نتيجته. كما أن ظهور زر في الواجهة أو اختفاءه لا يثبت وحده أن الخدمة سمحت بالإجراء أو منعته.
+**العربية:** قد يوحي شكل الصفحة بأن المتصفح يتصل بقاعدة البيانات مباشرة، لكن خدمة التطبيق تتولى ذلك عادةً وقد تتصل بخدمة أخرى. وإظهار زر أو إخفاؤه لا يثبت وحده قرار الخدمة بشأن الإجراء؛ فالواجهة لا تكشف بالضرورة قرار الخادم.
 
-**English:** It may seem that the browser talks directly to the database, but usually an intermediary service sends the query and interprets the result. A button appearing or disappearing in the interface alone does not show whether the service allowed or blocked the action.
+**English:** A page can make it look as though the browser talks directly to a database, but an application service usually handles that interaction and may call another service. A button’s visibility alone does not establish the service’s decision; the interface does not necessarily reveal what the server will do.
 
 ### Quick check / سؤال سريع
 
